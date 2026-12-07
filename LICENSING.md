@@ -1,6 +1,6 @@
-# Licensing and distribution clearance — draft, not a license grant
+# Licensing and distribution status
 
-**Status: HOLD PUBLIC RELEASE.** The frozen HTML includes compiled model code and identifies a GPL-3.0 ventricular component. This assessment is an engineering/legal-risk checklist, not legal advice or a completed rights audit.
+**Status: public deployment; licensing review ongoing.** The frozen HTML includes compiled model code and identifies a GPL-3.0 ventricular component. A clarification has been requested from Michael Clerx. Public availability is not a completed rights audit or a new license grant. This document is not legal advice.
 
 ## Proposed policy
 
@@ -12,11 +12,11 @@ Independent original documentation and independently distributable original artw
 
 GPLv3 sections 1, 5 and 6 require attention to the preferred form for modification and corresponding source when conveying covered object code. GitHub Pages downloads JavaScript/WebAssembly to the browser. A link to an upstream model or an embedded GPL text is not in itself the corresponding source of the modified build. Provide exact model inputs, generated and editable code, integration scripts, compiler/build commands and relevant dependencies, including the files required to reproduce the compiled components. A public source link can accompany the browser distribution, if the actual requirements of the applicable GPL provision are met.
 
-## Release gate
+## Outstanding licensing and source questions
 
-See [current REL03 clearance checklist](licensing/RELEASE_GATE.md). Source recovery and exact application rebuild are documented; unresolved upstream grants and GPL compatibility remain. Rely on explicit grants where sufficient; no routine author contact or institutional enquiry planned.
+See [ongoing review checklist](licensing/RELEASE_GATE.md). Source recovery and exact application rebuild are documented; unresolved upstream grants and GPL compatibility remain. Rely on explicit grants where sufficient; a targeted author enquiry is underway.
 
-## Proposed notice (activate only after clearance)
+## Proposed notice (not yet adopted)
 
 Copyright © 2026 the verified rights holder(s) of the original project contributions. This program incorporates modified third-party electrophysiological models, credited in THIRD_PARTY_NOTICES.md. The combined software is distributed under the applicable GNU General Public License version 3 terms; see LICENSE and the corresponding source distribution. No warranty. Independent documentation/artwork licenses, if any, are identified individually. This notice is a draft and does not change existing upstream rights.
 

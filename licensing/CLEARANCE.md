@@ -1,4 +1,6 @@
-# Licensing decision record — REL02 (private draft, 7 December 2026)
+# Historical licensing decision record — REL02 (7 December 2026)
+
+This record documents the pre-publication assessment. The simulator is now publicly deployed; see [current status](FINAL_DECISION.md). The historical assessment below is retained for transparency.
 
 **Decision: intended GPL-3.0 for the combined simulator, subject to clearance. No new license grant; do not publish.** The exact version election (only / or later) must follow the actual upstream grants and authorized original contributions. Independently authored documentation is proposed for CC BY 4.0, after ownership confirmation. Do not blanket-license historical material or add a noncommercial restriction to GPL-covered code.
 

@@ -37,9 +37,11 @@ DS03 stronger IKs and AVN ICaL screening; DS04 8-second AVN screen at 72.5/70%: 
 | ECG02c | Short browser smoke, configuration round-trip and alignment | Not sustained performance or final release regression |
 | RC01–RC02c | Interface/tutorial/localization iteration, syntax/worker integrity checks reported | Final integrated browser test outstanding |
 
-Compact original JSON evidence in [evidence/](../evidence/) is included unchanged. The large raw CSV, full test archives and source/build files remain in the private development archive; retrieve and review them before making a reproducibility release. This draft does not certify that every result is independently replicated.
+Compact original JSON evidence in [evidence/](../evidence/) is included unchanged. Large raw CSV files and full historical test archives are retained separately; the public repository includes recovered source/build files and selected historical inputs and generators. This evidence does not certify that every result is independently replicated.
 
-## Final release regression checklist (not yet executed)
+## Extended regression checklist (not yet independently executed in full)
+
+The author reports successful operation of the public deployment on 7 December 2026. This does not establish completion of every individual regression test below.
 
 - [ ] Test actual RC02c standalone and deployed browser mode, desktop and representative lower-end hardware; verify both languages, initial English landing, tutorial skip/replay, pause/lazy startup and reset.
 - [ ] Healthy baseline: successive activation sequence, ~73 bpm in frozen reference, no unexpected dropped activations or solver failures; compare timestamps/waveforms to frozen source.

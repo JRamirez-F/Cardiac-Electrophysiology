@@ -1,5 +1,7 @@
 # Comprehensive user manual and scientific reference
 
+**[Launch the live simulator](https://jramirez-f.github.io/Cardiac-Electrophysiology/)** · RC02c
+
 
 ## Simplified architecture of the preparation
 

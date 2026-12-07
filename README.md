@@ -14,7 +14,7 @@ The full manual links scientific references directly to each model, intervention
 
 University-level educational software | English / Español | Frozen functional reference: v0.7o RC02c (7 December 2026)
 
-> **Release status:** private consolidation draft. The functional reference is frozen, but redistribution clearance, combined-work clearance, preferred-source/generator audit and final browser regression remain open. No clinical use. A public deployment URL will be added only after clearance.
+> **Release status:** publicly available since 7 December 2026. **[Launch the cardiac electrophysiology simulator](https://jramirez-f.github.io/Cardiac-Electrophysiology/)**. The RC02c functional reference remains frozen. For physiology education and experimental reasoning, not clinical use. See [licensing](LICENSING.md) and [validation](docs/VALIDATION.md) for the scope of ongoing review.
 
 ## Overview
 
@@ -85,7 +85,7 @@ The P-like component reflects the atrial temporal difference; QRS- and T-like co
 
 ## Getting started
 
-After release clearance, open the standalone HTML in a modern desktop browser (Chromium/Chrome is the tested development family). No backend or numerical package installation is required to run the bundled browser application. No live deployment is provided in this draft.
+Open the [live simulator](https://jramirez-f.github.io/Cardiac-Electrophysiology/) in a modern desktop browser (Chromium/Chrome is the tested development family), or open the standalone `index.html` locally. No backend or numerical package installation is required.
 
 1. Choose English or Español in the opening tutorial; skip or follow the walkthrough.
 2. Press Play. Allow the engines to initialize and records to appear.
@@ -140,15 +140,15 @@ Original model authors retain their respective attribution and rights. AI assist
 
 ## Citing this project
 
-Suggested citation (pre-release): Ramírez Franco, J. (2026). *Cardiac Electrophysiology — Virtual Laboratory*. Version v0.7o RC02c, functional reference, 7 December 2026. Cite the published model papers as well when discussing their equations. Add a permanent release URL/DOI when assigned; do not cite an invented identifier.
+Suggested citation: Ramírez Franco, J. (2026). *Cardiac Electrophysiology — Virtual Laboratory*. Version v0.7o RC02c, functional reference, 7 December 2026. Cite the published model papers as well when discussing their equations. Available at https://jramirez-f.github.io/Cardiac-Electrophysiology/. No DOI has been assigned.
 
 ## License and release status
 
-A GPL-3.0-compatible distribution is proposed because the embedded ToR-ORd-derived engine is GPL-3.0. No new license is granted by this draft. See [LICENSING.md](LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Do not publish the bundled simulator until exact model provenance, redistribution terms and corresponding source have been verified.
+The embedded ToR-ORd-derived engine is GPL-3.0. GPL-3.0 remains the intended combined-software license, subject to confirmation of applicable third-party terms. The repository is public; this does not establish that all redistribution rights have been cleared. A licensing clarification has been requested from Michael Clerx. See [LICENSING.md](LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No blanket new license grant is made by this documentation update.
 
 ## Reproducible build status (REL01)
 
-The private master archive contains editable HTML and JS workers, C engine sources and build scripts. The recorded Clang 17 rebuild and HTML assembly reproduced the frozen RC02c hashes exactly. This does not yet demonstrate regeneration of every JavaScript equation from original MMT files. See [build instructions](BUILD.md) and [licensing clearance](licensing/CLEARANCE.md).
+The public repository contains editable HTML and JS workers, C engine sources, build scripts and selected original model inputs and historical generators. The separate REL01 master archive preserves additional historical material. The recorded Clang 17 rebuild and HTML assembly reproduced the frozen RC02c hashes exactly. This does not yet demonstrate regeneration of every JavaScript equation from original MMT files. See [build instructions](BUILD.md) and [licensing clearance](licensing/CLEARANCE.md).
 
 ## Illustrated resources (REL03)
 
@@ -156,8 +156,8 @@ The private master archive contains editable HTML and JS workers, C engine sourc
 
 [English quick reference](docs/Quick_reference_EN.pdf) · [Guía rápida](docs/Guia_rapida_ES.pdf) · [English illustrated manual](docs/User_manual_EN.html) · [Manual en español](docs/Manual_ES.html) · [Classroom exercises EN](docs/Classroom_exercises_EN.pdf) · [Prácticas ES](docs/Classroom_exercises_ES.pdf).
 
-Actual screenshots captured with Chromium; full release regression remains pending. See [capture evidence](evidence/REL03_capture.md).
+Actual screenshots captured with Chromium. The author reports successful operation of the deployed simulator; exhaustive independent browser regression remains outstanding. See [capture evidence](evidence/REL03_capture.md).
 
 ## Source recovery and licensing decision
 
-See [final licensing decision](licensing/FINAL_DECISION.md) and [archived source index](source_provenance/README.md). Commercial use is intended to be permitted. Redistribution of the combined simulator is not yet cleared.
+See [final licensing decision](licensing/FINAL_DECISION.md) and [archived source index](source_provenance/README.md). Commercial use is intended to be permitted under applicable licenses. Combined-work licensing compatibility and complete preferred-source coverage remain under review.

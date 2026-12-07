@@ -1,4 +1,6 @@
-# Publication gate — private draft
+# Ongoing licensing and validation review
+
+The RC02c simulator is publicly deployed. The following items remain unresolved or require further verification; deployment is not evidence that they have been completed. A targeted clarification has been requested from Michael Clerx.
 
 - Confirm exact grants and notices for incorporated source; rely on explicit reuse/redistribution terms where sufficient. Do not contact authors routinely.
 - Assess GPL-3.0 compatibility of actual combined inputs, especially CC BY 3.0 and curated MMT terms.

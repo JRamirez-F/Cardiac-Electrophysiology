@@ -1,13 +1,18 @@
-# Release checklist — REL03
+# Public deployment and ongoing review
 
-- [x] Recover editable application and compiled engine source; exact WebAssembly rebuild recorded in REL01.
-- [x] Reassemble frozen RC02c from packaged source and confirm exact SHA-256.
-- [x] Draft scientific documentation, references, guides, practical exercises and website previews using actual screenshots.
-- [x] English and Spanish live startup smoke checks using unmodified HTML.
-- [ ] Complete browser regression on normal URL, language reload, interventions and exports.
-- [ ] Complete specific unresolved model licensing and corresponding-source checks (see licensing/RELEASE_GATE.md). No routine author or institutional enquiries planned.
-- [ ] Review final documentation and asset suitability.
-- [ ] Add authorized license and source links to release, preserve RC02c reference.
-- [ ] Publish repository and GitHub Pages; integrate both cards in current website files.
+## Completed
 
-Private package. Original model and generator provenance resides in REL01; retain it separately.
+- [x] Recover editable application and compiled engine source; exact WebAssembly and HTML rebuild recorded.
+- [x] Consolidate scientific documentation, references, guides, practical exercises and website previews.
+- [x] English and Spanish historical startup smoke checks.
+- [x] Package recovered original model inputs, historical generators and provenance hashes.
+- [x] Publish repository and [GitHub Pages simulator](https://jramirez-f.github.io/Cardiac-Electrophysiology/); author reports successful operation.
+- [x] Prepare and commit both website entry cards; author reports everything works.
+
+## Ongoing
+
+- [ ] Complete exhaustive independent browser regression, including lower-end hardware, interventions and exports.
+- [ ] Resolve specific third-party licensing compatibility and full preferred-source coverage questions. Enquiry sent to Michael Clerx.
+- [ ] Confirm final applicable license notices and source links; retain RC02c reference unchanged.
+
+The public deployment is operational; the ongoing items are not represented as completed. Retain REL01 separately for historical evidence.

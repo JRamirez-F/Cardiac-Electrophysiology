@@ -1,5 +1,7 @@
 # User guide / tutorial
 
+**[Launch the live simulator](https://jramirez-f.github.io/Cardiac-Electrophysiology/)** · RC02c
+
 For the extensive, source-linked reference, see [English](COMPREHENSIVE_MANUAL_EN.md) or [Español](COMPREHENSIVE_MANUAL_ES.md), and the [37-control registry](../registries/parameter_reference_bilingual.csv).
 
 ## What is being simulated?

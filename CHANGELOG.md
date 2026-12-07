@@ -22,7 +22,7 @@ Functional freeze: 7 December 2026, v0.7o RC02c. Checkpoints below are historica
 
 - Added real RC02c EN/ES screenshots, illustrated PDF quick references and classroom worksheets, HTML manuals, static card crops.
 - Reassembled frozen RC02c from the packaged editable application and archived WASM; exact SHA-256 match.
-- No numerical or interface changes. Public release and full browser regression remain pending.
+- No numerical or interface changes. At this historical milestone, public release and full browser regression were still pending.
 
 ## REL03 editorial update
 
@@ -30,3 +30,10 @@ Expanded numerical-model explanation and LLM-assisted development/feedback state
 
 ## Documentation consolidation
 - Exact 27-cell vector topology, literature-linked historical results, reduced ECG readout and reciprocal PVJ experiment. Frozen application unchanged.
+
+## Public deployment — 7 December 2026
+
+- Repository made public and GitHub Pages deployment completed; successful operation reported by the author.
+- Education and Electrophysiology Virtual Lab integration prepared and committed; author reports everything works.
+- Publication-status documentation updated; RC02c numerical application unchanged.
+- Third-party licensing clarification requested; no new blanket license grant or independent regression claimed.

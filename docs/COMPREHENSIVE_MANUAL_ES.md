@@ -1,5 +1,7 @@
 # Manual de usuario y referencia científica
 
+**[Abrir simulador en línea](https://jramirez-f.github.io/Cardiac-Electrophysiology/)** · RC02c
+
 
 ## Arquitectura simplificada de la preparación
 

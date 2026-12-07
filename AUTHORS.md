@@ -14,4 +14,4 @@ El uso de modelos de lenguaje de gran tamaño (LLM) ha permitido acelerar un pro
 
 ## Third-party contributions
 
-The published mathematical models and their source implementations are credited in [references](docs/REFERENCES.md) and [third-party notices](THIRD_PARTY_NOTICES.md). This is an adapted educational integration, not an endorsement by the original authors or by OpenAI. Institutional affiliation, funding and copyright ownership statements require author confirmation before release; no institutional endorsement is implied.
+The published mathematical models and their source implementations are credited in [references](docs/REFERENCES.md) and [third-party notices](THIRD_PARTY_NOTICES.md). This is an adapted educational integration, not an endorsement by the original authors or by OpenAI. No institutional endorsement is implied. Attribution does not alter third-party rights or establish ownership of third-party material.

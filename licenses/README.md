@@ -1,3 +1,3 @@
-# License texts pending clearance
+# License information
 
-No root license grant is issued by this draft. Obtain the exact upstream license files with the actual source revisions, preserve notices, then attach the applicable GPLv3 text and any additional compatible terms. See ../LICENSING.md. Do not use this directory as evidence of clearance.
+See [licensing status](../LICENSING.md), [third-party notices](../THIRD_PARTY_NOTICES.md) and [original ventricular GPLv3 text](../licensing/ARCHIVED_VENTRICULAR_GPLv3.txt). The combined-work GPL-3.0 policy is proposed, not a completed blanket license grant. Third-party terms continue to apply. Public availability does not establish redistribution permission.

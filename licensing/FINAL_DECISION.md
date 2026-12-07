@@ -1,6 +1,6 @@
 # Publication decision — 7 December 2026
 
-**Private package; not a legal clearance.** GPL-3.0 remains the proposed combined software license, with commercial use permitted. No root license grant is issued. A permissive license for original contributions cannot override the ventricular upstream GPL.
+**Public deployment; not a legal clearance.** GPL-3.0 remains the proposed combined software license, with commercial use permitted. No root license grant is issued. A permissive license for original contributions cannot override the ventricular upstream GPL.
 
 ## Specific remaining rights questions
 
@@ -14,6 +14,6 @@ All rows of SOURCE_IDENTITY.csv were independently checked against REL01. The ex
 
 ## Author action
 
-Confirm that you authorize licensing your own contributions under GPLv3 and have the necessary rights. Obtain a focused licensing determination on points 1–3, or explicit additional permissions if required. No institutional enquiry is proposed. Do not publish the integrated executable until these questions and corresponding-source coverage are resolved. No restriction on commercial use is proposed.
+Confirm that you authorize licensing your own contributions under GPLv3 and have the necessary rights. Obtain a focused licensing determination on points 1–3, or explicit additional permissions if required. No institutional enquiry is proposed. The integrated executable has been publicly deployed by the author; a clarification has been requested from Michael Clerx. The outstanding questions remain substantive and should be resolved promptly; publication itself does not establish permission. No restriction on commercial use is proposed.
 
 Sources: https://github.com/jtmff/torord ; https://github.com/myokit/models (Re-use and Versioning); https://www.myokit.org/license/ ; https://creativecommons.org/licenses/by/3.0/legalcode ; https://creativecommons.org/faq/ ; https://www.gnu.org/licenses/gpl-3.0.html ; https://www.gnu.org/licenses/license-compatibility.html . Reviewed 7 December 2026.
