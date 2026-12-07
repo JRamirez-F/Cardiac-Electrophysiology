@@ -1,0 +1,71 @@
+{
+  "doi": "10.1161/CIRCRESAHA.111.253955",
+  "author_code_url": "https://raw.githubusercontent.com/drgrandilab/Grandi-et-al-2011-Human-Atrial-Model/master/human_aclamp.m",
+  "mapping": [
+    {
+      "target": "ICaL permeability",
+      "native": "scale = 1",
+      "candidate": "scale = 1 * (1 + 0.5 * mode.beta_cal)"
+    },
+    {
+      "target": "ICaL d inf",
+      "native": "inf = 1 / (1 + exp(-(V + 9 [mV]) / 6 [mV]))",
+      "candidate": "inf = 1 / (1 + exp(-(V + 3 [mV] * mode.beta_cal + 9 [mV]) / 6 [mV]))"
+    },
+    {
+      "target": "ICaL d tau",
+      "native": "tau = inf * (1 - exp(-(V + 9 [mV]) / 6 [mV])) / (0.035 [1/ms/mV] * (V + 9 [mV]))",
+      "candidate": "tau = inf * (1 - exp(-(V + 3 [mV] * mode.beta_cal + 9 [mV]) / 6 [mV])) / (0.035 [1/ms/mV] * (V + 3 [mV] * mode.beta_cal + 9 [mV]))"
+    },
+    {
+      "target": "ICaL f inf",
+      "native": "inf = 1 / (1 + exp((V + 30 [mV]) / 7 [mV])) + 0.2 / (1 + exp((50 [mV] - V) / 20 [mV]))",
+      "candidate": "inf = 1 / (1 + exp((V + 3 [mV] * mode.beta_cal + 30 [mV]) / 7 [mV])) + 0.2 / (1 + exp((50 [mV] - V - 3 [mV] * mode.beta_cal) / 20 [mV]))"
+    },
+    {
+      "target": "ICaL f tau",
+      "native": "tau = 1 / (0.0197 [1/ms] * exp(-(0.0337 [1/mV] * (V + 25 [mV]))^2) + 0.02 [1/ms])",
+      "candidate": "tau = 1 / (0.0197 [1/ms] * exp(-(0.0337 [1/mV] * (V + 3 [mV] * mode.beta_cal + 25 [mV]))^2) + 0.02 [1/ms])"
+    },
+    {
+      "target": "IKs conductance",
+      "native": "gKs = (1 + mode.AF) * gKs_base",
+      "candidate": "gKs = (1 + mode.AF + 2 * mode.beta_ks) * gKs_base"
+    },
+    {
+      "target": "IKs x inf",
+      "native": "inf = 1 / (1 + exp(-(V + 3.8 [mV]) / 14.25 [mV]))",
+      "candidate": "inf = 1 / (1 + exp(-(V + 40 [mV] * mode.beta_ks + 3.8 [mV]) / 14.25 [mV]))"
+    },
+    {
+      "target": "IKs x tau",
+      "native": "tau = 990.1 [ms] / (1 + exp(-(V + 2.436 [mV]) / 14.12 [mV]))",
+      "candidate": "tau = 990.1 [ms] / (1 + exp(-(V + 40 [mV] * mode.beta_ks + 2.436 [mV]) / 14.12 [mV]))"
+    },
+    {
+      "target": "IKur conductance",
+      "native": "gKur = (1 - 0.5 * mode.AF) * gKur_base",
+      "candidate": "gKur = (1 - 0.5 * mode.AF) * (1 + 2 * mode.beta_kur) * gKur_base"
+    },
+    {
+      "target": "NaK affinity",
+      "native": "KmNai = 11 [mM]",
+      "candidate": "KmNai = 11 [mM] * (1 - 0.25 * mode.beta_nak)"
+    },
+    {
+      "target": "SERCA affinity",
+      "native": "Kmf = 0.246e-3 [mM] * 2.5",
+      "candidate": "Kmf = 0.246e-3 [mM] * (2.5 - 1.25 * mode.beta_serca)"
+    },
+    {
+      "target": "RyR activation",
+      "native": "koCa = 10 [1/mM^2/ms] * (1 + 2 * mode.AF)",
+      "candidate": "koCa = 10 [1/mM^2/ms] * (1 + 2 * mode.AF + mode.beta_ryr * (1 - mode.AF))"
+    },
+    {
+      "target": "TnC off-rate",
+      "native": "koff_tncl = 19.6e-3 [1/ms]",
+      "candidate": "koff_tncl = 19.6e-3 [1/ms] * (1 + 0.5 * mode.beta_tnc)"
+    }
+  ]
+}

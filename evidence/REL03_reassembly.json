@@ -1,0 +1,5 @@
+{
+  "html_sha256": "b7c23c911999e21562d4ea9546a4f55349455553abfbd15dd7f9d7bf49f9d60d",
+  "exact_match": true,
+  "method": "python build.py --output /tmp/rel03_rebuilt.html (archived WASM)"
+}

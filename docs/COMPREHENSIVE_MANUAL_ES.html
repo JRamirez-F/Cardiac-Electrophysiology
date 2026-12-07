@@ -1,0 +1,439 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>COMPREHENSIVE_MANUAL_ES</title><style>body{font:16px/1.65 system-ui,sans-serif;color:#233644;background:#f4f7f9;margin:0}main{max-width:1000px;margin:auto;background:white;padding:clamp(20px,5vw,60px)}h1,h2,h3{line-height:1.25;color:#193d50}h1{font-size:2.2rem}h2{border-top:1px solid #d5e0e5;padding-top:1.3em;margin-top:2em}h3{margin-top:1.7em}a{color:#176080}img{max-width:100%;height:auto;border-radius:6px;border:1px solid #d5e0e5}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-bottom:1px solid #d5e0e5;padding:9px;text-align:left;vertical-align:top}th{background:#e8f0f3}code{overflow-wrap:anywhere;background:#eef3f5;padding:2px 3px}nav{background:#edf3f6;padding:20px;border-radius:8px}nav ul{margin:.25em 0} @media print{body{background:white}main{padding:0}nav{display:none}h2,h3{break-after:avoid}tr,img{break-inside:avoid}}</style><main><nav><strong>Contenido</strong><ul><li><a href="#section-1">Arquitectura simplificada de la preparación</a></li><li><a href="#section-2">1. Qué calcula el laboratorio</a></li><li><a href="#section-3">2. Manejo del simulador</a></li><li><a href="#section-4">3. Modelos y derivación</a></li><li><a href="#section-5">4. Todos los parámetros experimentales ajustables</a></li><li><a href="#section-6">5. Señalización autonómica</a></li><li><a href="#section-7">6. Perfiles farmacológicos</a></li><li><a href="#section-8">7. Fisiopatología</a></li><li><a href="#section-9">8. Registros y medidas</a></li><li><a href="#section-10">9. ECG simplificado</a></li><li><a href="#section-11">10. Parámetros numéricos fijos</a></li><li><a href="#section-12">11. Reproducibilidad y uso docente</a></li><li><a href="#section-13">12. Índice de controles de visualización y adquisición</a></li><li><a href="#section-14">13. Referencias científicas</a></li><li><a href="#section-15">Resultados publicados y protocolos experimentales</a></li><li><a href="#section-16">Experimento propuesto: influencia electrotónica recíproca</a></li></ul></nav><h1>Manual de usuario y referencia científica</h1>
+<h2 id="section-1">Arquitectura simplificada de la preparación</h2>
+<p>Este simulador utiliza una preparación reducida de 27 células, diseñada con fines docentes y para poder ejecutarse en el navegador.</p>
+<p><img src="figures/model_architecture_es.svg" alt="Arquitectura simplificada del modelo" /></p>
+<p>La secuencia implementada es:</p>
+<ul>
+<li>1 célula marcapasos del nodo sinoauricular,</li>
+<li>1 cardiomiocito auricular,</li>
+<li>5 células nodales auriculoventriculares (<code>AN</code>, <code>N1</code>, <code>N2</code>, <code>N3</code>, <code>NH</code>),</li>
+<li>8 células de Purkinje (<code>P1</code>–<code>P8</code>),</li>
+<li>12 cardiomiocitos ventriculares (<code>V1</code>–<code>V12</code>).</li>
+</ul>
+<p>Este diagrama es deliberadamente simple y esquemático. La procedencia detallada de los modelos y las decisiones exactas de implementación se documentan en <code>SCIENTIFIC_MODEL.md</code> y <code>REFERENCES.md</code>.</p>
+<p><strong>Laboratorio virtual de electrofisiología cardíaca · RC02c · Español</strong></p>
+<h2 id="section-2">1. Qué calcula el laboratorio</h2>
+<p>Se trata de un experimento numérico, no de una reproducción de respuestas fisiológicas pregrabadas. Los modelos iónicos publicados especifican ecuaciones diferenciales para el potencial de membrana, variables de compuerta, concentraciones y mecanismos de regulación. En una formulación normalizada por la capacitancia, dV/dt = −(suma de densidades de corrientes iónicas + estímulo + corriente de acoplamiento). Una variable de compuerta x puede satisfacer dx/dt = (x∞(V)−x)/τ(V). Estas expresiones son ilustrativas: algunos modelos utilizan permeación de Goldman–Hodgkin–Katz, transiciones de Markov y flujos de concentración. Las ecuaciones ejecutadas se encuentran en <code>application_source/upstreamSource.js</code> y <code>engine/ionic_ph01.c</code>. Las respuestas dependen de los estados iniciales, parámetros, paso temporal y acoplamiento. Los factores de intervención y retardos entre regiones son decisiones explícitas de implementación; las respuestas eléctricas se calculan. Sin finalidad clínica.</p>
+<p><img src="assets/overview_es.png" alt="Interfaz real RC02c" /></p>
+<p><strong>Procedencia:</strong> distinguir el modelo publicado de las adaptaciones propias y del método numérico. Una referencia de un modelo no valida automáticamente los intervalos seleccionables, retardos o extrapolaciones farmacológicas. Consultar <a href="../licensing/SOURCE_IDENTITY.csv">identidad de las fuentes</a>. Se enumeran todos los controles experimentales ajustables; las constantes cinéticas fijas se conservan en las ecuaciones editables y registros históricos.</p>
+<h2 id="section-3">2. Manejo del simulador</h2>
+<p>Al entrar, seleccionar idioma en el tutorial y pulsar Reproducir para iniciar el cálculo. Esperar varios ciclos basales completos antes de intervenir. La iluminación indica activación eléctrica, no contracción. Pausar detiene el avance; Reiniciar todo borra el experimento y recupera la preparación inicial. Exportar antes de reiniciar o cambiar idioma. Abrir los paneles necesarios. El tiempo simulado es distinto del tiempo real; la velocidad efectiva depende del equipo.</p>
+<h2 id="section-4">3. Modelos y derivación</h2>
+<h3>Nodo sinoauricular</h3>
+<p>Una célula marcapasos; modelo humano de Fabbri derivado del de conejo de Severi, extensión electrolítica y cascada AC–AMPc–PKA. La integración propia conserva ecuaciones basales y adapta el acoplamiento de señalización; ganancia provisional 0,5 del desplazamiento de ICaL. Las entradas son concentraciones del modelo, no índices universales de tono simpático.</p>
+<p><a href="https://doi.org/10.1113/JP273259">S1 — Fabbri et al. (2017)</a>; <a href="https://doi.org/10.1016/j.bpj.2019.07.037">S2 — Loewe et al. (2019)</a>; <a href="https://doi.org/10.1113/JP287557">S3 — Linder et al. (2025)</a>.</p>
+<h3>Cardiomiocito auricular</h3>
+<p>Una célula auricular de 42 estados, MMT Voigt–Heijman 20251006 derivado de Grandi. Se añaden órdenes adrenérgicas y colinérgicas filtradas; modo AF fijo a cero. K y Cl intracelulares fijos; sin reentrada ni fibrilación auricular tisular. Estímulo tras activación sinoauricular aceptada y retardo de 30 ms.</p>
+<p><a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">A1 — Grandi et al. (2011)</a>; <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">A2 — Voigt</a>.</p>
+<h3>Nodo auriculoventricular</h3>
+<p>Modelo de conejo derivado de Inada: AN, tres células N y NH; 145 estados y conductancia de acoplamiento de 2 nS. INa rápida presente en AN/NH y coeficiente cero en las N centrales. Estimulación de AN por captura auricular o de forma independiente. La especie y topología limitan la interpretación. Se conservan fuentes CellML corregidas y antiguas; N2 documenta problemas de reproducibilidad, no certifica que se hayan aplicado todas las correcciones.</p>
+<p><a href="https://doi.org/10.1016/j.bpj.2009.06.056">N1 — Inada et al. (2009)</a>; <a href="https://doi.org/10.1371/journal.pone.0254749">N2 — Countering reproducibility issues in mathematical models with software engineering techniques: A case study using a one-dimensional mathematical model of the atrioventricular node (2021)</a>.</p>
+<h3>Haz de His y fibras de Purkinje</h3>
+<p>Ocho células de Purkinje de 46 estados (MMT 20240904) acopladas en cadena con separación de 250 µm; las cuatro proximales reciben el estímulo de relevo. Cinética y manejo de calcio específicos del modelo humano. La red y la unión Purkinje-ventrículo son decisiones propias; no existe árbol anatómico ni ritmo de escape validado.</p>
+<p><a href="https://doi.org/10.1016/j.yjmcc.2020.04.001">P1 — Trovato et al. (2020)</a>.</p>
+<h3>Cardiomiocitos ventriculares</h3>
+<p>Doce cardiomiocitos endocárdicos ToR-ORd-dynCl de 45 estados. El cloro dinámico es una actualización posterior al modelo de cloro fijo de 2019. El motor P/V integra 908 estados y acoplamiento bidireccional; sin estímulo ventricular directo en el laboratorio habitual. No representa la heterogeneidad transmural ni el corazón completo.</p>
+<p><a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>; <a href="https://doi.org/10.1101/2020.06.01.127043">V2 — Tomek et al. (2020)</a>.</p>
+<h2 id="section-5">4. Todos los parámetros experimentales ajustables</h2>
+<p>Los factores son fracciones conservadas: 50% significa f=0,5, no reducción del 50% de todas las corrientes medidas. Opciones genéricas: 25, 50, 75, 90, 100, 125, 150, 200%; 100% nativo. Aplicar cambios confirma la región; Aplicar todos confirma todas las selecciones. Los coeficientes del código conservan unidades nativas, no armonizadas.</p>
+<p><img src="assets/interventions_es.png" alt="Intervention panel" /></p>
+<h3>Nodo sinoauricular</h3>
+<p><a href="https://doi.org/10.1113/JP273259">S1 — Fabbri et al. (2017)</a>; <a href="https://doi.org/10.1016/j.bpj.2019.07.037">S2 — Loewe et al. (2019)</a>; <a href="https://doi.org/10.1113/JP287557">S3 — Linder et al. (2025)</a></p>
+<p><strong>INa (<code>fac_SAN_0</code>)</strong> — Corriente rápida de Na⁺: despolarización regenerativa y excitabilidad; su reducción puede dificultar la propagación.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>i_Na.g_Na = 0.0223 × f</code>.</p>
+<p><strong>ICaL (<code>fac_SAN_1</code>)</strong> — Corriente de Ca²⁺ de tipo L: corriente entrante durante la despolarización, meseta y entrada de calcio; especialmente importante en la excitación nodal.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>i_CaL.P_CaL = 0.5046812 × f</code>.</p>
+<p><strong>IKr (<code>fac_SAN_2</code>)</strong> — Corriente rectificadora tardía rápida de K⁺: corriente repolarizante saliente; su reducción puede prolongar la repolarización.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>i_Kr.g_Kr = 0.004989099 × sqrt(Ko/5.4) × f</code>.</p>
+<p><strong>IKs (<code>fac_SAN_3</code>)</strong> — Corriente rectificadora tardía lenta de K⁺: contribuye a la reserva de repolarización; el efecto depende de la frecuencia y del modelo.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>i_Ks.g_Ks_ = 0.000863714 × f</code>.</p>
+<p><strong>ISO (nM) (<code>iso</code>)</strong> — Isoproterenol, agonista β-adrenérgico; estimula la regulación del automatismo dependiente de AMPc. Concentración del modelo, no dosis sistémica.</p>
+<p>Valor basal / opciones / unidades: 0 / 0, 10, 100, 1000 / nM.</p>
+<p>Correspondencia implementada: <code>Rate_modulation_experiments.Iso_cas → u[0]; cAMP.kiso</code>.</p>
+<p><strong>ACh (nM) (<code>ach</code>)</strong> — Acetilcolina; modifica la señalización muscarínica y GIRK/IKACh. Puede reducir el automatismo.</p>
+<p>Valor basal / opciones / unidades: 0 / 0, 10, 100, 1000 / nM.</p>
+<p>Correspondencia implementada: <code>Rate_modulation_experiments.ACh_cas → u[1]; cAMP.kach and donor IKACh</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>ko</code>)</strong> — El K⁺ extracelular modifica potenciales de equilibrio, corrientes y disponibilidad a través del potencial de membrana; los efectos pueden ser no monótonos.</p>
+<p>Valor basal / opciones / unidades: 5.4 / 3.2, 3.5, 5.4, 7 / mM.</p>
+<p>Correspondencia implementada: <code>Ionic_values.Ko → u[2]</code>.</p>
+<p><strong>Ca²⁺ outside (mM) (<code>cao</code>)</strong> — El Ca²⁺ extracelular modifica la fuerza impulsora, entrada y retroalimentación dependiente de calcio; no es calcio intracelular ni un baño global.</p>
+<p>Valor basal / opciones / unidades: 1.8 / 1.2, 1.8, 2.4 / mM.</p>
+<p>Correspondencia implementada: <code>Ionic_values.Cao → u[3]</code>.</p>
+<h3>Cardiomiocito auricular</h3>
+<p><a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">A1 — Grandi et al. (2011)</a>; <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">A2 — Voigt</a></p>
+<p><strong>INa (<code>fac_Atrium_0</code>)</strong> — Corriente rápida de Na⁺: despolarización regenerativa y excitabilidad; su reducción puede dificultar la propagación.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>ina.gNa = 23 × f</code>.</p>
+<p><strong>ICaL (<code>fac_Atrium_1</code>)</strong> — Corriente de Ca²⁺ de tipo L: corriente entrante durante la despolarización, meseta y entrada de calcio; especialmente importante en la excitación nodal.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>ical.scale = (1 + 0.5 β) × f</code>.</p>
+<p><strong>IKr (<code>fac_Atrium_2</code>)</strong> — Corriente rectificadora tardía rápida de K⁺: corriente repolarizante saliente; su reducción puede prolongar la repolarización.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>ikr.gKr = 0.035 × f</code>.</p>
+<p><strong>IKs (<code>fac_Atrium_3</code>)</strong> — Corriente rectificadora tardía lenta de K⁺: contribuye a la reserva de repolarización; el efecto depende de la frecuencia y del modelo.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>iks.gKs_base = 0.0035 × f; gKs = (1 + AF + 2β) × gKs_base</code>.</p>
+<p><strong>β drive (%) (<code>abeta</code>)</strong> — Orden adrenérgica normalizada, no concentración. Modula ICaL, IKs, IKur, bomba Na/K, SERCA, RyR y troponina C.</p>
+<p>Valor basal / opciones / unidades: 0 / 0, 25, 50, 75, 100 / %.</p>
+<p>Correspondencia implementada: <code>mode.beta_command → u[0]; dβ/dt=(command−β)/5000 ms</code>.</p>
+<p><strong>IKACh target (%) (<code>achatr</code>)</strong> — Activación diana de la vía colinérgica de K⁺, no porcentaje de bloqueo; depende también del voltaje, Na⁺ y K⁺.</p>
+<p>Valor basal / opciones / unidades: 0 / 0, 9.1, 33.3, 50, 80, 90.9 (internal: 0, .0125, .0625, .125, .5, 1.25) / % target / internal CCh command.</p>
+<p>Correspondencia implementada: <code>ikach.cch_command → u[1]; dC/dt=(command−C)/1000 ms; activation C/(C+0.125)</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>ako</code>)</strong> — El K⁺ extracelular modifica potenciales de equilibrio, corrientes y disponibilidad a través del potencial de membrana; los efectos pueden ser no monótonos.</p>
+<p>Valor basal / opciones / unidades: 5.4 / 3.2, 2.5, 3.5, 5.4, 7, 9 / mM.</p>
+<p>Correspondencia implementada: <code>ion.K_o → u[4]</code>.</p>
+<p><strong>Ca²⁺ outside (mM) (<code>acao</code>)</strong> — El Ca²⁺ extracelular modifica la fuerza impulsora, entrada y retroalimentación dependiente de calcio; no es calcio intracelular ni un baño global.</p>
+<p>Valor basal / opciones / unidades: 1.8 / .9, 1.2, 1.8, 2.4, 3 / mM.</p>
+<p>Correspondencia implementada: <code>ion.Ca_o → u[5]</code>.</p>
+<p><strong>Na⁺ outside (mM) (<code>anao</code>)</strong> — El Na⁺ extracelular modifica la fuerza impulsora del sodio y términos de intercambio/bombeo auriculares.</p>
+<p>Valor basal / opciones / unidades: 140 / 120, 130, 140, 150, 160 / mM.</p>
+<p>Correspondencia implementada: <code>ion.Na_o → u[6]</code>.</p>
+<h3>Nodo auriculoventricular</h3>
+<p><a href="https://doi.org/10.1016/j.bpj.2009.06.056">N1 — Inada et al. (2009)</a>; <a href="https://doi.org/10.1371/journal.pone.0254749">N2 — Countering reproducibility issues in mathematical models with software engineering techniques: A case study using a one-dimensional mathematical model of the atrioventricular node (2021)</a></p>
+<p><strong>INa (<code>fac_AVN_0</code>)</strong> — Corriente rápida de Na⁺: despolarización regenerativa y excitabilidad; su reducción puede dificultar la propagación.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>PH.AVN[0]: AN/NH native coefficient 5e-7 × f; N1–N3 zero</code>.</p>
+<p><strong>IKr (<code>fac_AVN_2</code>)</strong> — Corriente rectificadora tardía rápida de K⁺: corriente repolarizante saliente; su reducción puede prolongar la repolarización.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>PH.AVN[2]: AN 0.0015, N1–N3 0.0035, NH 0.002, each × f</code>.</p>
+<p><strong>Input source (<code>avnMode</code>)</strong> — Seguir captura auricular o estimular AN independientemente; no se impone captura ventricular.</p>
+<p>Valor basal / opciones / unidades: Atrial capture / Atrial capture, Independent pacing / mode.</p>
+<p>Correspondencia implementada: <code>avnMode: follow / paced</code>.</p>
+<p><strong>Lab BCL (ms) (<code>avnBCL</code>)</strong> — Longitud de ciclo básica de estimulación independiente de AN; sin efecto en modo de seguimiento. Permite estudiar recuperación y conducción.</p>
+<p>Valor basal / opciones / unidades: 825 / 825, 325, 225, 190, 175, 150 / ms.</p>
+<p>Correspondencia implementada: <code>avnBCL; nextAVNStim increment in paced mode</code>.</p>
+<p><strong>ACh (µM) (<code>avnAch</code>)</strong> — Acetilcolina en la formulación nodal; las unidades y mecanismos difieren de los controles sinoauricular y auricular.</p>
+<p>Valor basal / opciones / unidades: 0 / 0, 0.05, 0.1, 0.2, 0.35, 0.5, 1 / µM.</p>
+<p>Correspondencia implementada: <code>AVN inputs u[0]</code>.</p>
+<p><strong>gCaL (% native) (<code>avnG</code>)</strong> — Escala de conductancia de Ca²⁺ tipo L; modifica despolarización y conducción. Puede producir fallo sostenido, no un patrón de bloqueo predefinido.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200 / %.</p>
+<p>Correspondencia implementada: <code>AVN inputs u[1]; AN 0.0185, N1–N3 0.009, NH 0.021 × u[1] × PH.AVN[1]</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>avnK</code>)</strong> — El K⁺ extracelular modifica potenciales de equilibrio, corrientes y disponibilidad a través del potencial de membrana; los efectos pueden ser no monótonos.</p>
+<p>Valor basal / opciones / unidades: 5.4 / 3.2, 3, 4, 5.4, 7, 9 / mM.</p>
+<p>Correspondencia implementada: <code>AVN inputs u[2]</code>.</p>
+<h3>Haz de His y fibras de Purkinje</h3>
+<p><a href="https://doi.org/10.1016/j.yjmcc.2020.04.001">P1 — Trovato et al. (2020)</a></p>
+<p><strong>INa (<code>fac_Purkinje_0</code>)</strong> — Corriente rápida de Na⁺: despolarización regenerativa y excitabilidad; su reducción puede dificultar la propagación.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>pp[2]; ina.gNa = 39.4572 × f</code>.</p>
+<p><strong>ICaL (<code>fac_Purkinje_1</code>)</strong> — Corriente de Ca²⁺ de tipo L: corriente entrante durante la despolarización, meseta y entrada de calcio; especialmente importante en la excitación nodal.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>pp[3]; ical.PCa scaling</code>.</p>
+<p><strong>IKr (<code>fac_Purkinje_2</code>)</strong> — Corriente rectificadora tardía rápida de K⁺: corriente repolarizante saliente; su reducción puede prolongar la repolarización.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>pp[4]; ikr.gKr = 0.0342 × f</code>.</p>
+<p><strong>IKs (<code>fac_Purkinje_3</code>)</strong> — Corriente rectificadora tardía lenta de K⁺: contribuye a la reserva de repolarización; el efecto depende de la frecuencia y del modelo.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>pp[7]; iks.gKs = 0.0029 × f</code>.</p>
+<p><strong>INaL (<code>fac_Purkinje_4</code>)</strong> — Corriente tardía de Na⁺: componente entrante sostenido durante el potencial de acción; su aumento puede prolongar la meseta.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>pp[8]; inal.gNaL = 0.0189 × f</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>pK</code>)</strong> — El K⁺ extracelular modifica potenciales de equilibrio, corrientes y disponibilidad a través del potencial de membrana; los efectos pueden ser no monótonos.</p>
+<p>Valor basal / opciones / unidades: 5.4 / 3.2, 3.5, 4, 5.4, 7, 9 / mM.</p>
+<p>Correspondencia implementada: <code>pp[0]</code>.</p>
+<p><strong>Ca²⁺ outside (mM) (<code>pCa</code>)</strong> — El Ca²⁺ extracelular modifica la fuerza impulsora, entrada y retroalimentación dependiente de calcio; no es calcio intracelular ni un baño global.</p>
+<p>Valor basal / opciones / unidades: 1.8 / 1.2, 1.8, 2.4 / mM.</p>
+<p>Correspondencia implementada: <code>pp[1]</code>.</p>
+<h3>Cardiomiocitos ventriculares</h3>
+<p><a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>; <a href="https://doi.org/10.1101/2020.06.01.127043">V2 — Tomek et al. (2020)</a></p>
+<p><strong>INa (<code>fac_Ventricle_0</code>)</strong> — Corriente rápida de Na⁺: despolarización regenerativa y excitabilidad; su reducción puede dificultar la propagación.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>vp[2] = 11.7802 × f; INa.GNa</code>.</p>
+<p><strong>ICaL (<code>fac_Ventricle_1</code>)</strong> — Corriente de Ca²⁺ de tipo L: corriente entrante durante la despolarización, meseta y entrada de calcio; especialmente importante en la excitación nodal.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>vp[3] = 0.000083757 × f; ICaL.PCa_b</code>.</p>
+<p><strong>IKr (<code>fac_Ventricle_2</code>)</strong> — Corriente rectificadora tardía rápida de K⁺: corriente repolarizante saliente; su reducción puede prolongar la repolarización.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>vp[1] = 0.0321 × f; IKr.GKr_b</code>.</p>
+<p><strong>IKs (<code>fac_Ventricle_3</code>)</strong> — Corriente rectificadora tardía lenta de K⁺: contribuye a la reserva de repolarización; el efecto depende de la frecuencia y del modelo.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>vp[4] = f; native IKs.GKs_b 0.0011</code>.</p>
+<p><strong>INaL (<code>fac_Ventricle_4</code>)</strong> — Corriente tardía de Na⁺: componente entrante sostenido durante el potencial de acción; su aumento puede prolongar la meseta.</p>
+<p>Valor basal / opciones / unidades: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Correspondencia implementada: <code>vp[5] = f; native INaL.GNaL_b 0.0279</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>vK</code>)</strong> — El K⁺ extracelular modifica potenciales de equilibrio, corrientes y disponibilidad a través del potencial de membrana; los efectos pueden ser no monótonos.</p>
+<p>Valor basal / opciones / unidades: 5 / 3.2, 3.5, 4, 5, 7, 9 / mM.</p>
+<p>Correspondencia implementada: <code>vp[0]</code>.</p>
+<h2 id="section-6">5. Señalización autonómica</h2>
+<p>La extensión sinoauricular se fundamenta en <a href="https://doi.org/10.1113/JP287557">S3 — Linder et al. (2025)</a>; <a href="https://doi.org/10.1152/ajpheart.00076.2016">S4 — Behar &amp; Yaniv (2016)</a>. ISO y ACh modulan la regulación dependiente de AMPc/GIRK; la adaptación propia incluye ganancia provisional 0,5 del desplazamiento de ICaL. En la aurícula, β se aproxima exponencialmente a la orden con τ=5000 ms. Los efectos estáticos proceden del código de Grandi y la interpolación dinámica es propia. Para β=1, AF=0 y factores nativos: escala ICaL 1,5, argumento de voltaje +3 mV; conductancias IKs e IKur ×3, argumento IKs +40 mV; KmNai de bomba Na/K 11→8,25 mM; Kmf de SERCA 0,000615→0,0003075 mM; coeficiente de activación RyR ×2; tasa de disociación de troponina C ×1,5. Son parámetros de ecuaciones, no cambios idénticos de todas las corrientes. La variable colinérgica C se aproxima a la orden con τ=1000 ms; activación C/(C+0,125). La ACh del NAV no es intercambiable con estas órdenes. Consultar <a href="../registries/historical_model_registries/Atrial_beta_mapping.json">correspondencias archivadas</a> y <a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">A1 — Grandi et al. (2011)</a>; <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">A2 — Voigt</a>.</p>
+<h2 id="section-7">6. Perfiles farmacológicos</h2>
+<p>Seleccionar Farmacología, elegir un perfil y aplicar. Los factores multiplican parámetros nativos en un límite temporal común, sin reiniciar estados iónicos. Restaurar antes de elegir otro perfil. Son intervenciones agudas, sin cinética de unión ni farmacocinética. Las concentraciones de referencia históricas NO son dosis clínicas ni controles de la interfaz. Para bloqueo simple del poro, fracción conservada f=1/(1+(C/IC50)^h), con h=1 en el registro candidato. Los factores no indicados valen uno.</p>
+<h3>Mexiletine</h3>
+<p>Tomek 2019 Fig. 5C; referencia V de 10 µM. INa auricular 0,95 y bloqueo tardío P son extrapolaciones propias. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Cardiomiocito auricular: INa ×0.95</li>
+<li>Haz de His y fibras de Purkinje: INaL ×0.46</li>
+<li>Cardiomiocitos ventriculares: ICaL ×0.8, IKr ×0.91, INaL ×0.46</li>
+</ul>
+<h3>Dofetilide</h3>
+<p>Tomek 2019 Fig. 4A/B; referencia V 0,1 µM. A/P 0,5 son aproximaciones; V 0,15 queda fuera de las opciones genéricas. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Cardiomiocito auricular: IKr ×0.5</li>
+<li>Haz de His y fibras de Purkinje: IKr ×0.5</li>
+<li>Cardiomiocitos ventriculares: IKr ×0.15</li>
+</ul>
+<h3>Lidocaine</h3>
+<p>10 µM ilustrativos; IC50 INa 44, INaL 10,79 µM citadas en apéndice de Tomek (Passini/Crumb); INa auricular 0,95 es propia. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Cardiomiocito auricular: INa ×0.95</li>
+<li>Haz de His y fibras de Purkinje: INa ×0.814815, INaL ×0.519</li>
+<li>Cardiomiocitos ventriculares: INa ×0.814815, INaL ×0.519</li>
+</ul>
+<h3>Flecainide</h3>
+<p>44 µM ilustrativos; IC50 INa 127, INaL 44 µM de Nagatomo citadas en Tomek; extrapolación regional aproximada. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Cardiomiocito auricular: INa ×0.74269</li>
+<li>Haz de His y fibras de Purkinje: INa ×0.74269, INaL ×0.5</li>
+<li>Cardiomiocitos ventriculares: INa ×0.74269, INaL ×0.5</li>
+</ul>
+<h3>Quinidine</h3>
+<p>Trovato 2022 Tabla 1, 3 µM; IC50 INa 35, ICaL 2,9, IKr 1,26 µM. Ito candidato no integrado. <a href="https://doi.org/10.3389/ftox.2022.992650">D1 — Trovato et al. (2022)</a>.</p>
+<ul>
+<li>Cardiomiocito auricular: INa ×0.921053, ICaL ×0.491525, IKr ×0.295775</li>
+<li>Haz de His y fibras de Purkinje: INa ×0.921053, ICaL ×0.491525, IKr ×0.295775</li>
+<li>Cardiomiocitos ventriculares: INa ×0.921053, ICaL ×0.491525, IKr ×0.295775</li>
+</ul>
+<h3>Verapamil</h3>
+<p>Trovato 2022 Tabla 1, 0,1 µM; IC50 INa 29, ICaL 0,2, IKr 0,6 µM. ICaL SAN 0,9 y NAV 0,85 son ajustes propios tras pruebas, no IC50 nodales publicadas. Ito omitida. <a href="https://doi.org/10.3389/ftox.2022.992650">D1 — Trovato et al. (2022)</a>.</p>
+<ul>
+<li>Nodo sinoauricular: ICaL ×0.9</li>
+<li>Cardiomiocito auricular: ICaL ×0.666667</li>
+<li>Nodo auriculoventricular: ICaL ×0.85</li>
+<li>Haz de His y fibras de Purkinje: INa ×0.996564, ICaL ×0.666667, IKr ×0.857143</li>
+<li>Cardiomiocitos ventriculares: INa ×0.996564, ICaL ×0.666667, IKr ×0.857143</li>
+</ul>
+<h2 id="section-8">7. Fisiopatología</h2>
+<table>
+<thead>
+<tr>
+  <th>Perfil</th>
+  <th>Intervención real</th>
+  <th>Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>LQT2-like</td>
+  <td>IKr P/V ×0,5</td>
+  <td>Menor reserva de repolarización</td>
+</tr>
+<tr>
+  <td>LQT3-like</td>
+  <td>INaL P/V ×2</td>
+  <td>Corriente entrante sostenida</td>
+</tr>
+<tr>
+  <td>SQT1-like</td>
+  <td>IKr P/V ×1,5</td>
+  <td>Repolarización más rápida</td>
+</tr>
+<tr>
+  <td>Hiperpotasemia</td>
+  <td>K extracelular 7 mM en las cinco regiones</td>
+  <td>Despolarización basal y disponibilidad de Na⁺</td>
+</tr>
+<tr>
+  <td>Hipopotasemia</td>
+  <td>K extracelular 3,2 mM en las cinco regiones</td>
+  <td>Hiperpolarización y prolongación en la preparación ensayada</td>
+</tr>
+<tr>
+  <td>Bradicardia sinusal</td>
+  <td>ICaL SAN ×0,9</td>
+  <td>Reducción de frecuencia espontánea</td>
+</tr>
+<tr>
+  <td>Deterioro progresivo de conducción AV</td>
+  <td>ICaL NAV ×0,75</td>
+  <td>Retardo y posible fallo sostenido, sin patrón de bloqueo impuesto</td>
+</tr>
+</tbody>
+</table>
+<p>Factores elegidos y ensayados en el proyecto, no mutaciones específicas ni predicciones clínicas. Referencias de base: <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>; <a href="https://doi.org/10.1016/j.bpj.2009.06.056">N1 — Inada et al. (2009)</a>. Resultados históricos DS02 de APD90 media V1: basal 285,20 ms; LQT2 379,29; LQT3 360,89; SQT1 229,90; hiperpotasemia 230,72; hipopotasemia 363,53. Son resultados de ensayos cortos históricos, no valores garantizados de la interfaz final. LQT1 y trastornos globales de calcio no se incorporaron como perfiles definitivos. Consultar <a href="VALIDATION.md">validación</a>.</p>
+<h2 id="section-9">8. Registros y medidas</h2>
+<p><img src="assets/ap_es.png" alt="Comparación celular" /></p>
+<p>Potencial en mV; los registros de calcio son concentraciones citosólicas de los modelos, no fluorescencia. Corrientes adicionales auriculares INa, ICaL, IKur, IKACh y del NAV ICaL, IKACh, IKr, INaCa en pA/pF; Cai del NAV en nM. Seleccionar célula o nodo y comprobar unidades. Los marcadores indican cruces de activación, no inicio del estímulo. Activar Cursores, seleccionar A/B y situarlos sobre el registro. Los valores detallados corresponden a la instantánea conservada anterior más próxima.</p>
+<p>La comparación celular necesita dos eventos adyacentes válidos; el control corresponde a un ciclo completo anterior a la intervención. Capturar el último ciclo completo de la condición vigente. Se exigen 40 ms previos, separación de eventos ≥80 ms y ≥20 muestras; se conserva hasta 300 ms de historia previa. Basal = mínimo previo, pico = máximo entre −3 y +100 ms, pendiente máxima muestreada entre −20 y +30 ms. Medida tipo APD90 = tiempo desde activación hasta primer cruce descendente del nivel basal + 0,1×(pico−basal), tras el pico y con amplitud &gt;10 mV; interpolación lineal. No equivale necesariamente a APD90 desde umbral. Muestras cada 0,2 ms limitan pendiente y tiempo; sin cruce, no hay medida válida.</p>
+<h2 id="section-10">9. ECG simplificado</h2>
+<p><img src="assets/ecg_es.png" alt="Comparación ECG" /></p>
+<p>E(t)=0,01[V1(t)−V12(t)]+0,0012[A(t)−A(t−30 ms)]. Voltajes en mV, salida en unidades arbitrarias. Proyección propia reducida, sin torso ni derivación II clínica. El segundo término supone separación espacial auricular efectiva. Refinado/Suave aplican filtro gaussiano simétrico únicamente al término auricular (σ 8/12 ms, ±3σ), sin modificar el ventricular. Hasta 36 ms de cálculo adelantado para alinear. Escala fija 0,92458 mV equivalentes/u.a., no calibración clínica. QRS estrecho por cadena corta; ST puede no ser isoeléctrico; P/T aproximadas. Se omite la contribución directa del sistema de conducción. Para dos ciclos completos se necesitan tres límites auriculares; alinear por despolarización auricular para estudiar bloqueo, o ventricular si existe respuesta. Sin estiramiento temporal. No aplicar criterios clínicos de QT/PR.</p>
+<h2 id="section-11">10. Parámetros numéricos fijos</h2>
+<p>SAN: RK4 máximo 20 µs; aurícula RK4 máximo 5 µs; NAV RK4 máximo 10 µs con reducción de paso; P/V método Lawson RK4 de factor integrante para compuertas seleccionadas y RK4 ordinario en los demás estados, máximo 0,04 ms con restricciones adicionales. P/V: 908 estados; separación 250 µm; capacitancias P 399,1393461825 pF y V 153,3576 pF; conductancias internas C×0,9/0,0625 (P) y C×0,1171/0,0625 (V), unión 100 nS. Relevo SAN→A +30 ms; A→AN −2 nA durante 1 ms; NH→P +20 ms, −66 A/F durante 2 ms en cuatro nodos proximales. Muestreo 0,2 ms, lotes 8 ms, instantáneas 8 ms. Los estados iniciales son fijos y se recuperan al reiniciar. Estos ajustes son de la implementación propia, no parámetros publicados como red completa. Myokit se utilizó como referencia de desarrollo (<a href="https://doi.org/10.1016/j.pbiomolbio.2015.12.008">M1 — Clerx et al. (2016)</a>); el navegador ejecuta otros motores. Consultar <a href="SCIENTIFIC_MODEL.md">arquitectura</a> y <a href="../BUILD.md">compilación</a>.</p>
+<h2 id="section-12">11. Reproducibilidad y uso docente</h2>
+<p>Reiniciar, seleccionar célula y modo de registro, esperar control completo, anotar longitud de ciclo basal, aplicar intervención, registrar instante efectivo y duración, esperar ciclos completos, capturar y exportar CSV/diagnósticos/configuración. Para comparaciones independientes, reiniciar: el lavado no restablece el estado iónico previo. JSON de configuración no es un punto de restauración del estado. CSV contiene muestras conservadas, no todos los estados del integrador. Contrastar la hipótesis con las respuestas calculadas. Ante ausencia de propagación, inspeccionar registros antes y después; ante fallo numérico, guardar diagnóstico y no interpretarlo como patología. Consultar <a href="LIMITATIONS.md">limitaciones</a> y <a href="CLASSROOM_EXERCISES.md">prácticas</a>.</p>
+<h2 id="section-13">12. Índice de controles de visualización y adquisición</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Opciones (interfaz inglesa / código)</th>
+  <th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>speed</code></td>
+  <td>0.1×, 0.2×, 0.25×, 0.5×, 1×, Max · hardware limited</td>
+  <td>Velocidad solicitada, no paso de integración</td>
+</tr>
+<tr>
+  <td><code>recording</code></td>
+  <td>Left-to-right sweep, Rolling window</td>
+  <td>Barrido o ventana móvil</td>
+</tr>
+<tr>
+  <td><code>timebase</code></td>
+  <td>20 ms, 100 ms, 500 ms, 1 s, 3.3 s, 10 s, 30 s, 1 min, 2 min, 5 min, Fit recording, Custom…</td>
+  <td>Duración visible, no duración calculada</td>
+</tr>
+<tr>
+  <td><code>displayRefresh</code></td>
+  <td>Auto (15–30 fps), 30 fps, 15 fps · Eco</td>
+  <td>Frecuencia de dibujo</td>
+</tr>
+<tr>
+  <td><code>traceHeight</code></td>
+  <td>Compact, Normal, Tall</td>
+  <td>Altura visual</td>
+</tr>
+<tr>
+  <td><code>voltageScale</code></td>
+  <td>Fixed, Auto</td>
+  <td>Límites fijos/automáticos del eje</td>
+</tr>
+<tr>
+  <td><code>historyBudget</code></td>
+  <td>64 MiB, 128 MiB, 256 MiB, 512 MiB, Entire session (RAM; caution)</td>
+  <td>Presupuesto de memoria; 0 sin límite</td>
+</tr>
+<tr>
+  <td><code>compareCell</code></td>
+  <td>SAN, A, AN, N1, N2, N3, NH, P1, P2, P3, P4, P5, P6, P7, P8, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12</td>
+  <td>Célula para comparación de PA</td>
+</tr>
+<tr>
+  <td><code>sanExtra</code></td>
+  <td>None, Cytosolic Ca²⁺</td>
+  <td>Calcio citosólico opcional</td>
+</tr>
+<tr>
+  <td><code>atrialExtra</code></td>
+  <td>None, Cytosolic Ca²⁺, INa (pA/pF), ICaL (pA/pF), IKur (pA/pF), IKACh (pA/pF)</td>
+  <td>Registro de calcio/corriente opcional</td>
+</tr>
+<tr>
+  <td><code>avnView</code></td>
+  <td>AN, N1, N2, N3, NH, All five cells</td>
+  <td>Seleccionar célula o superposición NAV</td>
+</tr>
+<tr>
+  <td><code>avnCell</code></td>
+  <td>AN, N1, N2, N3, NH</td>
+  <td>Célula NAV para registro adicional</td>
+</tr>
+<tr>
+  <td><code>avnSignal</code></td>
+  <td>None, ICaL (pA/pF), IKACh (pA/pF), IKr (pA/pF), INaCa (pA/pF), Cai (nM)</td>
+  <td>Variable adicional NAV</td>
+</tr>
+<tr>
+  <td><code>pNode</code></td>
+  <td>P1 · proximal, P2, P3, P4, P5, P6, P7, P8 · junction</td>
+  <td>Nodo de registro de Purkinje</td>
+</tr>
+<tr>
+  <td><code>pExtra</code></td>
+  <td>None, Cytosolic Ca²⁺</td>
+  <td>Calcio opcional</td>
+</tr>
+<tr>
+  <td><code>vNode</code></td>
+  <td>V1 · junction, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12 · distal</td>
+  <td>Nodo de registro ventricular</td>
+</tr>
+<tr>
+  <td><code>ventExtra</code></td>
+  <td>None, Cytosolic Ca²⁺</td>
+  <td>Calcio opcional</td>
+</tr>
+<tr>
+  <td><code>ecgMode</code></td>
+  <td>Raw, Refined · σ 8 ms, Soft · σ 12 ms</td>
+  <td>Filtrado del ECG, no dinámica iónica</td>
+</tr>
+<tr>
+  <td><code>ecgAlign</code></td>
+  <td>Atrial activation, Ventricular activation</td>
+  <td>Referencia temporal de comparación ECG</td>
+</tr>
+<tr>
+  <td><code>drugProfile</code></td>
+  <td>No drug / washout, Mexiletine, Dofetilide, Lidocaine, Flecainide (approx.), Quinidine (approx.), Verapamil (approx.)</td>
+  <td>Perfil farmacológico pendiente</td>
+</tr>
+<tr>
+  <td><code>dsProfile</code></td>
+  <td>Healthy condition, LQT2-like, LQT3-like, SQT1-like, Hyperkalemia, Hypokalemia, Sinus bradycardia, Progressive AV conduction impairment</td>
+  <td>Perfil fisiopatológico pendiente</td>
+</tr>
+</tbody>
+</table>
+<p>Controles adicionales: Reproducir/Pausa (global, repetido por panel), Reiniciar todo, Tutorial, pantalla completa, segundos personalizados y establecer, inspeccionar PA distal ventricular mientras sigue la integración, zoom ±, desplazamiento temporal, En directo, ajustar registro, Cursores A/B/Borrar, marcadores de activación, visibilidad de cadena, intensidad de iluminación (solo visual), exportar registros y diagnóstico, capturar último ciclo, superposición/sombreado ECG y expandir, capturar dos ciclos, aplicar región/global, lavado/restauración, guardar/cargar JSON. El selector de idioma recarga la interfaz. Los ajustes visuales no cambian la cinética iónica.</p>
+<h2 id="section-14">13. Referencias científicas</h2>
+<ul>
+<li><strong>S1.</strong> Fabbri et al. (2017), Computational analysis of the human sinus node action potential: model development and effects of mutations. <a href="https://doi.org/10.1113/JP273259">DOI</a>.</li>
+<li><strong>S2.</strong> Loewe et al. (2019), Hypocalcemia-Induced Slowing of Human Sinus Node Pacemaking. <a href="https://doi.org/10.1016/j.bpj.2019.07.037">DOI</a>.</li>
+<li><strong>S3.</strong> Linder et al. (2025), Sympathetic stimulation can compensate for hypocalcaemia-induced bradycardia in human and rabbit sinoatrial node cells. <a href="https://doi.org/10.1113/JP287557">DOI</a>.</li>
+<li><strong>S4.</strong> Behar &amp; Yaniv (2016), Dynamics of PKA phosphorylation and gain of function in cardiac pacemaker cells: a computational model analysis. <a href="https://doi.org/10.1152/ajpheart.00076.2016">DOI</a>.</li>
+<li><strong>A1.</strong> Grandi et al. (2011), Human atrial action potential and Ca2+ model: sinus rhythm and chronic atrial fibrillation. <a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">DOI</a>.</li>
+<li><strong>A2.</strong> Voigt, Heijman et al. (2013), Impaired Na+-dependent regulation of acetylcholine-activated inward-rectifier K+ current modulates action potential rate dependence in patients with chronic atrial fibrillation. <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">DOI</a>.</li>
+<li><strong>N1.</strong> Inada et al. (2009), One-dimensional mathematical model of the atrioventricular node including atrio-nodal, nodal, and nodal-his cells. <a href="https://doi.org/10.1016/j.bpj.2009.06.056">DOI</a>.</li>
+<li><strong>N2.</strong> Countering reproducibility issues in mathematical models with software engineering techniques: A case study using a one-dimensional mathematical model of the atrioventricular node (2021). <a href="https://doi.org/10.1371/journal.pone.0254749">DOI</a>.</li>
+<li><strong>P1.</strong> Trovato et al. (2020), Human Purkinje in silico model enables mechanistic investigations into automaticity and pro-arrhythmic abnormalities. <a href="https://doi.org/10.1016/j.yjmcc.2020.04.001">DOI</a>.</li>
+<li><strong>V1.</strong> Tomek et al. (2019), Development, calibration, and validation of a novel human ventricular myocyte model in health, disease, and drug block. <a href="https://doi.org/10.7554/eLife.48890">DOI</a>.</li>
+<li><strong>V2.</strong> Tomek et al. (2020), ToR-ORd-dynCl update (preprint). <a href="https://doi.org/10.1101/2020.06.01.127043">DOI</a>.</li>
+<li><strong>D1.</strong> Trovato et al. (2022), Cross clinical-experimental-computational qualification of in silico drug trials on human cardiac Purkinje cells for proarrhythmia risk prediction. <a href="https://doi.org/10.3389/ftox.2022.992650">DOI</a>.</li>
+<li><strong>M1.</strong> Clerx et al. (2016), Myokit: A simple interface to cardiac cellular electrophysiology. <a href="https://doi.org/10.1016/j.pbiomolbio.2015.12.008">DOI</a>.</li>
+</ul>
+<p>Antecedentes adicionales y repositorios: <a href="REFERENCES.md">REFERENCES.md</a>. Las IC50 secundarias se atribuyen al apéndice del modelo; quedan referencias secundarias por verificar. No se interpreta individualmente cada constante cinética fija; consultar <a href="../registries/historical_model_registries/README.md">registros históricos</a> y código ejecutable. Se agradecen validaciones independientes y avisos de posibles errores.</p>
+<h2 id="section-15">Resultados publicados y protocolos experimentales</h2>
+<p><strong>Reproducción cualitativa</strong> significa que un resultado numérico histórico reproduce la dirección del efecto publicado, no que se haya replicado cuantitativamente el trabajo original ni realizado una nueva validación de RC02c.</p>
+<table>
+<thead>
+<tr>
+  <th>Referencia</th>
+  <th>Evidencia histórica</th>
+  <th>Protocolo en RC02c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://doi.org/10.1016/j.bpj.2019.07.037">Loewe et al. (2019)</a></td>
+  <td><strong>Reproducción cualitativa:</strong> 72,76 → 46,34 latidos/min con Ca extracelular 1,2 mM (SAN-0.3, ventana tardía).</td>
+  <td>Reiniciar; reducir Ca de 1,8 a 1,2 mM en el nodo sinoauricular; ISO 0; aplicar y medir ciclos completos.</td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.1113/JP287557">Linder et al. (publicación electrónica 2025)</a></td>
+  <td><strong>Reproducción cualitativa:</strong> 46,34 → 107,01 latidos/min con ISO 100 nM y Ca 1,2 mM. Se supera la frecuencia basal, no se restaura exactamente.</td>
+  <td>Comparar condiciones independientes tras reiniciar: basal, Ca 1,2 mM, Ca 1,2 mM con ISO 10, 100 o 1000 nM.</td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.7554/eLife.48890">Tomek et al. (2019)</a>, mexiletina</td>
+  <td><strong>Reproducción cualitativa:</strong> duración V1 285,06 → 264,06 ms (PH03c2b2a).</td>
+  <td>Capturar control, aplicar mexiletina, comparar ciclos completos. El perfil regional actual no es idéntico al histórico.</td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.7554/eLife.48890">Tomek et al. (2019)</a>, dofetilida</td>
+  <td><strong>Reproducción cualitativa</strong> de prolongación: 285,06 → 375,40 ms; no se ha reproducido el protocolo de posdespolarizaciones precoces.</td>
+  <td>Aplicar dofetilida y comparar duración del potencial de acción de V1.</td>
+</tr>
+</tbody>
+</table>
+<p>Consultar <a href="REPRODUCED_FINDINGS.md">datos y metodología</a>. Las exposiciones agudas no equivalen a los protocolos publicados en estado estacionario. En DS02 no se detectaron eventos SAN en la ventana breve de hipocalcemia; repetir en RC02c y no asumir el resultado. Si no hay ciclos completos, indicar que la frecuencia no es medible.</p>
+<h2 id="section-16">Experimento propuesto: influencia electrotónica recíproca</h2>
+<p>La unión P8–V1 (100 nS) permite corrientes iguales y opuestas, dependientes de la diferencia de potencial. Reiniciar; registrar P8 y V1; modificar IKr ventricular al 50 % dejando IKr de Purkinje al 100 %; aplicar únicamente los cambios ventriculares. Comparar duración de los potenciales de acción en P8, P1 y V1 y retraso P8–V1; repetir con 150 % tras reiniciar. La intervención afecta a los doce cardiomiocitos ventriculares, no solo a V1. El resultado aún no se ha comprobado específicamente. No existe acoplamiento electrotónico retrógrado entre Purkinje y NH en este modelo.</p>
+</main></html>

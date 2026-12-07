@@ -1,0 +1,497 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>COMPREHENSIVE_MANUAL_EN</title><style>body{font:16px/1.65 system-ui,sans-serif;color:#233644;background:#f4f7f9;margin:0}main{max-width:1000px;margin:auto;background:white;padding:clamp(20px,5vw,60px)}h1,h2,h3{line-height:1.25;color:#193d50}h1{font-size:2.2rem}h2{border-top:1px solid #d5e0e5;padding-top:1.3em;margin-top:2em}h3{margin-top:1.7em}a{color:#176080}img{max-width:100%;height:auto;border-radius:6px;border:1px solid #d5e0e5}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-bottom:1px solid #d5e0e5;padding:9px;text-align:left;vertical-align:top}th{background:#e8f0f3}code{overflow-wrap:anywhere;background:#eef3f5;padding:2px 3px}nav{background:#edf3f6;padding:20px;border-radius:8px}nav ul{margin:.25em 0} @media print{body{background:white}main{padding:0}nav{display:none}h2,h3{break-after:avoid}tr,img{break-inside:avoid}}</style><main><nav><strong>Contents</strong><ul><li><a href="#section-1">Simplified architecture of the preparation</a></li><li><a href="#section-2">1. What the laboratory computes</a></li><li><a href="#section-3">2. Operating the simulator</a></li><li><a href="#section-4">3. Model families and derivation</a></li><li><a href="#section-5">4. Every adjustable experimental parameter</a></li><li><a href="#section-6">5. Autonomic signalling in detail</a></li><li><a href="#section-7">6. Fixed pharmacological profiles</a></li><li><a href="#section-8">7. Pathophysiology and expected interpretation</a></li><li><a href="#section-9">8. Recordings, measurements and comparison</a></li><li><a href="#section-10">9. ECG: an observation model implemented in this project</a></li><li><a href="#section-11">10. Fixed numerical and coupling settings</a></li><li><a href="#section-12">11. Reproducible experiments and interpretation</a></li><li><a href="#section-13">12. Display and acquisition control index</a></li><li><a href="#section-14">13. Scientific references</a></li><li><a href="#section-15">Published findings and experimental protocols</a></li><li><a href="#section-16">Proposed experiment: reciprocal Purkinje–ventricular loading</a></li></ul></nav><h1>Comprehensive user manual and scientific reference</h1>
+<h2 id="section-1">Simplified architecture of the preparation</h2>
+<p>This simulator uses a reduced 27-cell preparation designed for education and browser execution.</p>
+<p><img src="figures/model_architecture_en.svg" alt="Simplified model architecture" /></p>
+<p>The implemented sequence is:</p>
+<ul>
+<li>1 SAN pacemaker cell,</li>
+<li>1 atrial cardiomyocyte,</li>
+<li>5 AV nodal cells (<code>AN</code>, <code>N1</code>, <code>N2</code>, <code>N3</code>, <code>NH</code>),</li>
+<li>8 Purkinje cells (<code>P1</code>–<code>P8</code>),</li>
+<li>12 ventricular cells (<code>V1</code>–<code>V12</code>).</li>
+</ul>
+<p>This diagram is intentionally simple and schematic. Detailed model provenance and exact implementation choices are documented in <code>SCIENTIFIC_MODEL.md</code> and <code>REFERENCES.md</code>.</p>
+<p><strong>Cardiac Electrophysiology Virtual Laboratory · RC02c · English</strong></p>
+<h2 id="section-2">1. What the laboratory computes</h2>
+<p>This is a numerical experiment, not a playback of precomputed physiological responses. Published ionic models specify differential equations for membrane potential, gates, concentrations and regulatory variables. In a capacitance-normalized representation, dV/dt = −(sum of ionic current densities + stimulation + coupling current density). A gating variable x commonly follows dx/dt = (x∞(V)−x)/τ(V). These are explanatory forms, not replacements for the complete model-specific equations; some currents use Goldman–Hodgkin–Katz permeation and some states use Markov transitions or concentration fluxes. The actual implementations are in <code>application_source/upstreamSource.js</code> and <code>engine/ionic_ph01.c</code>. Numerical solutions depend on initial states, parameters, time steps and coupling. Fixed intervention factors and relay delays are explicitly chosen by us; the response waveforms are computed. No clinical prediction is intended.</p>
+<p><img src="assets/overview_en.png" alt="Actual RC02c overview" /></p>
+<h3>Reading provenance</h3>
+<p><strong>Published</strong> refers to the scientific foundation; <strong>adaptation</strong> means a project-specific equation or mapping; <strong>numerical</strong> refers to the solver and recording implementation. A reference supporting a model does not validate our chosen slider range, relay delay or drug transfer between tissues. The complete model source hashes are in <a href="../licensing/SOURCE_IDENTITY.csv">SOURCE_IDENTITY.csv</a>. Original rights remain subject to the licensing review. All adjustable interventions are listed below; fixed kinetic constants are available in the editable equations and historical registries, rather than individually claimed to be newly calibrated.</p>
+<h2 id="section-3">2. Operating the simulator</h2>
+<p>Start in English, select language in the tutorial, press Play to initialize. Wait for several complete baseline beats before making a comparison. The anatomical heart indicates electrical activation, not contraction. Pause freezes the view/advancement; Reset all clears the experiment and returns to the frozen initial preparation. Export before reset or language reload. Expand panels as needed. The current model time is not wall time. A slow computer may deliver less than the requested playback speed.</p>
+<p><img src="assets/live.png" alt="Live recordings" /></p>
+<h2 id="section-4">3. Model families and derivation</h2>
+<h3>Sinoatrial node</h3>
+<p>One pacemaker cell; Fabbri human model derived from rabbit Severi, electrolyte extension and AC–cAMP–PKA donor cascade. Our integrated SAN keeps basal equations and modifies signalling couplings; provisional ICaL shift gain 0.5. Inputs are explicit concentrations, not a universal sympathetic index. Ca handling and membrane-clock dynamics interact; changing one current can alter both.</p>
+<p><a href="https://doi.org/10.1113/JP273259">S1 — Fabbri et al. (2017)</a>; <a href="https://doi.org/10.1016/j.bpj.2019.07.037">S2 — Loewe et al. (2019)</a>; <a href="https://doi.org/10.1113/JP287557">S3 — Linder et al. (2025)</a>.</p>
+<h3>Atrial cardiomyocyte</h3>
+<p>One 42-state working atrial cell, Voigt–Heijman MMT 20251006 with Grandi ancestry. Our time-dependent adrenergic and cholinergic commands add filtered regulation; AF mode fixed at zero. Fixed intracellular K and Cl; no tissue-level atrial re-entry or AF model. Regional stimulation follows accepted SAN activation after 30 ms.</p>
+<p><a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">A1 — Grandi et al. (2011)</a>; <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">A2 — Voigt</a>.</p>
+<h3>Atrioventricular node</h3>
+<p>Rabbit Inada-derived AN, three N cells and NH; 145 states, 2 nS edge conductance. Native AN/NH sodium current is present; central N cells have zero coefficient for fast INa. Atrial capture triggers AN stimulation, or independent pacing can be selected. Species and topology limit interpretation. Corrected and legacy CellML archives are retained; N2 explains broader reproducibility issues, not proof that every proposed correction is used here.</p>
+<p><a href="https://doi.org/10.1016/j.bpj.2009.06.056">N1 — Inada et al. (2009)</a>; <a href="https://doi.org/10.1371/journal.pone.0254749">N2 — Countering reproducibility issues in mathematical models with software engineering techniques: A case study using a one-dimensional mathematical model of the atrioventricular node (2021)</a>.</p>
+<h3>His–Purkinje system</h3>
+<p>Eight 46-state Trovato cells (MMT 20240904), coupled in a chain with 250 µm spacing; proximal four receive the relay pulse. Native model uses human Purkinje-specific kinetics and calcium handling. The chosen network and PV junction are project assumptions; no anatomical Purkinje tree or independently validated escape rhythm.</p>
+<p><a href="https://doi.org/10.1016/j.yjmcc.2020.04.001">P1 — Trovato et al. (2020)</a>.</p>
+<h3>Ventricular cardiomyocytes</h3>
+<p>Twelve 45-state endocardial ToR-ORd-dynCl cells. Dynamic chloride is a subsequent update, not the original 2019 fixed-chloride formulation. The P/V engine integrates 908 states, with bidirectional coupling and no direct V stimulus in the normal laboratory. Endocardial-only, not transmural or whole-heart tissue.</p>
+<p><a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>; <a href="https://doi.org/10.1101/2020.06.01.127043">V2 — Tomek et al. (2020)</a>.</p>
+<h2 id="section-5">4. Every adjustable experimental parameter</h2>
+<p>Factors are retained fractions: 50% means f=0.5, not a 50% reduction in every measured current. Generic options are 25, 50, 75, 90, 100, 125, 150, 200%; 100% is native. Regional Apply commits that region; Apply all commits all staged controls. Other staged selections remain pending. Current units in the source are model-specific; numeric coefficients below are native code values, not harmonized conductance units.</p>
+<p><img src="assets/interventions_en.png" alt="Intervention panel" /></p>
+<h3>Sinoatrial node</h3>
+<p><a href="https://doi.org/10.1113/JP273259">S1 — Fabbri et al. (2017)</a>; <a href="https://doi.org/10.1016/j.bpj.2019.07.037">S2 — Loewe et al. (2019)</a>; <a href="https://doi.org/10.1113/JP287557">S3 — Linder et al. (2025)</a></p>
+<p><strong>INa (<code>fac_SAN_0</code>)</strong> — Fast sodium current: regenerative depolarization and excitability; reduction can impair propagation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>i_Na.g_Na = 0.0223 × f</code>.</p>
+<p><strong>ICaL (<code>fac_SAN_1</code>)</strong> — L-type calcium current: inward current during depolarization, plateau and calcium entry; particularly important for nodal excitation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>i_CaL.P_CaL = 0.5046812 × f</code>.</p>
+<p><strong>IKr (<code>fac_SAN_2</code>)</strong> — Rapid delayed rectifier K⁺ current: outward repolarizing current; reduction can prolong repolarization.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>i_Kr.g_Kr = 0.004989099 × sqrt(Ko/5.4) × f</code>.</p>
+<p><strong>IKs (<code>fac_SAN_3</code>)</strong> — Slow delayed rectifier K⁺ current: contributes to repolarization reserve; effect depends strongly on rate and model.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>i_Ks.g_Ks_ = 0.000863714 × f</code>.</p>
+<p><strong>ISO (nM) (<code>iso</code>)</strong> — Isoproterenol, β-adrenergic agonist; stimulates cAMP-dependent regulation of pacemaking. This is a model agonist concentration, not a systemic dose.</p>
+<p>Default / options / units: 0 / 0, 10, 100, 1000 / nM.</p>
+<p>Implemented mapping: <code>Rate_modulation_experiments.Iso_cas → u[0]; cAMP.kiso</code>.</p>
+<p><strong>ACh (nM) (<code>ach</code>)</strong> — Acetylcholine command; changes muscarinic signalling and GIRK/IKACh. Slower pacemaking may result.</p>
+<p>Default / options / units: 0 / 0, 10, 100, 1000 / nM.</p>
+<p>Implemented mapping: <code>Rate_modulation_experiments.ACh_cas → u[1]; cAMP.kach and donor IKACh</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>ko</code>)</strong> — Extracellular potassium alters reversal potential, current amplitudes and availability through resting voltage; effects can be non-monotonic.</p>
+<p>Default / options / units: 5.4 / 3.2, 3.5, 5.4, 7 / mM.</p>
+<p>Implemented mapping: <code>Ionic_values.Ko → u[2]</code>.</p>
+<p><strong>Ca²⁺ outside (mM) (<code>cao</code>)</strong> — Extracellular calcium alters driving force, influx and calcium-dependent feedback; not intracellular calcium or a global bath.</p>
+<p>Default / options / units: 1.8 / 1.2, 1.8, 2.4 / mM.</p>
+<p>Implemented mapping: <code>Ionic_values.Cao → u[3]</code>.</p>
+<h3>Atrial cardiomyocyte</h3>
+<p><a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">A1 — Grandi et al. (2011)</a>; <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">A2 — Voigt</a></p>
+<p><strong>INa (<code>fac_Atrium_0</code>)</strong> — Fast sodium current: regenerative depolarization and excitability; reduction can impair propagation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>ina.gNa = 23 × f</code>.</p>
+<p><strong>ICaL (<code>fac_Atrium_1</code>)</strong> — L-type calcium current: inward current during depolarization, plateau and calcium entry; particularly important for nodal excitation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>ical.scale = (1 + 0.5 β) × f</code>.</p>
+<p><strong>IKr (<code>fac_Atrium_2</code>)</strong> — Rapid delayed rectifier K⁺ current: outward repolarizing current; reduction can prolong repolarization.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>ikr.gKr = 0.035 × f</code>.</p>
+<p><strong>IKs (<code>fac_Atrium_3</code>)</strong> — Slow delayed rectifier K⁺ current: contributes to repolarization reserve; effect depends strongly on rate and model.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>iks.gKs_base = 0.0035 × f; gKs = (1 + AF + 2β) × gKs_base</code>.</p>
+<p><strong>β drive (%) (<code>abeta</code>)</strong> — Normalized adrenergic command, not agonist concentration. ICaL, IKs, IKur, Na/K pump, SERCA, RyR and troponin-C targets.</p>
+<p>Default / options / units: 0 / 0, 25, 50, 75, 100 / %.</p>
+<p>Implemented mapping: <code>mode.beta_command → u[0]; dβ/dt=(command−β)/5000 ms</code>.</p>
+<p><strong>IKACh target (%) (<code>achatr</code>)</strong> — Target activation of the cholinergic K⁺ pathway, not percent current block; actual conductance also depends on voltage, Na⁺ and K⁺.</p>
+<p>Default / options / units: 0 / 0, 9.1, 33.3, 50, 80, 90.9 (internal: 0, .0125, .0625, .125, .5, 1.25) / % target / internal CCh command.</p>
+<p>Implemented mapping: <code>ikach.cch_command → u[1]; dC/dt=(command−C)/1000 ms; activation C/(C+0.125)</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>ako</code>)</strong> — Extracellular potassium alters reversal potential, current amplitudes and availability through resting voltage; effects can be non-monotonic.</p>
+<p>Default / options / units: 5.4 / 3.2, 2.5, 3.5, 5.4, 7, 9 / mM.</p>
+<p>Implemented mapping: <code>ion.K_o → u[4]</code>.</p>
+<p><strong>Ca²⁺ outside (mM) (<code>acao</code>)</strong> — Extracellular calcium alters driving force, influx and calcium-dependent feedback; not intracellular calcium or a global bath.</p>
+<p>Default / options / units: 1.8 / .9, 1.2, 1.8, 2.4, 3 / mM.</p>
+<p>Implemented mapping: <code>ion.Ca_o → u[5]</code>.</p>
+<p><strong>Na⁺ outside (mM) (<code>anao</code>)</strong> — Extracellular sodium alters sodium driving force and exchange/pump-related terms in the atrial equations.</p>
+<p>Default / options / units: 140 / 120, 130, 140, 150, 160 / mM.</p>
+<p>Implemented mapping: <code>ion.Na_o → u[6]</code>.</p>
+<h3>Atrioventricular node</h3>
+<p><a href="https://doi.org/10.1016/j.bpj.2009.06.056">N1 — Inada et al. (2009)</a>; <a href="https://doi.org/10.1371/journal.pone.0254749">N2 — Countering reproducibility issues in mathematical models with software engineering techniques: A case study using a one-dimensional mathematical model of the atrioventricular node (2021)</a></p>
+<p><strong>INa (<code>fac_AVN_0</code>)</strong> — Fast sodium current: regenerative depolarization and excitability; reduction can impair propagation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>PH.AVN[0]: AN/NH native coefficient 5e-7 × f; N1–N3 zero</code>.</p>
+<p><strong>IKr (<code>fac_AVN_2</code>)</strong> — Rapid delayed rectifier K⁺ current: outward repolarizing current; reduction can prolong repolarization.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>PH.AVN[2]: AN 0.0015, N1–N3 0.0035, NH 0.002, each × f</code>.</p>
+<p><strong>Input source (<code>avnMode</code>)</strong> — Follow uses accepted atrial capture; paced disconnects that input and delivers independent AN pulses. It does not impose ventricular capture.</p>
+<p>Default / options / units: Atrial capture / Atrial capture, Independent pacing / mode.</p>
+<p>Implemented mapping: <code>avnMode: follow / paced</code>.</p>
+<p><strong>Lab BCL (ms) (<code>avnBCL</code>)</strong> — Basic cycle length of independent AN stimulation; inactive in follow mode. Short cycles test recovery and conduction.</p>
+<p>Default / options / units: 825 / 825, 325, 225, 190, 175, 150 / ms.</p>
+<p>Implemented mapping: <code>avnBCL; nextAVNStim increment in paced mode</code>.</p>
+<p><strong>ACh (µM) (<code>avnAch</code>)</strong> — Acetylcholine in native AVN formulation; differs in units and signalling from SAN and atrial inputs.</p>
+<p>Default / options / units: 0 / 0, 0.05, 0.1, 0.2, 0.35, 0.5, 1 / µM.</p>
+<p>Implemented mapping: <code>AVN inputs u[0]</code>.</p>
+<p><strong>gCaL (% native) (<code>avnG</code>)</strong> — Native L-type calcium conductance scale; changes calcium-dependent depolarization and conduction. Can cause sustained failure, not a predefined block pattern.</p>
+<p>Default / options / units: 100 / 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200 / %.</p>
+<p>Implemented mapping: <code>AVN inputs u[1]; AN 0.0185, N1–N3 0.009, NH 0.021 × u[1] × PH.AVN[1]</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>avnK</code>)</strong> — Extracellular potassium alters reversal potential, current amplitudes and availability through resting voltage; effects can be non-monotonic.</p>
+<p>Default / options / units: 5.4 / 3.2, 3, 4, 5.4, 7, 9 / mM.</p>
+<p>Implemented mapping: <code>AVN inputs u[2]</code>.</p>
+<h3>His–Purkinje system</h3>
+<p><a href="https://doi.org/10.1016/j.yjmcc.2020.04.001">P1 — Trovato et al. (2020)</a></p>
+<p><strong>INa (<code>fac_Purkinje_0</code>)</strong> — Fast sodium current: regenerative depolarization and excitability; reduction can impair propagation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>pp[2]; ina.gNa = 39.4572 × f</code>.</p>
+<p><strong>ICaL (<code>fac_Purkinje_1</code>)</strong> — L-type calcium current: inward current during depolarization, plateau and calcium entry; particularly important for nodal excitation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>pp[3]; ical.PCa scaling</code>.</p>
+<p><strong>IKr (<code>fac_Purkinje_2</code>)</strong> — Rapid delayed rectifier K⁺ current: outward repolarizing current; reduction can prolong repolarization.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>pp[4]; ikr.gKr = 0.0342 × f</code>.</p>
+<p><strong>IKs (<code>fac_Purkinje_3</code>)</strong> — Slow delayed rectifier K⁺ current: contributes to repolarization reserve; effect depends strongly on rate and model.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>pp[7]; iks.gKs = 0.0029 × f</code>.</p>
+<p><strong>INaL (<code>fac_Purkinje_4</code>)</strong> — Late sodium current: sustained inward component during the AP; increase can prolong the plateau.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>pp[8]; inal.gNaL = 0.0189 × f</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>pK</code>)</strong> — Extracellular potassium alters reversal potential, current amplitudes and availability through resting voltage; effects can be non-monotonic.</p>
+<p>Default / options / units: 5.4 / 3.2, 3.5, 4, 5.4, 7, 9 / mM.</p>
+<p>Implemented mapping: <code>pp[0]</code>.</p>
+<p><strong>Ca²⁺ outside (mM) (<code>pCa</code>)</strong> — Extracellular calcium alters driving force, influx and calcium-dependent feedback; not intracellular calcium or a global bath.</p>
+<p>Default / options / units: 1.8 / 1.2, 1.8, 2.4 / mM.</p>
+<p>Implemented mapping: <code>pp[1]</code>.</p>
+<h3>Ventricular cardiomyocytes</h3>
+<p><a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>; <a href="https://doi.org/10.1101/2020.06.01.127043">V2 — Tomek et al. (2020)</a></p>
+<p><strong>INa (<code>fac_Ventricle_0</code>)</strong> — Fast sodium current: regenerative depolarization and excitability; reduction can impair propagation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>vp[2] = 11.7802 × f; INa.GNa</code>.</p>
+<p><strong>ICaL (<code>fac_Ventricle_1</code>)</strong> — L-type calcium current: inward current during depolarization, plateau and calcium entry; particularly important for nodal excitation.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>vp[3] = 0.000083757 × f; ICaL.PCa_b</code>.</p>
+<p><strong>IKr (<code>fac_Ventricle_2</code>)</strong> — Rapid delayed rectifier K⁺ current: outward repolarizing current; reduction can prolong repolarization.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>vp[1] = 0.0321 × f; IKr.GKr_b</code>.</p>
+<p><strong>IKs (<code>fac_Ventricle_3</code>)</strong> — Slow delayed rectifier K⁺ current: contributes to repolarization reserve; effect depends strongly on rate and model.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>vp[4] = f; native IKs.GKs_b 0.0011</code>.</p>
+<p><strong>INaL (<code>fac_Ventricle_4</code>)</strong> — Late sodium current: sustained inward component during the AP; increase can prolong the plateau.</p>
+<p>Default / options / units: 100 / 25, 50, 75, 90, 100, 125, 150, 200 / % native.</p>
+<p>Implemented mapping: <code>vp[5] = f; native INaL.GNaL_b 0.0279</code>.</p>
+<p><strong>K⁺ outside (mM) (<code>vK</code>)</strong> — Extracellular potassium alters reversal potential, current amplitudes and availability through resting voltage; effects can be non-monotonic.</p>
+<p>Default / options / units: 5 / 3.2, 3.5, 4, 5, 7, 9 / mM.</p>
+<p>Implemented mapping: <code>vp[0]</code>.</p>
+<h2 id="section-6">5. Autonomic signalling in detail</h2>
+<p>The SAN implements a signalling extension informed by <a href="https://doi.org/10.1113/JP287557">S3 — Linder et al. (2025)</a>; <a href="https://doi.org/10.1152/ajpheart.00076.2016">S4 — Behar &amp; Yaniv (2016)</a>. ISO and ACh affect cAMP/GIRK-dependent regulation; the exact coupling is the project adaptation, including the provisional ICaL shift gain. In the atrium, our filtered beta variable β approaches its command exponentially with τ=5000 ms. The static targets are based on the Grandi author code, with project-specific dynamic interpolation. At β=1, with AF=0 and all experimental factors native: ICaL scale 1.5, voltage arguments shifted by +3 mV; IKs and IKur conductance ×3, IKs voltage argument +40 mV; Na/K pump intracellular Na affinity parameter KmNai 11→8.25 mM; SERCA Kmf 0.000615→0.0003075 mM; RyR activation coefficient ×2; troponin-C off-rate ×1.5. These are equation parameters, not guarantees that each current changes by the same ratio. Cholinergic state C approaches its command with τ=1000 ms; activation C/(C+0.125). ACh input in AVN is native-model-specific and not interchangeable with either command. See the <a href="../registries/historical_model_registries/Atrial_beta_mapping.json">archived target mapping</a> and <a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">A1 — Grandi et al. (2011)</a>; <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">A2 — Voigt</a>.</p>
+<h2 id="section-7">6. Fixed pharmacological profiles</h2>
+<p>Select Pharmacology, choose one profile, Apply / washout. Factors multiply native conductances/permeabilities at a shared numerical boundary, preserving the current ionic state. Restore before applying another profile. The profiles are acute, not kinetic binding models, and concentration values below are historical reference probes, NOT UI doses or clinical exposures. For simple pore block, retained fraction f=1/(1+(C/IC50)^h), with h=1 in the candidate registry. The exact final regional matrix is provided below; unlisted entries remain unity. Model-specific conductance differences mean equal factors need not produce equal physiological effects.</p>
+<h3>Mexiletine</h3>
+<p>Tomek 2019 Fig. 5C; 10 µM historic V probe. A INa 0.95 and P late block are project transfer assumptions. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Atrial cardiomyocyte: INa ×0.95</li>
+<li>His–Purkinje system: INaL ×0.46</li>
+<li>Ventricular cardiomyocytes: ICaL ×0.8, IKr ×0.91, INaL ×0.46</li>
+</ul>
+<h3>Dofetilide</h3>
+<p>Tomek 2019 Fig. 4A/B; 0.1 µM historic V probe. A/P 0.5 are regional approximations, V 0.15 is outside generic UI range. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Atrial cardiomyocyte: IKr ×0.5</li>
+<li>His–Purkinje system: IKr ×0.5</li>
+<li>Ventricular cardiomyocytes: IKr ×0.15</li>
+</ul>
+<h3>Lidocaine</h3>
+<p>10 µM illustrative; IC50 INa 44, INaL 10.79 µM cited in Tomek appendix via Passini/Crumb; A INa 0.95 is project choice. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Atrial cardiomyocyte: INa ×0.95</li>
+<li>His–Purkinje system: INa ×0.814815, INaL ×0.519</li>
+<li>Ventricular cardiomyocytes: INa ×0.814815, INaL ×0.519</li>
+</ul>
+<h3>Flecainide</h3>
+<p>44 µM illustrative; IC50 INa 127, INaL 44 µM from Nagatomo as cited in Tomek; cross-region transfer approximate. <a href="https://doi.org/10.7554/eLife.48890">V1 — Tomek et al. (2019)</a>.</p>
+<ul>
+<li>Atrial cardiomyocyte: INa ×0.74269</li>
+<li>His–Purkinje system: INa ×0.74269, INaL ×0.5</li>
+<li>Ventricular cardiomyocytes: INa ×0.74269, INaL ×0.5</li>
+</ul>
+<h3>Quinidine</h3>
+<p>Trovato 2022 Table 1, 3 µM; IC50 INa 35, ICaL 2.9, IKr 1.26 µM. Ito candidate omitted in integrated engine. <a href="https://doi.org/10.3389/ftox.2022.992650">D1 — Trovato et al. (2022)</a>.</p>
+<ul>
+<li>Atrial cardiomyocyte: INa ×0.921053, ICaL ×0.491525, IKr ×0.295775</li>
+<li>His–Purkinje system: INa ×0.921053, ICaL ×0.491525, IKr ×0.295775</li>
+<li>Ventricular cardiomyocytes: INa ×0.921053, ICaL ×0.491525, IKr ×0.295775</li>
+</ul>
+<h3>Verapamil</h3>
+<p>Trovato 2022 Table 1, 0.1 µM; IC50 INa 29, ICaL 0.2, IKr 0.6 µM. SAN 0.9 and AVN 0.85 ICaL are project adjustments after testing, not published nodal IC50. Ito omitted. <a href="https://doi.org/10.3389/ftox.2022.992650">D1 — Trovato et al. (2022)</a>.</p>
+<ul>
+<li>Sinoatrial node: ICaL ×0.9</li>
+<li>Atrial cardiomyocyte: ICaL ×0.666667</li>
+<li>Atrioventricular node: ICaL ×0.85</li>
+<li>His–Purkinje system: INa ×0.996564, ICaL ×0.666667, IKr ×0.857143</li>
+<li>Ventricular cardiomyocytes: INa ×0.996564, ICaL ×0.666667, IKr ×0.857143</li>
+</ul>
+<h2 id="section-8">7. Pathophysiology and expected interpretation</h2>
+<p>These profiles are deliberately reduced parameter perturbations. They are not mutation-specific or patient-specific models. The disease label names a mechanism, not a programmed waveform or clinical diagnosis.</p>
+<table>
+<thead>
+<tr>
+  <th>Profile</th>
+  <th>Actual intervention</th>
+  <th>What to investigate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>LQT2-like</td>
+  <td>P/V IKr ×0.5</td>
+  <td>Loss of repolarization reserve; longer APD in DS02</td>
+</tr>
+<tr>
+  <td>LQT3-like</td>
+  <td>P/V INaL ×2</td>
+  <td>Sustained inward current; longer APD</td>
+</tr>
+<tr>
+  <td>SQT1-like</td>
+  <td>P/V IKr ×1.5</td>
+  <td>Faster repolarization; not a specific KCNH2 gating mutation</td>
+</tr>
+<tr>
+  <td>Hyperkalemia</td>
+  <td>All five external K commands 7 mM</td>
+  <td>Depolarized baseline, sodium availability and APD</td>
+</tr>
+<tr>
+  <td>Hypokalemia</td>
+  <td>All five external K commands 3.2 mM</td>
+  <td>More negative baseline and prolonged APD in tested preparation</td>
+</tr>
+<tr>
+  <td>Sinus bradycardia</td>
+  <td>SAN ICaL ×0.9</td>
+  <td>Reduced spontaneous rate; not a general model of sinus disease</td>
+</tr>
+<tr>
+  <td>Progressive AV impairment</td>
+  <td>AVN ICaL ×0.75</td>
+  <td>Delay then possible sustained failure, no prescribed conduction ratio or validated escape rhythm</td>
+</tr>
+</tbody>
+</table>
+<p>Project-selected factors, informed by model physiology (<a href="https://doi.org/10.7554/eLife.48890">V1</a>, <a href="https://doi.org/10.1016/j.bpj.2009.06.056">N1</a>); the precise percentages were screened locally, not taken as mutation-specific literature values. See <a href="VALIDATION.md">Validation</a> for quantitative historical evidence. DS02 V1 mean APD90: control 285.20 ms, LQT2 379.29, LQT3 360.89, SQT1 229.90, hyperkalemia 230.72, hypokalemia 363.53; these are archived short-screen results, not guaranteed final UI outputs. LQT1 was deferred because tested IKs reductions had limited effect. Calcium disturbances were not retained as global presets because regional coverage is incomplete. Long-term equilibration and extreme combinations are not validated.</p>
+<h2 id="section-9">8. Recordings, measurements and comparison</h2>
+<p><img src="assets/ap_en.png" alt="AP comparator" /></p>
+<p>The main traces report voltage (mV); calcium records are model-specific cytosolic values, not fluorescence. Atrial extra INa, ICaL, IKur, IKACh and AVN ICaL, IKACh, IKr, INaCa are current densities (pA/pF); AVN Cai is nM. Inspect available regional labels and units. P and V nodes are positions along computational chains, not named anatomical subregions. Activation markers denote detected voltage crossings, not stimulus onset. Readouts use snapshots; a cursor selects the nearest preceding retained snapshot. A/B cursors permit relative timing and amplitude measurements; use matching axes and report resolution.</p>
+<p>AP comparison requires two adjacent eligible events. First control is a complete pre-intervention beat; capture last beat obtains the latest complete beat within the latest condition. The extraction requires at least 40 ms preceding activation, adjacent events at least 80 ms apart, and at least 20 sampled points; it retains up to 300 ms pre-event history. Baseline is minimum pre-event voltage, peak maximum in −3 to +100 ms, maximum sampled slope in −20 to +30 ms. APD90-like value is time from activation alignment (zero) to first downward crossing of baseline + 0.1×(peak−baseline) after peak, interpolated between adjacent samples, only when peak−baseline &gt;10 mV. This is operational, not a threshold-to-repolarization standard; missing crossings are unavailable, not zero. Sample spacing 0.2 ms limits upstroke estimates. Pre-event history may contain earlier cycles. Report the exact definition, cell, profile and cycle length.</p>
+<p><img src="assets/ecg_en.png" alt="ECG comparator" /></p>
+<h2 id="section-10">9. ECG: an observation model implemented in this project</h2>
+<p>Raw E(t)=0.01[V1(t)−V12(t)]+0.0012[A(t)−A(t−30 ms)]. Voltages in mV; result arbitrary units. The second atrial term assumes an effective spatial delay; the two ventricular endpoints represent a reduced voltage gradient. This is not a physical torso/lead-field solution or clinical Lead II. Refined and Soft smooth only the atrial term with a symmetric Gaussian kernel (σ=8 or 12 ms, ±3σ); the ventricular term is unchanged. Up to 36 ms computed lookahead avoids intentional time shifts; the beginning of a recording has limited history. Display scale is 0.92458 mV-equivalent/a.u. from a frozen healthy peak, not calibration against patient voltage. QRS is narrow because the chain is short; ST may remain non-isoelectric due to plateau gradients; P and T morphologies are approximate. Direct conduction-system ECG contributions omitted. Two complete cycles need three atrial boundaries; choose atrial depolarization alignment when studying block; ventricular alignment requires an available ventricular event. No waveform stretching. Compare timings at same signal mode and time scale; do not infer clinical QT/PR thresholds.</p>
+<h2 id="section-11">10. Fixed numerical and coupling settings</h2>
+<table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>RC02c implementation / interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SAN</td>
+  <td>RK4, cap 20 µs; model time in seconds</td>
+</tr>
+<tr>
+  <td>Atrium</td>
+  <td>RK4, 5 µs maximum; analytic exprel singularity treatment</td>
+</tr>
+<tr>
+  <td>AVN</td>
+  <td>RK4, 10 µs maximum, retry with half steps; 145 states</td>
+</tr>
+<tr>
+  <td>P/V</td>
+  <td>Lawson integrating-factor RK4 method 2, selected gates transformed; remaining states ordinary RK4; max 0.04 ms, faster caps and rate-based restrictions; admissibility halving</td>
+</tr>
+<tr>
+  <td>P/V coupling</td>
+  <td>250 µm spacing; P capacitance 399.1393461825 pF, V 153.3576 pF; internal conductances calculated as C×0.9/0.0625 (P) or C×0.1171/0.0625 (V); junction 100 nS</td>
+</tr>
+<tr>
+  <td>SAN→A</td>
+  <td>Accepted crossing +30 ms; event relay, not electrotonic continuity</td>
+</tr>
+<tr>
+  <td>A→AN</td>
+  <td>Accepted atrial event; −2 nA, 1 ms AN pulse</td>
+</tr>
+<tr>
+  <td>NH→P</td>
+  <td>Matched accepted NH crossing +20 ms; −66 A/F, 2 ms, first four P cells</td>
+</tr>
+<tr>
+  <td>Sampling</td>
+  <td>0.2 ms Float64 records; 8 ms worker batch; 8 ms inspector snapshots; integration steps distinct</td>
+</tr>
+<tr>
+  <td>Seed</td>
+  <td>Frozen state arrays restored by Reset; not an adjustable random seed</td>
+</tr>
+</tbody>
+</table>
+<p>Source: editable worker and solver code in this package; scientific reference environment Myokit <a href="https://doi.org/10.1016/j.pbiomolbio.2015.12.008">M1</a>. Browser engines are not Myokit. Neither the network design nor numerical settings should be attributed to the original papers as if published there. See <a href="../BUILD.md">BUILD.md</a>, <a href="SCIENTIFIC_MODEL.md">Scientific architecture</a> and <a href="VALIDATION.md">validation</a>. Exact binary/HTML rebuild establishes implementation identity, not physiological validity.</p>
+<h2 id="section-12">11. Reproducible experiments and interpretation</h2>
+<p>For each run, reset, choose the cell and recording mode, wait for eligible control, note baseline cycle length, apply one parameter or profile, record actual commit time and exposure duration, allow enough complete cycles, capture, export CSV and diagnostics, and save settings. For independent comparisons reset rather than assume washout resets intracellular state. Settings JSON stores commands, not state; exported CSV has retained samples only, not the complete solver state. Compare actual measured responses against the hypothesis, not a memorized expected curve. If an event fails to propagate, inspect upstream and downstream recordings before concluding block. If the solver stops, record settings, browser, diagnostics and version; do not interpret a numerical failure as pathology. See <a href="LIMITATIONS.md">limitations</a> and <a href="CLASSROOM_EXERCISES.md">classroom exercises</a>.</p>
+<h2 id="section-13">12. Display and acquisition control index</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Options (English UI / source)</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>speed</code></td>
+  <td>0.1×, 0.2×, 0.25×, 0.5×, 1×, Max · hardware limited</td>
+  <td>Requested simulated/wall speed, not integration step</td>
+</tr>
+<tr>
+  <td><code>recording</code></td>
+  <td>Left-to-right sweep, Rolling window</td>
+  <td>Sweep or trailing rolling window</td>
+</tr>
+<tr>
+  <td><code>timebase</code></td>
+  <td>20 ms, 100 ms, 500 ms, 1 s, 3.3 s, 10 s, 30 s, 1 min, 2 min, 5 min, Fit recording, Custom…</td>
+  <td>Visible duration, not computed duration</td>
+</tr>
+<tr>
+  <td><code>displayRefresh</code></td>
+  <td>Auto (15–30 fps), 30 fps, 15 fps · Eco</td>
+  <td>Drawing frequency only</td>
+</tr>
+<tr>
+  <td><code>traceHeight</code></td>
+  <td>Compact, Normal, Tall</td>
+  <td>Visual height only</td>
+</tr>
+<tr>
+  <td><code>voltageScale</code></td>
+  <td>Fixed, Auto</td>
+  <td>Fixed/automatic axis bounds</td>
+</tr>
+<tr>
+  <td><code>historyBudget</code></td>
+  <td>64 MiB, 128 MiB, 256 MiB, 512 MiB, Entire session (RAM; caution)</td>
+  <td>RAM retention budget; 0 unbounded</td>
+</tr>
+<tr>
+  <td><code>compareCell</code></td>
+  <td>SAN, A, AN, N1, N2, N3, NH, P1, P2, P3, P4, P5, P6, P7, P8, V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12</td>
+  <td>Cell whose complete AP is compared</td>
+</tr>
+<tr>
+  <td><code>sanExtra</code></td>
+  <td>None, Cytosolic Ca²⁺</td>
+  <td>Optional cytosolic calcium</td>
+</tr>
+<tr>
+  <td><code>atrialExtra</code></td>
+  <td>None, Cytosolic Ca²⁺, INa (pA/pF), ICaL (pA/pF), IKur (pA/pF), IKACh (pA/pF)</td>
+  <td>Optional calcium/current trace</td>
+</tr>
+<tr>
+  <td><code>avnView</code></td>
+  <td>AN, N1, N2, N3, NH, All five cells</td>
+  <td>Select AVN cell or overlay</td>
+</tr>
+<tr>
+  <td><code>avnCell</code></td>
+  <td>AN, N1, N2, N3, NH</td>
+  <td>AVN cell for extra trace</td>
+</tr>
+<tr>
+  <td><code>avnSignal</code></td>
+  <td>None, ICaL (pA/pF), IKACh (pA/pF), IKr (pA/pF), INaCa (pA/pF), Cai (nM)</td>
+  <td>AVN extra variable</td>
+</tr>
+<tr>
+  <td><code>pNode</code></td>
+  <td>P1 · proximal, P2, P3, P4, P5, P6, P7, P8 · junction</td>
+  <td>Purkinje recording node</td>
+</tr>
+<tr>
+  <td><code>pExtra</code></td>
+  <td>None, Cytosolic Ca²⁺</td>
+  <td>Optional calcium</td>
+</tr>
+<tr>
+  <td><code>vNode</code></td>
+  <td>V1 · junction, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12 · distal</td>
+  <td>Ventricular recording node</td>
+</tr>
+<tr>
+  <td><code>ventExtra</code></td>
+  <td>None, Cytosolic Ca²⁺</td>
+  <td>Optional calcium</td>
+</tr>
+<tr>
+  <td><code>ecgMode</code></td>
+  <td>Raw, Refined · σ 8 ms, Soft · σ 12 ms</td>
+  <td>Observation filtering, not ionic dynamics</td>
+</tr>
+<tr>
+  <td><code>ecgAlign</code></td>
+  <td>Atrial activation, Ventricular activation</td>
+  <td>Temporal reference for ECG comparison</td>
+</tr>
+<tr>
+  <td><code>drugProfile</code></td>
+  <td>No drug / washout, Mexiletine, Dofetilide, Lidocaine, Flecainide (approx.), Quinidine (approx.), Verapamil (approx.)</td>
+  <td>Staged named profile</td>
+</tr>
+<tr>
+  <td><code>dsProfile</code></td>
+  <td>Healthy condition, LQT2-like, LQT3-like, SQT1-like, Hyperkalemia, Hypokalemia, Sinus bradycardia, Progressive AV conduction impairment</td>
+  <td>Staged disease profile</td>
+</tr>
+</tbody>
+</table>
+<p>Additional controls: Play/Pause (global, repeated per panel), Reset all, Tutorial, fullscreen, custom seconds and Set, Inspect AP (latest distal V activation while integration continues), zoom ±, pan earlier/later, Live, Fit recording, Cursors A/B/Clear, activation markers, chain visibility, glow intensity (display only), export recording and diagnostics, Capture last beat, ECG shading/overlay and Expand, Capture last 2 cycles, regional/global Apply, washout/restore, Save/Load settings JSON. The language selector reloads the interface. Hidden file input is used for configuration import. Display settings do not change ionic kinetics.</p>
+<h2 id="section-14">13. Scientific references</h2>
+<ul>
+<li><strong>S1.</strong> Fabbri et al. (2017), Computational analysis of the human sinus node action potential: model development and effects of mutations. <a href="https://doi.org/10.1113/JP273259">DOI</a>.</li>
+<li><strong>S2.</strong> Loewe et al. (2019), Hypocalcemia-Induced Slowing of Human Sinus Node Pacemaking. <a href="https://doi.org/10.1016/j.bpj.2019.07.037">DOI</a>.</li>
+<li><strong>S3.</strong> Linder et al. (2025), Sympathetic stimulation can compensate for hypocalcaemia-induced bradycardia in human and rabbit sinoatrial node cells. <a href="https://doi.org/10.1113/JP287557">DOI</a>.</li>
+<li><strong>S4.</strong> Behar &amp; Yaniv (2016), Dynamics of PKA phosphorylation and gain of function in cardiac pacemaker cells: a computational model analysis. <a href="https://doi.org/10.1152/ajpheart.00076.2016">DOI</a>.</li>
+<li><strong>A1.</strong> Grandi et al. (2011), Human atrial action potential and Ca2+ model: sinus rhythm and chronic atrial fibrillation. <a href="https://doi.org/10.1161/CIRCRESAHA.111.253955">DOI</a>.</li>
+<li><strong>A2.</strong> Voigt, Heijman et al. (2013), Impaired Na+-dependent regulation of acetylcholine-activated inward-rectifier K+ current modulates action potential rate dependence in patients with chronic atrial fibrillation. <a href="https://doi.org/10.1016/j.yjmcc.2013.03.011">DOI</a>.</li>
+<li><strong>N1.</strong> Inada et al. (2009), One-dimensional mathematical model of the atrioventricular node including atrio-nodal, nodal, and nodal-his cells. <a href="https://doi.org/10.1016/j.bpj.2009.06.056">DOI</a>.</li>
+<li><strong>N2.</strong> Countering reproducibility issues in mathematical models with software engineering techniques: A case study using a one-dimensional mathematical model of the atrioventricular node (2021). <a href="https://doi.org/10.1371/journal.pone.0254749">DOI</a>.</li>
+<li><strong>P1.</strong> Trovato et al. (2020), Human Purkinje in silico model enables mechanistic investigations into automaticity and pro-arrhythmic abnormalities. <a href="https://doi.org/10.1016/j.yjmcc.2020.04.001">DOI</a>.</li>
+<li><strong>V1.</strong> Tomek et al. (2019), Development, calibration, and validation of a novel human ventricular myocyte model in health, disease, and drug block. <a href="https://doi.org/10.7554/eLife.48890">DOI</a>.</li>
+<li><strong>V2.</strong> Tomek et al. (2020), ToR-ORd-dynCl update (preprint). <a href="https://doi.org/10.1101/2020.06.01.127043">DOI</a>.</li>
+<li><strong>D1.</strong> Trovato et al. (2022), Cross clinical-experimental-computational qualification of in silico drug trials on human cardiac Purkinje cells for proarrhythmia risk prediction. <a href="https://doi.org/10.3389/ftox.2022.992650">DOI</a>.</li>
+<li><strong>M1.</strong> Clerx et al. (2016), Myokit: A simple interface to cardiac cellular electrophysiology. <a href="https://doi.org/10.1016/j.pbiomolbio.2015.12.008">DOI</a>.</li>
+</ul>
+<p>Additional ancestry and source repository links: <a href="REFERENCES.md">REFERENCES.md</a>. Secondary drug IC50 citations are traced through the primary model appendix; exact secondary bibliographic details remain flagged rather than invented. Full native equation constants are not individually interpreted here; see <a href="../registries/historical_model_registries/README.md">historical registries</a> and executable source. Independent validation and error reports are welcome.</p>
+<h2 id="section-15">Published findings and experimental protocols</h2>
+<p><strong>Evidence terminology.</strong> Qualitatively reproduced = archived numerical experiment agrees with the direction of a published effect. This is not independent experimental validation, a quantitative replication, or a fresh run of RC02c. Proposed = protocol available but no dedicated confirming result inspected. Historical model versions and acute exposure windows differ from published preparations.</p>
+<table>
+<thead>
+<tr>
+  <th>Reference and finding</th>
+  <th>Evidence from development</th>
+  <th>RC02c protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://doi.org/10.1016/j.bpj.2019.07.037">Loewe et al., 2019</a>: low extracellular calcium slows SAN pacemaking</td>
+  <td><strong>Qualitatively reproduced</strong>, SAN-INTEGRATED-0.3: late exposure rate 72.76 → 46.34 bpm at 1.2 mM Ca</td>
+  <td>Reset; SAN Ca outside 1.8 → 1.2 mM, ISO 0; apply SAN changes; measure complete SAN cycles.</td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.1113/JP287557">Linder et al., online 2025</a>: sympathetic compensation for hypocalcaemia</td>
+  <td><strong>Qualitatively reproduced</strong>, SAN-INTEGRATED-0.3: 46.34 bpm with low Ca alone vs 107.01 bpm with low Ca + ISO 100 nM; basal 72.76 bpm. Compensation overshoots basal rate, not exact restoration.</td>
+  <td>Independent runs at 1.8 mM / ISO 0, 1.2 mM / ISO 0, and 1.2 mM / ISO 10, 100 or 1000 nM. Apply SAN changes and compare cycle lengths.</td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.7554/eLife.48890">Tomek et al., 2019</a>, drug-block experiments (Fig. 5): mexiletine</td>
+  <td><strong>Qualitatively reproduced</strong>, PH03c2b2a native coupled preparation: representative V1 APD90 crossing 285.06 → 264.06 ms, acute exposure</td>
+  <td>Reset; capture baseline V1, select Mexiletine in pharmacology, apply, capture complete exposure beat. Regional profile in RC02c differs from historical ventricle-only block.</td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.7554/eLife.48890">Tomek et al., 2019</a>, dofetilide/IKr block</td>
+  <td><strong>Qualitatively reproduced</strong> for AP prolongation, PH03c2b2a: 285.06 → 375.40 ms. Not a reproduction of their slow-pacing EAD protocol.</td>
+  <td>Select Dofetilide, compare V1 APD90-like measurement at matched exposure duration. Do not infer EADs or torsade risk.</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence: <a href="../evidence/SAN_03_validation_metrics.csv">SAN late and acute windows</a>, <a href="../evidence/SAN_03_validation_summary.json">SAN model validation summary</a>, <a href="../evidence/PH03c2b2a_summary.json">native drug screen</a> (second exposure event in V1). Drug factors: <a href="../registries/drug_factors.json">current registry</a>. The historical SAN validation tested separate conditions, not sequential addition within one exposure; use independent resets to compare. Integrated DS02 low-Ca screening produced no SAN events in its short window, so final integrated compensation must be measured, not presumed. If no complete beat, report no measurable cycle length rather than zero bpm or solver failure. Allow sufficient simulated time for signalling/ionic adaptation; published equilibration and drug pacing protocols are not exactly reproduced by the interactive controls. All observations are numerical model outputs.</p>
+<h2 id="section-16">Proposed experiment: reciprocal Purkinje–ventricular loading</h2>
+<p>At P8–V1, I = 100 nS × (V_P8 − V_V1). Equal and opposite junction currents enter the two membrane equations, divided by their respective capacitances. V1 voltage can affect P8 and, through continuous coupling, other Purkinje cells. In contrast, the NH→P relay has no retrograde electrotonic path into AVN.</p>
+<ol>
+<li>Reset; capture baseline P8 and V1 action potentials. Record cycle length, APD90-like values and P8→V1 activation delay (cursor or CSV).</li>
+<li>In Experimental interventions set ventricular IKr to 50% (<code>fac_Ventricle_2 = 0.5</code>), leave Purkinje IKr at 100%, apply ventricular changes only. The intervention affects all twelve ventricular cells, not V1 selectively; junction conductance stays 100 nS.</li>
+<li>Compare P8, P1 and V1 at matched exposure duration and cycle length. Repeat with ventricular IKr 150% and independent reset; export CSV and diagnostics. A change in P8 despite unchanged P ionic factors supports reciprocal loading in the model. A null result is informative. No new evidence claimed here.</li>
+</ol>
+</main></html>

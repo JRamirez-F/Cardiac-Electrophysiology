@@ -1,0 +1,35 @@
+{
+  "reference_archive_members": {
+    "checkpoint_5_7a_review.zip": {
+      "traces/control_1.npz": "f8869e0a66450b5901dddbef51dc0ea2cd019c88a316601eabdcf24628f20c48",
+      "traces/INa_0.25.npz": "0ddf3df60a947c1b483c311d54c8eb23382c9ca4d483b7ddf685258adb203dbf",
+      "traces/ICaL_0.25.npz": "a6d7a4a63e2274f66c0353cbd7619529b19d03e9517e71a5667114805f014278",
+      "traces/IKr_0.25.npz": "98b13eaec79213ecd5c5a42b17ca83d632007a4bb848ceb426ea1c1d54fd7ffd",
+      "traces/If_0.npz": "f29017359299cdcba6647c6e23423761afbf4d95fdc7347c835b597fceebb8ae"
+    },
+    "checkpoint_5_7b_review.zip": {
+      "traces/K_o_2.5.npz": "7042d62a78175420c2fbbfae5620799c2db495b01128f4034987a5041b24fc81",
+      "traces/K_o_5.npz": "6ebe5172db352589b58d02a21811dc8deb20538f69595a32d9c40f13b81ed508",
+      "traces/K_o_8.npz": "160ced1824a3149f82eb0fa3dd52ae5b5fb3b83e2ed5f3428ee35bbd7d8052b1",
+      "traces/K_o_10.npz": "a02caf8845a851cea6a7301de7140754b32dabd095881fe044d7ac9e60b9df18",
+      "traces/Ca_o_0.9.npz": "e305380c83b8d1914b213b3760268a81d673cda3c9127e2a1fae167c26ca82fb",
+      "traces/Ca_o_3.npz": "142cb5152cd8b4648166c1072cdd24be829f55782191bbd26d0067b7b56e97ad"
+    },
+    "checkpoint_5_6b2_v4_review.zip": {
+      "traces/G100_P.npz": "580117aaff3ad4924fe407cf24ade678c9dc35649df44e10b8ef44f5c806e5ae",
+      "traces/G20_P.npz": "dacdabe0ea78955b2671256528e58c95fc80e809ebf5a3eca8a2faf51247586f"
+    },
+    "checkpoint_5_6e_review.zip": {
+      "traces/G100_V.npz": "67a5ad709982e389bf927ac31b89bb4a623066ae6c16611722dabf85b5d0a545"
+    },
+    "checkpoint_5_6d3_S16_G40_review.zip": {
+      "traces/S16_G40_ultra.npz": "e5601a9f0aa4a05904263f7037e48130a2fe74e94be1604ed4f8f0db9873ad10"
+    }
+  },
+  "native_Purkinje_mmt": "bc91b45bed2240bddb18a63ca1fc63a7dc9f1f5cb5331b8498aece599ce33a5d",
+  "ventricular_mmt": "60fe6dd412bbef25a433a9e641fce129665b18f89d1b66889907416f67d97a97",
+  "RC2_Purkinje_JS": "eefb727df2f312ec68174558c1aa440d410c026420892dd92136da38640253bc",
+  "v060_ventricular_JS_extracted": "c7c26d9857bdf864526b89b5543b213724208c0bd8244c99d73360fcebb80c0a",
+  "native_profile": "848e74f379f448014a9e7499d18afbcc6b583366775f622c551a228d678667c6",
+  "automatic_profile": "fcd5df912c36c08ce75cef69e14693270378def5ee6cb99aed5eb9b3f61a3e4d"
+}

@@ -1,0 +1,7 @@
+{
+  "compiler": "clang 17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+  "wasm_sha256": "5cb25a8039804de9fb5fed88b63b79997a4fb943390da3ff9e45723eafdda547",
+  "html_sha256": "b7c23c911999e21562d4ea9546a4f55349455553abfbd15dd7f9d7bf49f9d60d",
+  "exact_match": true,
+  "command": "python build.py --rebuild-wasm --output rebuilt.html"
+}

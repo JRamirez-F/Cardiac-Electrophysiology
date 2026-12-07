@@ -1,0 +1,59 @@
+{
+  "latest": 2000,
+  "failed": false,
+  "rows": 10001,
+  "beats": 2,
+  "ventBeats": 2,
+  "maxError": 0,
+  "filterError": 1.3877787807814457e-17,
+  "invalid": 0,
+  "control": true,
+  "captured": true,
+  "paths": 2,
+  "canvas": [
+    858,
+    100
+  ],
+  "cursorTable": true,
+  "speedOption": true,
+  "paintMs": 12.450000001117587,
+  "configurationAndLayout": {
+    "roundtrip": true,
+    "invalid": true,
+    "unchanged": true,
+    "pending": null,
+    "bounds": [
+      [
+        "sv",
+        277.1875,
+        1135.1875
+      ],
+      [
+        "av",
+        277.1875,
+        1135.1875
+      ],
+      [
+        "pv",
+        277.1875,
+        1135.1875
+      ],
+      [
+        "vv",
+        277.1875,
+        1135.1875
+      ],
+      [
+        "ecg",
+        277.1875,
+        1135.1875
+      ]
+    ],
+    "aligned": true,
+    "expanded": true,
+    "profileRestored": true,
+    "applied": false,
+    "controls": 37,
+    "eqScale": 0.92457861218583
+  }
+}

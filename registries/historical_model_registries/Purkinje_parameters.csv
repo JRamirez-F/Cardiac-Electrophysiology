@@ -1,0 +1,40 @@
+parameter,value,unit,provenance,scope
+ik1.gK1,0.10573289999999999,native MMT units,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+if.gfK,0.0232,native MMT units,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+if.gfNa,0.0116,native MMT units,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+extra.K_o,5.4,mM,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+ina.gNa,39.4572,native MMT units,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+ical.PCa,7.7677e-05,native MMT units,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+ikr.gKr,0.0342,native MMT units,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+extra.Ca_o,1.8,mM,CP5.4a/5.7a/5.7b; models/trovato-2020.mmt,native; original equations and units authoritative
+P_nodes,8,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+V_nodes,12,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+dx_mm,0.25,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+P_stim_nodes,4,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+V_positive_control_stim_nodes,8,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+P_D_mm2_ms,0.9,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+V_D_mm2_ms,0.1171,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+P_internal_G_nS,5747.606585028001,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+V_internal_G_nS,287.33079936,as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+capacitance_pF,"{""P"": 399.13934618250005, ""V"": 153.35760000000002}",as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+junction_G_nS,"[0.0, 20.0, 100.0, 200.0, 500.0, 1000.0]",as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+capacitance_convention,"""one native model-derived effective capacitance per fixed mesh node""",as named,CP5.7c geometry,"mesh/effective capacitance convention; junction sweep field inherited from CP5.6b2, not CP5.7c actual sweep"
+gK1 multiplier,0.1,dimensionless,CP5.6d3_S16_G40,selected automatic modified profile; exploratory geometry
+gIf multiplier,1,dimensionless,CP5.6d3_S16_G40,selected automatic modified profile; exploratory geometry
+P source multiplier,16,dimensionless,CP5.6d3_S16_G40,selected automatic modified profile; exploratory geometry
+V load multiplier,1,dimensionless,CP5.6d3_S16_G40,selected automatic modified profile; exploratory geometry
+PVJ G_nS,40,nS,CP5.6d3_S16_G40,selected automatic modified profile; exploratory geometry
+min_amplitude_mV,40.0,as named,CP5.7c criteria,operational acceptance
+min_upstroke_mV_ms,20.0,as named,CP5.7c criteria,operational acceptance
+min_inward_INa_A_F,20.0,as named,CP5.7c criteria,operational acceptance
+max_event_timing_error_ms,0.1,as named,CP5.7c criteria,operational acceptance
+max_pointwise_voltage_error_mV,0.1,as named,CP5.7c criteria,operational acceptance
+max_current_residual_pA,1e-08,as named,CP5.7c criteria,operational acceptance
+max_markov_sum_drift,1e-05,as named,CP5.7c criteria,operational acceptance
+markov_min_tolerance,1e-07,as named,CP5.7c criteria,operational acceptance
+episode_merge_ms,2.0,as named,CP5.7c criteria,operational acceptance
+episode_min_intervening_Vm_mV,-40.0,as named,CP5.7c criteria,operational acceptance
+CVODE standard,"[1e-08, 1e-06, 0.2]","abs, rel, max step ms",CP5.7c,dual solver
+CVODE refined,"[1e-10, 1e-08, 0.05]","abs, rel, max step ms",CP5.7c,dual solver
+automatic CVODE reference,"[1e-12, 1e-10, 0.05]","abs, rel, max step ms",CP5.6d3,dual solver
+automatic CVODE ultra,"[1e-13, 1e-11, 0.025]","abs, rel, max step ms",CP5.6d3,dual solver

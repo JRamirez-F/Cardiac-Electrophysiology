@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quick reference</title><style>body{font:16px/1.65 system-ui,sans-serif;color:#142a36;margin:0;background:#f3f6f7}main{max-width:1000px;margin:auto;background:white;padding:40px}h1,h2{color:#176b70}h1{font-size:2rem}img{max-width:100%;height:auto;border-radius:8px}figure{margin:24px 0}figcaption{font-size:.85rem;color:#40535c}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d5dfe2;padding:8px;text-align:left}nav a{margin-right:15px}aside{background:#edf4f4;padding:15px}</style><main><nav><a href="User_manual_EN.html">English</a><a href="Manual_ES.html">Español</a></nav><h1>User guide / tutorial</h1><aside><h2>What is being simulated?</h2><p>The cellular recordings are calculated in real time by numerically integrating differential equations from published biophysical models. Experimental interventions change parameters in those equations; the resulting changes in voltage, calcium, automaticity, conduction and repolarization are computed rather than selected from predefined waveforms. The simplified ECG is derived from the simulated electrical activity. These are model predictions, not experimental measurements or guaranteed physiological outcomes.</p></aside>
+<h2>1. Start and navigate</h2>
+<p>Open the authorized standalone simulator. The interface starts in English and paused. The tutorial begins with language choice; follow it or skip. Press Play to initialize. Select 0.1× for teaching or 0.2× for faster viewing. Higher speeds and Max depend on hardware. A full reset clears recordings and comparisons, restores baseline and returns to pause. Export first.</p>
+<h2>2. Read the five regions</h2><figure><img src="assets/annotated_en.png" alt="Actual RC02c baseline screenshot. Numbered callouts added."><figcaption>Actual RC02c baseline screenshot. Numbered callouts added.</figcaption></figure>
+<p>The heart illustrates sequential activation, not contraction. Compare the pacemaker potential in SAN, atrial AP, delayed AVN response, fast His–Purkinje AP and ventricular plateau. Choose AN/N1/N2/N3/NH, P1–P8 or V1–V12 in the corresponding selector. Additional calcium/current records are available where supported. The ECG is collapsed on arrival; open it below the ventricular record.</p>
+<h2>3. Navigate and measure</h2>
+<p>Choose sweep or rolling window, timebase, zoom and pan. Left arrow moves into retained history; Live returns to the current record. Enable Cursors; select A or B and click/drag on the record. The selected cursor drives historical cellular readouts using the stored snapshot time. Compare temporal differences and voltage values on the same axis. Do not interpret displayed ECG amplitudes as clinical mV.</p>
+<h2>4. Intervene</h2><figure><img src="assets/interventions_en.png" alt="Actual intervention panel / Panel de intervenciones real"><figcaption>Actual intervention panel / Panel de intervenciones real</figcaption></figure>
+<p>Experimental tab: open a regional panel, choose a parameter, then apply that region or Apply all changes for a combined experiment. Unapplied staged values are not active. 50% means half the native factor. Restore baseline before using a named drug or disease. Pharmacology: select one profile and Apply; Washout restores native factors. Pathophysiology: select one profile and Activate pathology; Restore healthy condition restores native settings. State is not rewound, so allow recovery and observe transient dynamics.</p>
+<figure><img src="assets/ap_en.png" alt="AP comparison"><figcaption>Actual English AP comparison panel (baseline capture).</figcaption></figure><h2>5. Compare complete cycles</h2><figure><img src="assets/ecg_en.png" alt="Actual English baseline ECG comparison (both cycles are control)."><figcaption>Actual English baseline ECG comparison (both cycles are control).</figcaption></figure>
+<p>AP comparison: wait until the first eligible baseline beat is available, choose a cell and capture the latest complete beat. Two successive local events are needed. Compare peak, duration and other displayed metrics at the original time scale. ECG comparison: allow three successive atrial boundaries for two complete control cycles, then apply a condition and wait for two complete experimental cycles. Select atrial alignment for conduction or ventricular alignment for repolarization; a blocked cycle may have no ventricular alignment reference. Observe cycle length/TP shortening under increased SAN adrenergic drive; use cursors rather than assuming automatic TP delineation. Raw/Refined/Soft are signal modes, not different cellular models. Enable optional faint ECG trace overlay in the cellular viewers if useful.</p>
+<h2>6. Suggested classroom experiments</h2>
+<table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Intervention</th>
+  <th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>What controls pacemaking?</td>
+  <td>Increase SAN ISO, individually apply</td>
+  <td>Cycle length and atrial/ventricular timing</td>
+</tr>
+<tr>
+  <td>What controls plateau duration?</td>
+  <td>LQT2-like then restore, SQT1-like</td>
+  <td>V AP and repolarization component</td>
+</tr>
+<tr>
+  <td>How does extracellular K⁺ influence excitability?</td>
+  <td>Hyperkalemia vs baseline; restore; hypokalemia</td>
+  <td>Resting voltage, upstroke and APD</td>
+</tr>
+<tr>
+  <td>What happens when AV conduction deteriorates?</td>
+  <td>Progressive AV conduction impairment</td>
+  <td>Delay, atrial events without ventricular responses; may require longer recording</td>
+</tr>
+<tr>
+  <td>What does sodium-channel inhibition change?</td>
+  <td>Lidocaine profile</td>
+  <td>Sampled upstroke and AP duration</td>
+</tr>
+</tbody>
+</table>
+<p>These are mechanism explorations, not clinical treatment protocols. Start from fresh baseline for independent comparisons and document settings/time. Do not force expected outcomes; report unexpected responses.</p>
+<h2>7. Save and performance</h2>
+<p>Export recording CSV for retained sampled traces and ECG; export diagnostics JSON for event/timing/worker information; save settings JSON for staged experimental inputs and profile metadata. Load settings for review and explicit application; this does not restore ionic state. Use bounded memory, short timebases and Eco on modest computers. The recording speed may decrease automatically to avoid running ahead of computed data.</p>
+<h2>8. Troubleshooting</h2>
+<p>If no trace appears, ensure Play was pressed and initialization completed. If control is not ready, wait for complete baseline cycles before intervention. If capture is unavailable, wait for the next boundary; do not treat incomplete cycles as full measurements. If slow, lower playback or switch Eco; if old samples disappear, check retention. For any solver failure, export diagnostics and record version, exact settings, browser and hardware before reset. Language switching reloads the page; export first.</p>
+<p>RC02c · Jorge Ramírez Franco</p><h2>Development and scientific feedback</h2><p>The use of large language models was intended to accelerate a multidisciplinary development process that, only a few years ago, would have required substantially more time and technical resources. LLM assistance does not replace scientific scrutiny, independent validation or critical evaluation. Despite extensive testing, computational errors, physiological inconsistencies and limitations may remain. Constructive criticism, suggestions for improvement, independent validation and reports of potential errors are warmly encouraged. The author welcomes feedback and will be happy to investigate and address substantiated issues. When reporting an issue, please include the simulator version, cellular region, intervention settings, steps to reproduce it and, where possible, exported data or screenshots.</p></main></html>

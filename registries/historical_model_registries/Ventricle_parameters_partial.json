@@ -1,0 +1,51 @@
+{
+  "status": "PARTIAL_SOURCE_EXPORT_REQUIRED",
+  "source_sha256": "7105df990758667d630680cb7ec5e32e6d83e3e6655dd1fcf52864290561f11e",
+  "published_parameters": {
+    "INa": {
+      "name": "INa.GNa",
+      "value": 11.7802,
+      "units": "[mS/uF]",
+      "affected_current_terms": [
+        "INa.INa"
+      ]
+    },
+    "ICaL": {
+      "name": "ICaL.PCa_b",
+      "value": 8.3757e-05,
+      "units": "[1]",
+      "affected_current_terms": [
+        "ICaL.ICaL",
+        "ICaL.ICaNa",
+        "ICaL.ICaK"
+      ]
+    },
+    "IKr": {
+      "name": "IKr.GKr_b",
+      "value": 0.0321,
+      "units": "[mS/uF]",
+      "affected_current_terms": [
+        "IKr.IKr"
+      ]
+    }
+  },
+  "bath_mM": {
+    "K": 5.0,
+    "Ca": 1.8
+  },
+  "ionic_rhs_verified_from_long_term_summary": {
+    "membrane.v": "-(INa.INa + INaL.INaL + Ito.Ito + ICaL.ICaL + ICaL.ICaNa + ICaL.ICaK + IKr.IKr + IKs.IKs + IK1.IK1 + INaCa.INaCa_i + INaCa.INaCa_ss + INaK.INaK + INab.INab + IKb.IKb + IpCa.IpCa + ICab.ICab + ICl.IClCa + ICl.IClb + I_katp.I_katp + membrane.Istim)",
+    "membrane.Istim": "membrane.pace * membrane.i_Stim_Amplitude",
+    "intracellular_ions.nai": "-(INa.INa + INaL.INaL + 3 * INaCa.INaCa_i + ICaL.ICaNa_i + 3 * INaK.INaK + INab.INab) * cell_geometry.Acap / (physical_constants.F * cell_geometry.vmyo) + diff.JdiffNa * cell_geometry.vss / cell_geometry.vmyo",
+    "intracellular_ions.nass": "-(ICaL.ICaNa_ss + 3 * INaCa.INaCa_ss) * cell_geometry.Acap / (physical_constants.F * cell_geometry.vss) - diff.JdiffNa",
+    "intracellular_ions.ki": "-(Ito.Ito + IKr.IKr + IKs.IKs + IK1.IK1 + IKb.IKb + I_katp.I_katp + membrane.Istim - 2 * INaK.INaK + ICaL.ICaK_i) * cell_geometry.Acap / (physical_constants.F * cell_geometry.vmyo) + diff.JdiffK * cell_geometry.vss / cell_geometry.vmyo",
+    "intracellular_ions.kss": "-ICaL.ICaK_ss * cell_geometry.Acap / (physical_constants.F * cell_geometry.vss) - diff.JdiffK",
+    "intracellular_ions.cli": "(ICl.IClb + ICl.IClCa_sl) * cell_geometry.Acap / (physical_constants.F * cell_geometry.vmyo) + diff.JdiffCl * cell_geometry.vss / cell_geometry.vmyo",
+    "intracellular_ions.clss": "ICl.IClCa_junc * cell_geometry.Acap / (physical_constants.F * cell_geometry.vss) - diff.JdiffCl",
+    "intracellular_ions.cai": "intracellular_ions.Bcai * (-(ICaL.ICaL_i + IpCa.IpCa + ICab.ICab - 2 * INaCa.INaCa_i) * cell_geometry.Acap / (2 * physical_constants.F * cell_geometry.vmyo) - SERCA.Jup * cell_geometry.vnsr / cell_geometry.vmyo + diff.Jdiff * cell_geometry.vss / cell_geometry.vmyo)",
+    "intracellular_ions.cass": "intracellular_ions.Bcass * (-(ICaL.ICaL_ss - 2 * INaCa.INaCa_ss) * cell_geometry.Acap / (2 * physical_constants.F * cell_geometry.vss) + ryr.Jrel * cell_geometry.vjsr / cell_geometry.vss - diff.Jdiff)",
+    "intracellular_ions.cansr": "SERCA.Jup - trans_flux.Jtr * cell_geometry.vjsr / cell_geometry.vnsr",
+    "intracellular_ions.cajsr": "intracellular_ions.Bcajsr * (trans_flux.Jtr - ryr.Jrel)"
+  },
+  "note": "All other constants and kinetic expressions must be exported from the exact source file by the local audit; legacy_2019 CSV is NOT the dynamic chloride model."
+}

@@ -1,0 +1,251 @@
+{
+  "control": [
+    {
+      "A_ms": 1381.2000000000012,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.081201787294133,
+      "peak_atrial_component_au": 0.15130921605734016,
+      "A_to_V1_ms": 62.99999999999977,
+      "V1_to_positive_repolarization_peak_ms": 268.99999999999955,
+      "positive_repolarization_peak_au": 0.10251319327255445
+    },
+    {
+      "A_ms": 2205.7999999998565,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0819458062584877,
+      "peak_atrial_component_au": 0.15157325879647993,
+      "A_to_V1_ms": 63.19999999994252,
+      "V1_to_positive_repolarization_peak_ms": 268.1999999997561,
+      "positive_repolarization_peak_au": 0.10409913221623157
+    }
+  ],
+  "lqt2": [
+    {
+      "A_ms": 1381.2000000000012,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0826176498732674,
+      "peak_atrial_component_au": 0.15130921605734016,
+      "A_to_V1_ms": 62.99999999999977,
+      "V1_to_positive_repolarization_peak_ms": 365.19999999999936,
+      "positive_repolarization_peak_au": 0.10210950524334593
+    },
+    {
+      "A_ms": 2205.7999999998565,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.083757945594181,
+      "peak_atrial_component_au": 0.15157325879647993,
+      "A_to_V1_ms": 63.19999999994252,
+      "V1_to_positive_repolarization_peak_ms": 363.5999999996693,
+      "positive_repolarization_peak_au": 0.10246838475419821
+    }
+  ],
+  "lqt3": [
+    {
+      "A_ms": 1381.2000000000012,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.090874030666773,
+      "peak_atrial_component_au": 0.15130921605734016,
+      "A_to_V1_ms": 62.99999999999977,
+      "V1_to_positive_repolarization_peak_ms": 340.7999999999993,
+      "positive_repolarization_peak_au": 0.12892838602886122
+    },
+    {
+      "A_ms": 2205.7999999998565,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0920768879575613,
+      "peak_atrial_component_au": 0.15157325879647993,
+      "A_to_V1_ms": 63.19999999994252,
+      "V1_to_positive_repolarization_peak_ms": 341.1999999996897,
+      "positive_repolarization_peak_au": 0.1308486384608365
+    }
+  ],
+  "sqt1": [
+    {
+      "A_ms": 1381.2000000000012,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0805947039915116,
+      "peak_atrial_component_au": 0.15130921605734016,
+      "A_to_V1_ms": 62.99999999999977,
+      "V1_to_positive_repolarization_peak_ms": 211.9999999999991,
+      "positive_repolarization_peak_au": 0.10750692169532584
+    },
+    {
+      "A_ms": 2205.7999999998565,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0807018759980573,
+      "peak_atrial_component_au": 0.15157325879647993,
+      "A_to_V1_ms": 63.19999999994252,
+      "V1_to_positive_repolarization_peak_ms": 211.9999999998072,
+      "positive_repolarization_peak_au": 0.11024117173255285
+    }
+  ],
+  "hyperkalemia": [
+    {
+      "A_ms": 1276.800000000001,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 0.9473260660190508,
+      "peak_atrial_component_au": 0.13970085687719325,
+      "A_to_V1_ms": 63.399999999999864,
+      "V1_to_positive_repolarization_peak_ms": 215.79999999999995,
+      "positive_repolarization_peak_au": 0.10762956176442763
+    },
+    {
+      "A_ms": 2018.2000000000005,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 0.9498556716374006,
+      "peak_atrial_component_au": 0.13989054743352833,
+      "A_to_V1_ms": 63.399999999968486,
+      "V1_to_positive_repolarization_peak_ms": 214.7999999998051,
+      "positive_repolarization_peak_au": 0.11026571094743283
+    }
+  ],
+  "hypokalemia": [
+    {
+      "A_ms": 1498.8000000000006,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.1882213163902193,
+      "peak_atrial_component_au": 0.12757401545702646,
+      "A_to_V1_ms": 65.40000000000032,
+      "V1_to_positive_repolarization_peak_ms": 335.1999999999998,
+      "positive_repolarization_peak_au": 0.08624313385216226
+    }
+  ],
+  "av1": [
+    {
+      "A_ms": 1381.2000000000012,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0810089628076456,
+      "peak_atrial_component_au": 0.15130921605734016,
+      "A_to_V1_ms": 73.60000000000036,
+      "V1_to_positive_repolarization_peak_ms": 269.19999999999936,
+      "positive_repolarization_peak_au": 0.10257261132839104
+    },
+    {
+      "A_ms": 2205.7999999998565,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0818528609228906,
+      "peak_atrial_component_au": 0.15157325879647993,
+      "A_to_V1_ms": 74.79999999993197,
+      "V1_to_positive_repolarization_peak_ms": 268.3999999997559,
+      "positive_repolarization_peak_au": 0.10410202465567522
+    }
+  ],
+  "av_725": [
+    {
+      "A_ms": 1381.2000000000012,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0810090366883316,
+      "peak_atrial_component_au": 0.15130921605734016,
+      "A_to_V1_ms": 75.79999999999905,
+      "V1_to_positive_repolarization_peak_ms": 269.2000000000012,
+      "positive_repolarization_peak_au": 0.10258448772961842
+    },
+    {
+      "A_ms": 2205.7999999998565,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0818993442607712,
+      "peak_atrial_component_au": 0.15157325879647993,
+      "A_to_V1_ms": 77.79999999992924,
+      "V1_to_positive_repolarization_peak_ms": 268.3999999997559,
+      "positive_repolarization_peak_au": 0.10410560814331106
+    },
+    {
+      "A_ms": 3030.3999999991065,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0821312310679052,
+      "peak_atrial_component_au": 0.15171300587609127,
+      "A_to_V1_ms": 79.99999999992724,
+      "V1_to_positive_repolarization_peak_ms": 268.1999999997561,
+      "positive_repolarization_peak_au": 0.10512642839646916
+    },
+    {
+      "A_ms": 3854.999999998357,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0822677778961085,
+      "peak_atrial_component_au": 0.1517650885976775,
+      "A_to_V1_ms": 83.99999999992315,
+      "V1_to_positive_repolarization_peak_ms": 267.99999999975626,
+      "positive_repolarization_peak_au": 0.10578073247659746
+    },
+    {
+      "A_ms": 4679.599999997607,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.013451702679124225,
+      "peak_atrial_component_au": 0.15168008881647135
+    },
+    {
+      "A_ms": 5504.399999996856,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.016997312034498578,
+      "peak_atrial_component_au": 0.151422135578044
+    },
+    {
+      "A_ms": 6328.999999996106,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.01997111965519281,
+      "peak_atrial_component_au": 0.15143772760564797
+    },
+    {
+      "A_ms": 7153.5999999953565,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.022282802255074757,
+      "peak_atrial_component_au": 0.15163476596305508
+    }
+  ],
+  "av_70": [
+    {
+      "A_ms": 1381.2000000000012,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0809131508777512,
+      "peak_atrial_component_au": 0.15130921605734016,
+      "A_to_V1_ms": 78.59999999999968,
+      "V1_to_positive_repolarization_peak_ms": 269.39999999999964,
+      "positive_repolarization_peak_au": 0.10260076511646773
+    },
+    {
+      "A_ms": 2205.7999999998565,
+      "V_activations": 1,
+      "peak_abs_ventricular_component_au": 1.0817665333917277,
+      "peak_atrial_component_au": 0.15157325879647993,
+      "A_to_V1_ms": 83.59999999992397,
+      "V1_to_positive_repolarization_peak_ms": 268.5999999997557,
+      "positive_repolarization_peak_au": 0.10412015344435205
+    },
+    {
+      "A_ms": 3030.3999999991065,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.013880627869660031,
+      "peak_atrial_component_au": 0.15171300587609127
+    },
+    {
+      "A_ms": 3854.999999998357,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.017390580176951574,
+      "peak_atrial_component_au": 0.1517650885976775
+    },
+    {
+      "A_ms": 4679.599999997607,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.020294306405387347,
+      "peak_atrial_component_au": 0.15168008881647135
+    },
+    {
+      "A_ms": 5504.399999996856,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.022515991476088005,
+      "peak_atrial_component_au": 0.151422135578044
+    },
+    {
+      "A_ms": 6328.999999996106,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.024122263903808658,
+      "peak_atrial_component_au": 0.15143772760564797
+    },
+    {
+      "A_ms": 7153.5999999953565,
+      "V_activations": 0,
+      "peak_abs_ventricular_component_au": 0.02523462447827896,
+      "peak_atrial_component_au": 0.15163476596305508
+    }
+  ]
+}

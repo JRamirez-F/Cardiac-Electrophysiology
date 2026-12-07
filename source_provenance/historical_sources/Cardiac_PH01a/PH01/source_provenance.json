@@ -1,0 +1,9 @@
+{
+  "RC6_html_sha256": "00f38863afd6a436dcd0df715f3f5fd856a944a3f19c58d51cdd4c0fa014a78b",
+  "P4_archive_sha256": "7d203ea2ca58496c6ccfbb2a7953270f968b2de28152d6e872d2f35a8dee6073",
+  "AVN_archive_sha256": "dc300735fbb25a2cec2dcd1d0548c69bb63bf536bd57b4d5c782edf33876483c",
+  "Purkinje_registry_archive_sha256": "791c56d85dbbd19f8f5d2c99e68e62d0163123b8fc6e4df6bea22ec019acc522",
+  "candidate_wasm_sha256": "5cb25a8039804de9fb5fed88b63b79997a4fb943390da3ff9e45723eafdda547",
+  "RC6_unchanged": true,
+  "scope": "Private experimental package; parent code unchanged; candidate code is separate"
+}

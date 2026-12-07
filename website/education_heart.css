@@ -1,0 +1,6 @@
+.cardiac-heart-preview { position: relative; display: block; width: 100%; aspect-ratio: 595.3 / 780; overflow: hidden; }
+.cardiac-heart-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.cardiac-heart-preview .heart-on { opacity: 0; transition: opacity 240ms ease; }
+@media (hover: hover) { .cardiac-education-card:hover .heart-on { opacity: 1; } }
+.cardiac-education-card:focus-visible .heart-on, .cardiac-education-card:focus-within .heart-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cardiac-heart-preview .heart-on { transition: none; } }

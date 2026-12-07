@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">Cardiac preparation architecture</title><desc id="desc">27 cells, 23 continuous junctions and three event relay interfaces, ECG readout from A, V1 and V12.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#526b82"/></marker></defs><rect width="1200" height="780" rx="18" fill="#ffffff"/><g font-family="Arial, sans-serif" fill="#263746">
+<text x="600" y="42" font-size="29" text-anchor="middle" font-weight="bold">Model architecture · 27 cells</text>
+<text x="85" y="92" font-size="17" text-anchor="middle" font-weight="normal">Primary pacemaker</text>
+<text x="275" y="92" font-size="18" text-anchor="middle" font-weight="normal">Atrium</text>
+<text x="825" y="92" font-size="20" text-anchor="middle" font-weight="normal">AV node · 5 cells</text>
+<circle id="cell-SAN" cx="85" cy="140" r="27" fill="#cbdbe8" stroke="#344958" stroke-width="2"/>
+<text x="85" y="146" font-size="17" text-anchor="middle" font-weight="bold">SAN</text>
+<circle id="cell-A" cx="275" cy="140" r="27" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="275" y="146" font-size="17" text-anchor="middle" font-weight="normal">A</text>
+<circle id="cell-AN" cx="500" cy="140" r="27" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="500" y="146" font-size="17" text-anchor="middle" font-weight="normal">AN</text>
+<circle id="cell-N1" cx="650" cy="140" r="27" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="650" y="146" font-size="17" text-anchor="middle" font-weight="normal">N1</text>
+<circle id="cell-N2" cx="800" cy="140" r="27" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="800" y="146" font-size="17" text-anchor="middle" font-weight="normal">N2</text>
+<circle id="cell-N3" cx="950" cy="140" r="27" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="950" y="146" font-size="17" text-anchor="middle" font-weight="normal">N3</text>
+<circle id="cell-NH" cx="1100" cy="140" r="27" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="1100" y="146" font-size="17" text-anchor="middle" font-weight="normal">NH</text>
+<path d="M112 140H245" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#tip)"/>
+<text x="179" y="127" font-size="16" text-anchor="middle" font-weight="normal">30 ms</text>
+<path d="M302 140H470" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#tip)"/>
+<text x="386" y="126" font-size="15" text-anchor="middle" font-weight="normal">−2 nA · 1 ms</text>
+<path d="M527 140H623 M572.0 132v16 M578.0 132v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M677 140H773 M722.0 132v16 M728.0 132v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M827 140H923 M872.0 132v16 M878.0 132v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M977 140H1073 M1022.0 132v16 M1028.0 132v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<text x="800" y="192" font-size="16" text-anchor="middle" font-weight="normal">2 nS per junction</text>
+<text x="280" y="235" font-size="20" text-anchor="middle" font-weight="bold">His–Purkinje · 8 cells</text>
+<text x="280" y="258" font-size="16" text-anchor="middle" font-weight="normal">Intrinsic automaticity*</text>
+<path d="M1100 167V235H680" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="880" y="222" font-size="17" text-anchor="middle" font-weight="normal">20 ms · −66 A/F · 2 ms</text>
+<path d="M1100 235V292" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#tip)"/>
+<path d="M960 235V292" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#tip)"/>
+<path d="M820 235V292" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#tip)"/>
+<path d="M680 235V292" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#tip)"/>
+<circle id="cell-P1" cx="1100" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="1100" y="326" font-size="17" text-anchor="middle" font-weight="normal">P1</text>
+<circle id="cell-P2" cx="960" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="960" y="326" font-size="17" text-anchor="middle" font-weight="normal">P2</text>
+<circle id="cell-P3" cx="820" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="820" y="326" font-size="17" text-anchor="middle" font-weight="normal">P3</text>
+<circle id="cell-P4" cx="680" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="680" y="326" font-size="17" text-anchor="middle" font-weight="normal">P4</text>
+<circle id="cell-P5" cx="540" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="540" y="326" font-size="17" text-anchor="middle" font-weight="normal">P5</text>
+<circle id="cell-P6" cx="400" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="400" y="326" font-size="17" text-anchor="middle" font-weight="normal">P6</text>
+<circle id="cell-P7" cx="260" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="260" y="326" font-size="17" text-anchor="middle" font-weight="normal">P7</text>
+<circle id="cell-P8" cx="120" cy="320" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="120" y="326" font-size="17" text-anchor="middle" font-weight="normal">P8</text>
+<path d="M984 320H1076 M1027.0 312v16 M1033.0 312v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M844 320H936 M887.0 312v16 M893.0 312v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M704 320H796 M747.0 312v16 M753.0 312v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M564 320H656 M607.0 312v16 M613.0 312v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M424 320H516 M467.0 312v16 M473.0 312v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M284 320H376 M327.0 312v16 M333.0 312v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M144 320H236 M187.0 312v16 M193.0 312v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M120 344V408H80V476 M112 372h16 M112 378h16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<text x="160" y="387" font-size="18" text-anchor="start" font-weight="bold">100 nS</text>
+<text x="160" y="410" font-size="16" text-anchor="start" font-weight="normal">P8–V1 junction</text>
+<text x="650" y="450" font-size="20" text-anchor="middle" font-weight="bold">Ventricular cardiomyocytes · 12 cells</text>
+<circle id="cell-V1" cx="80" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="80" y="506" font-size="17" text-anchor="middle" font-weight="normal">V1</text>
+<circle id="cell-V2" cx="174" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="174" y="506" font-size="17" text-anchor="middle" font-weight="normal">V2</text>
+<circle id="cell-V3" cx="268" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="268" y="506" font-size="17" text-anchor="middle" font-weight="normal">V3</text>
+<circle id="cell-V4" cx="362" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="362" y="506" font-size="17" text-anchor="middle" font-weight="normal">V4</text>
+<circle id="cell-V5" cx="456" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="456" y="506" font-size="17" text-anchor="middle" font-weight="normal">V5</text>
+<circle id="cell-V6" cx="550" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="550" y="506" font-size="17" text-anchor="middle" font-weight="normal">V6</text>
+<circle id="cell-V7" cx="644" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="644" y="506" font-size="17" text-anchor="middle" font-weight="normal">V7</text>
+<circle id="cell-V8" cx="738" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="738" y="506" font-size="17" text-anchor="middle" font-weight="normal">V8</text>
+<circle id="cell-V9" cx="832" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="832" y="506" font-size="17" text-anchor="middle" font-weight="normal">V9</text>
+<circle id="cell-V10" cx="926" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="926" y="506" font-size="17" text-anchor="middle" font-weight="normal">V10</text>
+<circle id="cell-V11" cx="1020" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="1020" y="506" font-size="17" text-anchor="middle" font-weight="normal">V11</text>
+<circle id="cell-V12" cx="1114" cy="500" r="24" fill="#f7f9fa" stroke="#344958" stroke-width="2"/>
+<text x="1114" y="506" font-size="17" text-anchor="middle" font-weight="normal">V12</text>
+<path d="M104 500H150 M124.0 492v16 M130.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M198 500H244 M218.0 492v16 M224.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M292 500H338 M312.0 492v16 M318.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M386 500H432 M406.0 492v16 M412.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M480 500H526 M500.0 492v16 M506.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M574 500H620 M594.0 492v16 M600.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M668 500H714 M688.0 492v16 M694.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M762 500H808 M782.0 492v16 M788.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M856 500H902 M876.0 492v16 M882.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M950 500H996 M970.0 492v16 M976.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<path d="M1044 500H1090 M1064.0 492v16 M1070.0 492v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<rect x="285" y="555" width="630" height="80" rx="9" fill="#edf3f7" stroke="#9bafbf"/>
+<text x="600" y="584" font-size="23" text-anchor="middle" font-weight="bold">A(t), V1(t), V12(t) → reduced ECG</text>
+<text x="600" y="611" font-size="17" text-anchor="middle" font-weight="normal">Computed readout; not an electrical connection</text>
+<path d="M80 675H145 M109 667v16 M116 667v16" fill="none" stroke="#344958" stroke-width="2.5"/>
+<text x="158" y="681" font-size="18" text-anchor="start" font-weight="normal">Bidirectional electrical coupling</text>
+<path d="M660 675H730" fill="none" stroke="#526b82" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#tip)"/>
+<text x="743" y="681" font-size="18" text-anchor="start" font-weight="normal">Event-triggered stimulus</text>
+<text x="600" y="730" font-size="16" text-anchor="middle" font-weight="normal">* A physiological escape rhythm has not been validated.</text>
+<text x="600" y="753" font-size="15" text-anchor="middle" font-weight="normal">Connectivity schematic, not anatomical geometry.</text>
+</g></svg>

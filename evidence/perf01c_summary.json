@@ -1,0 +1,3268 @@
+{
+  "check": false,
+  "smoke": false,
+  "duration_ms": 3200,
+  "apply_ms": 800,
+  "node": "v26.13.1",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz",
+  "source_sha256": {
+    "up": "b87319ecc2e886c14c91989227e85e1d4ed4e14484d49b59c42ee04be0a4c87e",
+    "pv": "7a47bc3147eb2122eab9ef67be6d8c0723980471a5d75d82c338fdf5010188d7"
+  },
+  "runs": [
+    {
+      "condition": "control",
+      "config": "reference8",
+      "elapsed_ms": 20791.6339,
+      "upstream_ms": 10261.243100000025,
+      "pvj_ms": 10508.632899999973,
+      "diagnostics": {
+        "steps": 176808,
+        "rejected": 3,
+        "minStep": 1.000444171950221e-9
+      }
+    },
+    {
+      "condition": "control",
+      "config": "cse8",
+      "elapsed_ms": 20459.9609,
+      "upstream_ms": 9843.847000000002,
+      "pvj_ms": 10596.44799999992,
+      "diagnostics": {
+        "steps": 176808,
+        "rejected": 3,
+        "minStep": 1.000444171950221e-9
+      }
+    },
+    {
+      "condition": "lqt2",
+      "config": "reference8",
+      "elapsed_ms": 19396.5231,
+      "upstream_ms": 9947.791500000021,
+      "pvj_ms": 9423.47649999999,
+      "diagnostics": {
+        "steps": 167967,
+        "rejected": 3,
+        "minStep": 1.000444171950221e-9
+      }
+    },
+    {
+      "condition": "lqt2",
+      "config": "cse8",
+      "elapsed_ms": 18892.47,
+      "upstream_ms": 9534.605600000104,
+      "pvj_ms": 9338.337700000215,
+      "diagnostics": {
+        "steps": 167967,
+        "rejected": 3,
+        "minStep": 1.000444171950221e-9
+      }
+    },
+    {
+      "condition": "hyperkalemia",
+      "config": "reference8",
+      "elapsed_ms": 20602.647100000002,
+      "upstream_ms": 9811.943199999805,
+      "pvj_ms": 10773.042799999908,
+      "diagnostics": {
+        "steps": 196629,
+        "rejected": 1,
+        "minStep": 1.000444171950221e-9
+      }
+    },
+    {
+      "condition": "hyperkalemia",
+      "config": "cse8",
+      "elapsed_ms": 20399.804800000013,
+      "upstream_ms": 9519.24769999992,
+      "pvj_ms": 10859.706500000073,
+      "diagnostics": {
+        "steps": 196629,
+        "rejected": 1,
+        "minStep": 1.000444171950221e-9
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "condition": "control",
+      "config": "cse8",
+      "pass": true,
+      "problems": [],
+      "max_sample_time_ms": 0,
+      "voltage": [
+        {
+          "cell": "SAN",
+          "max": 0,
+          "rms": 0,
+          "range": 87.69937337780003
+        },
+        {
+          "cell": "A",
+          "max": 0,
+          "rms": 0,
+          "range": 126.81455199086636
+        },
+        {
+          "cell": "AN",
+          "max": 0,
+          "rms": 0,
+          "range": 84.19402306920503
+        },
+        {
+          "cell": "N1",
+          "max": 0,
+          "rms": 0,
+          "range": 88.59563967742562
+        },
+        {
+          "cell": "N2",
+          "max": 0,
+          "rms": 0,
+          "range": 88.6186879229123
+        },
+        {
+          "cell": "N3",
+          "max": 0,
+          "rms": 0,
+          "range": 85.83994153076972
+        },
+        {
+          "cell": "NH",
+          "max": 0,
+          "rms": 0,
+          "range": 87.547932187711
+        },
+        {
+          "cell": "P1",
+          "max": 0,
+          "rms": 0,
+          "range": 136.54272479727166
+        },
+        {
+          "cell": "P2",
+          "max": 0,
+          "rms": 0,
+          "range": 134.86126574790737
+        },
+        {
+          "cell": "P3",
+          "max": 0,
+          "rms": 0,
+          "range": 131.47600958107782
+        },
+        {
+          "cell": "P4",
+          "max": 0,
+          "rms": 0,
+          "range": 126.51706815659273
+        },
+        {
+          "cell": "P5",
+          "max": 0,
+          "rms": 0,
+          "range": 121.54218392513317
+        },
+        {
+          "cell": "P6",
+          "max": 0,
+          "rms": 0,
+          "range": 119.51583317484732
+        },
+        {
+          "cell": "P7",
+          "max": 0,
+          "rms": 0,
+          "range": 118.60294082124372
+        },
+        {
+          "cell": "P8",
+          "max": 0,
+          "rms": 0,
+          "range": 118.17551716650502
+        },
+        {
+          "cell": "V1",
+          "max": 0,
+          "rms": 0,
+          "range": 109.26618276396701
+        },
+        {
+          "cell": "V2",
+          "max": 0,
+          "rms": 0,
+          "range": 109.28326510329694
+        },
+        {
+          "cell": "V3",
+          "max": 0,
+          "rms": 0,
+          "range": 109.88936916784625
+        },
+        {
+          "cell": "V4",
+          "max": 0,
+          "rms": 0,
+          "range": 110.32846181572958
+        },
+        {
+          "cell": "V5",
+          "max": 0,
+          "rms": 0,
+          "range": 110.64564838768415
+        },
+        {
+          "cell": "V6",
+          "max": 0,
+          "rms": 0,
+          "range": 110.86912238043122
+        },
+        {
+          "cell": "V7",
+          "max": 0,
+          "rms": 0,
+          "range": 111.02296231755822
+        },
+        {
+          "cell": "V8",
+          "max": 0,
+          "rms": 0,
+          "range": 111.12638996472774
+        },
+        {
+          "cell": "V9",
+          "max": 0,
+          "rms": 0,
+          "range": 111.19255634432535
+        },
+        {
+          "cell": "V10",
+          "max": 0,
+          "rms": 0,
+          "range": 111.23135664879022
+        },
+        {
+          "cell": "V11",
+          "max": 0,
+          "rms": 0,
+          "range": 112.4671667934408
+        },
+        {
+          "cell": "V12",
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        }
+      ],
+      "calcium": [
+        {
+          "cell": "SAN",
+          "max": 0,
+          "rms": 0,
+          "range": 152.50815248531165
+        },
+        {
+          "cell": "A",
+          "max": 0,
+          "rms": 0,
+          "range": 288.3809388155594
+        },
+        {
+          "cell": "AN",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006329306993845286
+        },
+        {
+          "cell": "N1",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005377156568033555
+        },
+        {
+          "cell": "N2",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005050118984352753
+        },
+        {
+          "cell": "N3",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005473068988044163
+        },
+        {
+          "cell": "NH",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006483694946094936
+        },
+        {
+          "cell": "P1",
+          "max": 0,
+          "rms": 0,
+          "range": 25.880737307880395
+        },
+        {
+          "cell": "P2",
+          "max": 0,
+          "rms": 0,
+          "range": 25.922647002634847
+        },
+        {
+          "cell": "P3",
+          "max": 0,
+          "rms": 0,
+          "range": 26.002824124499618
+        },
+        {
+          "cell": "P4",
+          "max": 0,
+          "rms": 0,
+          "range": 26.110836861018228
+        },
+        {
+          "cell": "P5",
+          "max": 0,
+          "rms": 0,
+          "range": 26.236514595160216
+        },
+        {
+          "cell": "P6",
+          "max": 0,
+          "rms": 0,
+          "range": 26.317162107102313
+        },
+        {
+          "cell": "P7",
+          "max": 0,
+          "rms": 0,
+          "range": 26.36907128347856
+        },
+        {
+          "cell": "P8",
+          "max": 0,
+          "rms": 0,
+          "range": 26.41198102472154
+        },
+        {
+          "cell": "V1",
+          "max": 0,
+          "rms": 0,
+          "range": 374.0023152335153
+        },
+        {
+          "cell": "V2",
+          "max": 0,
+          "rms": 0,
+          "range": 379.40912569369846
+        },
+        {
+          "cell": "V3",
+          "max": 0,
+          "rms": 0,
+          "range": 382.1730534452021
+        },
+        {
+          "cell": "V4",
+          "max": 0,
+          "rms": 0,
+          "range": 383.8060157737343
+        },
+        {
+          "cell": "V5",
+          "max": 0,
+          "rms": 0,
+          "range": 384.76853846487836
+        },
+        {
+          "cell": "V6",
+          "max": 0,
+          "rms": 0,
+          "range": 385.2289059361732
+        },
+        {
+          "cell": "V7",
+          "max": 0,
+          "rms": 0,
+          "range": 385.0445009414526
+        },
+        {
+          "cell": "V8",
+          "max": 0,
+          "rms": 0,
+          "range": 383.04295433698974
+        },
+        {
+          "cell": "V9",
+          "max": 0,
+          "rms": 0,
+          "range": 375.30598642015457
+        },
+        {
+          "cell": "V10",
+          "max": 0,
+          "rms": 0,
+          "range": 358.1717896417021
+        },
+        {
+          "cell": "V11",
+          "max": 0,
+          "rms": 0,
+          "range": 346.8956794431332
+        },
+        {
+          "cell": "V12",
+          "max": 0,
+          "rms": 0,
+          "range": 348.78608701490884
+        }
+      ],
+      "allColumns": [
+        {
+          "column": 1,
+          "max": 0,
+          "rms": 0,
+          "range": 87.69937337780003
+        },
+        {
+          "column": 2,
+          "max": 0,
+          "rms": 0,
+          "range": 152.50815248531165
+        },
+        {
+          "column": 3,
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        },
+        {
+          "column": 4,
+          "max": 0,
+          "rms": 0,
+          "range": 348.78608701490884
+        },
+        {
+          "column": 5,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0000036650593244758056
+        },
+        {
+          "column": 6,
+          "max": 0,
+          "rms": 0,
+          "range": 1.0713213782764797e-7
+        },
+        {
+          "column": 7,
+          "max": 0,
+          "rms": 0,
+          "range": 3.749342514236531e-8
+        },
+        {
+          "column": 8,
+          "max": 0,
+          "rms": 0,
+          "range": 126.81455199086636
+        },
+        {
+          "column": 9,
+          "max": 0,
+          "rms": 0,
+          "range": 288.3809388155594
+        },
+        {
+          "column": 10,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 11,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 12,
+          "max": 0,
+          "rms": 0,
+          "range": 418.5635353489788
+        },
+        {
+          "column": 13,
+          "max": 0,
+          "rms": 0,
+          "range": 9.26506931889386
+        },
+        {
+          "column": 14,
+          "max": 0,
+          "rms": 0,
+          "range": 4.724636669674467
+        },
+        {
+          "column": 15,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 16,
+          "max": 0,
+          "rms": 0,
+          "range": 0.8189802109442319
+        },
+        {
+          "column": 17,
+          "max": 0,
+          "rms": 0,
+          "range": 84.19402306920503
+        },
+        {
+          "column": 18,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006329306993845286
+        },
+        {
+          "column": 19,
+          "max": 0,
+          "rms": 0,
+          "range": 0.6780953971681112
+        },
+        {
+          "column": 20,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 21,
+          "max": 0,
+          "rms": 0,
+          "range": 0.026931730117177748
+        },
+        {
+          "column": 22,
+          "max": 0,
+          "rms": 0,
+          "range": 0.1318303324188444
+        },
+        {
+          "column": 23,
+          "max": 0,
+          "rms": 0,
+          "range": 88.59563967742562
+        },
+        {
+          "column": 24,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005377156568033555
+        },
+        {
+          "column": 25,
+          "max": 0,
+          "rms": 0,
+          "range": 0.370306745382328
+        },
+        {
+          "column": 26,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 27,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0898215358420962
+        },
+        {
+          "column": 28,
+          "max": 0,
+          "rms": 0,
+          "range": 0.051257577787827774
+        },
+        {
+          "column": 29,
+          "max": 0,
+          "rms": 0,
+          "range": 88.6186879229123
+        },
+        {
+          "column": 30,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005050118984352753
+        },
+        {
+          "column": 31,
+          "max": 0,
+          "rms": 0,
+          "range": 0.35749899652087724
+        },
+        {
+          "column": 32,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 33,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0925760680296376
+        },
+        {
+          "column": 34,
+          "max": 0,
+          "rms": 0,
+          "range": 0.046615916561319616
+        },
+        {
+          "column": 35,
+          "max": 0,
+          "rms": 0,
+          "range": 85.83994153076972
+        },
+        {
+          "column": 36,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005473068988044163
+        },
+        {
+          "column": 37,
+          "max": 0,
+          "rms": 0,
+          "range": 0.3694694583157041
+        },
+        {
+          "column": 38,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 39,
+          "max": 0,
+          "rms": 0,
+          "range": 0.08976400920248075
+        },
+        {
+          "column": 40,
+          "max": 0,
+          "rms": 0,
+          "range": 0.05020980498084305
+        },
+        {
+          "column": 41,
+          "max": 0,
+          "rms": 0,
+          "range": 87.547932187711
+        },
+        {
+          "column": 42,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006483694946094936
+        },
+        {
+          "column": 43,
+          "max": 0,
+          "rms": 0,
+          "range": 0.6536198329536312
+        },
+        {
+          "column": 44,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 45,
+          "max": 0,
+          "rms": 0,
+          "range": 0.042975396495857174
+        },
+        {
+          "column": 46,
+          "max": 0,
+          "rms": 0,
+          "range": 0.14532555712752074
+        },
+        {
+          "column": 47,
+          "max": 0,
+          "rms": 0,
+          "range": 136.54272479727166
+        },
+        {
+          "column": 48,
+          "max": 0,
+          "rms": 0,
+          "range": 134.86126574790737
+        },
+        {
+          "column": 49,
+          "max": 0,
+          "rms": 0,
+          "range": 131.47600958107782
+        },
+        {
+          "column": 50,
+          "max": 0,
+          "rms": 0,
+          "range": 126.51706815659273
+        },
+        {
+          "column": 51,
+          "max": 0,
+          "rms": 0,
+          "range": 121.54218392513317
+        },
+        {
+          "column": 52,
+          "max": 0,
+          "rms": 0,
+          "range": 119.51583317484732
+        },
+        {
+          "column": 53,
+          "max": 0,
+          "rms": 0,
+          "range": 118.60294082124372
+        },
+        {
+          "column": 54,
+          "max": 0,
+          "rms": 0,
+          "range": 118.17551716650502
+        },
+        {
+          "column": 55,
+          "max": 0,
+          "rms": 0,
+          "range": 109.26618276396701
+        },
+        {
+          "column": 56,
+          "max": 0,
+          "rms": 0,
+          "range": 109.28326510329694
+        },
+        {
+          "column": 57,
+          "max": 0,
+          "rms": 0,
+          "range": 109.88936916784625
+        },
+        {
+          "column": 58,
+          "max": 0,
+          "rms": 0,
+          "range": 110.32846181572958
+        },
+        {
+          "column": 59,
+          "max": 0,
+          "rms": 0,
+          "range": 110.64564838768415
+        },
+        {
+          "column": 60,
+          "max": 0,
+          "rms": 0,
+          "range": 110.86912238043122
+        },
+        {
+          "column": 61,
+          "max": 0,
+          "rms": 0,
+          "range": 111.02296231755822
+        },
+        {
+          "column": 62,
+          "max": 0,
+          "rms": 0,
+          "range": 111.12638996472774
+        },
+        {
+          "column": 63,
+          "max": 0,
+          "rms": 0,
+          "range": 111.19255634432535
+        },
+        {
+          "column": 64,
+          "max": 0,
+          "rms": 0,
+          "range": 111.23135664879022
+        },
+        {
+          "column": 65,
+          "max": 0,
+          "rms": 0,
+          "range": 112.4671667934408
+        },
+        {
+          "column": 66,
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        },
+        {
+          "column": 67,
+          "max": 0,
+          "rms": 0,
+          "range": 25.880737307880395
+        },
+        {
+          "column": 68,
+          "max": 0,
+          "rms": 0,
+          "range": 25.922647002634847
+        },
+        {
+          "column": 69,
+          "max": 0,
+          "rms": 0,
+          "range": 26.002824124499618
+        },
+        {
+          "column": 70,
+          "max": 0,
+          "rms": 0,
+          "range": 26.110836861018228
+        },
+        {
+          "column": 71,
+          "max": 0,
+          "rms": 0,
+          "range": 26.236514595160216
+        },
+        {
+          "column": 72,
+          "max": 0,
+          "rms": 0,
+          "range": 26.317162107102313
+        },
+        {
+          "column": 73,
+          "max": 0,
+          "rms": 0,
+          "range": 26.36907128347856
+        },
+        {
+          "column": 74,
+          "max": 0,
+          "rms": 0,
+          "range": 26.41198102472154
+        },
+        {
+          "column": 75,
+          "max": 0,
+          "rms": 0,
+          "range": 374.0023152335153
+        },
+        {
+          "column": 76,
+          "max": 0,
+          "rms": 0,
+          "range": 379.40912569369846
+        },
+        {
+          "column": 77,
+          "max": 0,
+          "rms": 0,
+          "range": 382.1730534452021
+        },
+        {
+          "column": 78,
+          "max": 0,
+          "rms": 0,
+          "range": 383.8060157737343
+        },
+        {
+          "column": 79,
+          "max": 0,
+          "rms": 0,
+          "range": 384.76853846487836
+        },
+        {
+          "column": 80,
+          "max": 0,
+          "rms": 0,
+          "range": 385.2289059361732
+        },
+        {
+          "column": 81,
+          "max": 0,
+          "rms": 0,
+          "range": 385.0445009414526
+        },
+        {
+          "column": 82,
+          "max": 0,
+          "rms": 0,
+          "range": 383.04295433698974
+        },
+        {
+          "column": 83,
+          "max": 0,
+          "rms": 0,
+          "range": 375.30598642015457
+        },
+        {
+          "column": 84,
+          "max": 0,
+          "rms": 0,
+          "range": 358.1717896417021
+        },
+        {
+          "column": 85,
+          "max": 0,
+          "rms": 0,
+          "range": 346.8956794431332
+        },
+        {
+          "column": 86,
+          "max": 0,
+          "rms": 0,
+          "range": 348.78608701490884
+        }
+      ],
+      "eventErrors": {
+        "events": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "atrialEvents": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "avnEvents": {
+          "count": 20,
+          "max_ms": 0
+        },
+        "nhRelay": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "pEvents": {
+          "count": 32,
+          "max_ms": 0
+        },
+        "vNodeEvents": {
+          "count": 48,
+          "max_ms": 0
+        },
+        "ventEvents": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "aStim": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "pStim": {
+          "count": 4,
+          "max_ms": 0
+        }
+      },
+      "beatErrors": {
+        "SAN": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "A": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "AN": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "NH": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P4": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P5": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P6": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P7": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P8": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V4": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V5": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V6": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V7": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V8": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V9": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V10": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V11": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V12": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        }
+      },
+      "serial_speedup": 1.0162108325436732,
+      "pvj_speedup": 0.9917127796031323,
+      "worker_capacity_speedup": 0.9917127796031323,
+      "upstream_speedup": 1.0424017256668072
+    },
+    {
+      "condition": "lqt2",
+      "config": "cse8",
+      "pass": true,
+      "problems": [],
+      "max_sample_time_ms": 0,
+      "voltage": [
+        {
+          "cell": "SAN",
+          "max": 0,
+          "rms": 0,
+          "range": 87.69937337780003
+        },
+        {
+          "cell": "A",
+          "max": 0,
+          "rms": 0,
+          "range": 126.81455199086636
+        },
+        {
+          "cell": "AN",
+          "max": 0,
+          "rms": 0,
+          "range": 84.19402306920503
+        },
+        {
+          "cell": "N1",
+          "max": 0,
+          "rms": 0,
+          "range": 88.59563967742562
+        },
+        {
+          "cell": "N2",
+          "max": 0,
+          "rms": 0,
+          "range": 88.6186879229123
+        },
+        {
+          "cell": "N3",
+          "max": 0,
+          "rms": 0,
+          "range": 85.83994153076972
+        },
+        {
+          "cell": "NH",
+          "max": 0,
+          "rms": 0,
+          "range": 87.547932187711
+        },
+        {
+          "cell": "P1",
+          "max": 0,
+          "rms": 0,
+          "range": 136.89747629831015
+        },
+        {
+          "cell": "P2",
+          "max": 0,
+          "rms": 0,
+          "range": 135.21549165501577
+        },
+        {
+          "cell": "P3",
+          "max": 0,
+          "rms": 0,
+          "range": 131.8297993696414
+        },
+        {
+          "cell": "P4",
+          "max": 0,
+          "rms": 0,
+          "range": 126.87137469220004
+        },
+        {
+          "cell": "P5",
+          "max": 0,
+          "rms": 0,
+          "range": 121.95056366173061
+        },
+        {
+          "cell": "P6",
+          "max": 0,
+          "rms": 0,
+          "range": 120.01704277216251
+        },
+        {
+          "cell": "P7",
+          "max": 0,
+          "rms": 0,
+          "range": 119.17476045526924
+        },
+        {
+          "cell": "P8",
+          "max": 0,
+          "rms": 0,
+          "range": 118.73895567275846
+        },
+        {
+          "cell": "V1",
+          "max": 0,
+          "rms": 0,
+          "range": 109.49224217176959
+        },
+        {
+          "cell": "V2",
+          "max": 0,
+          "rms": 0,
+          "range": 109.74788866426087
+        },
+        {
+          "cell": "V3",
+          "max": 0,
+          "rms": 0,
+          "range": 110.40631784844098
+        },
+        {
+          "cell": "V4",
+          "max": 0,
+          "rms": 0,
+          "range": 110.87195215682348
+        },
+        {
+          "cell": "V5",
+          "max": 0,
+          "rms": 0,
+          "range": 111.21139100466868
+        },
+        {
+          "cell": "V6",
+          "max": 0,
+          "rms": 0,
+          "range": 111.4506563577335
+        },
+        {
+          "cell": "V7",
+          "max": 0,
+          "rms": 0,
+          "range": 111.6168903547478
+        },
+        {
+          "cell": "V8",
+          "max": 0,
+          "rms": 0,
+          "range": 111.73001213936271
+        },
+        {
+          "cell": "V9",
+          "max": 0,
+          "rms": 0,
+          "range": 111.80380337163646
+        },
+        {
+          "cell": "V10",
+          "max": 0,
+          "rms": 0,
+          "range": 111.84860081735009
+        },
+        {
+          "cell": "V11",
+          "max": 0,
+          "rms": 0,
+          "range": 112.46041579440129
+        },
+        {
+          "cell": "V12",
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        }
+      ],
+      "calcium": [
+        {
+          "cell": "SAN",
+          "max": 0,
+          "rms": 0,
+          "range": 152.50815248531165
+        },
+        {
+          "cell": "A",
+          "max": 0,
+          "rms": 0,
+          "range": 288.3809388155594
+        },
+        {
+          "cell": "AN",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006329306993845286
+        },
+        {
+          "cell": "N1",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005377156568033555
+        },
+        {
+          "cell": "N2",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005050118984352753
+        },
+        {
+          "cell": "N3",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005473068988044163
+        },
+        {
+          "cell": "NH",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006483694946094936
+        },
+        {
+          "cell": "P1",
+          "max": 0,
+          "rms": 0,
+          "range": 25.880737307880395
+        },
+        {
+          "cell": "P2",
+          "max": 0,
+          "rms": 0,
+          "range": 25.922647002634847
+        },
+        {
+          "cell": "P3",
+          "max": 0,
+          "rms": 0,
+          "range": 26.002824124499618
+        },
+        {
+          "cell": "P4",
+          "max": 0,
+          "rms": 0,
+          "range": 26.110836861018228
+        },
+        {
+          "cell": "P5",
+          "max": 0,
+          "rms": 0,
+          "range": 26.236514595160216
+        },
+        {
+          "cell": "P6",
+          "max": 0,
+          "rms": 0,
+          "range": 26.317162107102313
+        },
+        {
+          "cell": "P7",
+          "max": 0,
+          "rms": 0,
+          "range": 26.36907128347856
+        },
+        {
+          "cell": "P8",
+          "max": 0,
+          "rms": 0,
+          "range": 26.41198102472154
+        },
+        {
+          "cell": "V1",
+          "max": 0,
+          "rms": 0,
+          "range": 374.0023152335153
+        },
+        {
+          "cell": "V2",
+          "max": 0,
+          "rms": 0,
+          "range": 379.40912569369846
+        },
+        {
+          "cell": "V3",
+          "max": 0,
+          "rms": 0,
+          "range": 382.1730534452021
+        },
+        {
+          "cell": "V4",
+          "max": 0,
+          "rms": 0,
+          "range": 383.8060157737343
+        },
+        {
+          "cell": "V5",
+          "max": 0,
+          "rms": 0,
+          "range": 384.76853846487836
+        },
+        {
+          "cell": "V6",
+          "max": 0,
+          "rms": 0,
+          "range": 385.2289059361732
+        },
+        {
+          "cell": "V7",
+          "max": 0,
+          "rms": 0,
+          "range": 385.0445009414526
+        },
+        {
+          "cell": "V8",
+          "max": 0,
+          "rms": 0,
+          "range": 383.04295433698974
+        },
+        {
+          "cell": "V9",
+          "max": 0,
+          "rms": 0,
+          "range": 375.30598642015457
+        },
+        {
+          "cell": "V10",
+          "max": 0,
+          "rms": 0,
+          "range": 358.1717896417021
+        },
+        {
+          "cell": "V11",
+          "max": 0,
+          "rms": 0,
+          "range": 346.8956794431332
+        },
+        {
+          "cell": "V12",
+          "max": 0,
+          "rms": 0,
+          "range": 348.78608701490884
+        }
+      ],
+      "allColumns": [
+        {
+          "column": 1,
+          "max": 0,
+          "rms": 0,
+          "range": 87.69937337780003
+        },
+        {
+          "column": 2,
+          "max": 0,
+          "rms": 0,
+          "range": 152.50815248531165
+        },
+        {
+          "column": 3,
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        },
+        {
+          "column": 4,
+          "max": 0,
+          "rms": 0,
+          "range": 348.78608701490884
+        },
+        {
+          "column": 5,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0000036650593244758056
+        },
+        {
+          "column": 6,
+          "max": 0,
+          "rms": 0,
+          "range": 1.0713213782764797e-7
+        },
+        {
+          "column": 7,
+          "max": 0,
+          "rms": 0,
+          "range": 3.749342514236531e-8
+        },
+        {
+          "column": 8,
+          "max": 0,
+          "rms": 0,
+          "range": 126.81455199086636
+        },
+        {
+          "column": 9,
+          "max": 0,
+          "rms": 0,
+          "range": 288.3809388155594
+        },
+        {
+          "column": 10,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 11,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 12,
+          "max": 0,
+          "rms": 0,
+          "range": 418.5635353489788
+        },
+        {
+          "column": 13,
+          "max": 0,
+          "rms": 0,
+          "range": 9.26506931889386
+        },
+        {
+          "column": 14,
+          "max": 0,
+          "rms": 0,
+          "range": 4.724636669674467
+        },
+        {
+          "column": 15,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 16,
+          "max": 0,
+          "rms": 0,
+          "range": 0.8189802109442319
+        },
+        {
+          "column": 17,
+          "max": 0,
+          "rms": 0,
+          "range": 84.19402306920503
+        },
+        {
+          "column": 18,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006329306993845286
+        },
+        {
+          "column": 19,
+          "max": 0,
+          "rms": 0,
+          "range": 0.6780953971681112
+        },
+        {
+          "column": 20,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 21,
+          "max": 0,
+          "rms": 0,
+          "range": 0.026931730117177748
+        },
+        {
+          "column": 22,
+          "max": 0,
+          "rms": 0,
+          "range": 0.1318303324188444
+        },
+        {
+          "column": 23,
+          "max": 0,
+          "rms": 0,
+          "range": 88.59563967742562
+        },
+        {
+          "column": 24,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005377156568033555
+        },
+        {
+          "column": 25,
+          "max": 0,
+          "rms": 0,
+          "range": 0.370306745382328
+        },
+        {
+          "column": 26,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 27,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0898215358420962
+        },
+        {
+          "column": 28,
+          "max": 0,
+          "rms": 0,
+          "range": 0.051257577787827774
+        },
+        {
+          "column": 29,
+          "max": 0,
+          "rms": 0,
+          "range": 88.6186879229123
+        },
+        {
+          "column": 30,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005050118984352753
+        },
+        {
+          "column": 31,
+          "max": 0,
+          "rms": 0,
+          "range": 0.35749899652087724
+        },
+        {
+          "column": 32,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 33,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0925760680296376
+        },
+        {
+          "column": 34,
+          "max": 0,
+          "rms": 0,
+          "range": 0.046615916561319616
+        },
+        {
+          "column": 35,
+          "max": 0,
+          "rms": 0,
+          "range": 85.83994153076972
+        },
+        {
+          "column": 36,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005473068988044163
+        },
+        {
+          "column": 37,
+          "max": 0,
+          "rms": 0,
+          "range": 0.3694694583157041
+        },
+        {
+          "column": 38,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 39,
+          "max": 0,
+          "rms": 0,
+          "range": 0.08976400920248075
+        },
+        {
+          "column": 40,
+          "max": 0,
+          "rms": 0,
+          "range": 0.05020980498084305
+        },
+        {
+          "column": 41,
+          "max": 0,
+          "rms": 0,
+          "range": 87.547932187711
+        },
+        {
+          "column": 42,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006483694946094936
+        },
+        {
+          "column": 43,
+          "max": 0,
+          "rms": 0,
+          "range": 0.6536198329536312
+        },
+        {
+          "column": 44,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 45,
+          "max": 0,
+          "rms": 0,
+          "range": 0.042975396495857174
+        },
+        {
+          "column": 46,
+          "max": 0,
+          "rms": 0,
+          "range": 0.14532555712752074
+        },
+        {
+          "column": 47,
+          "max": 0,
+          "rms": 0,
+          "range": 136.89747629831015
+        },
+        {
+          "column": 48,
+          "max": 0,
+          "rms": 0,
+          "range": 135.21549165501577
+        },
+        {
+          "column": 49,
+          "max": 0,
+          "rms": 0,
+          "range": 131.8297993696414
+        },
+        {
+          "column": 50,
+          "max": 0,
+          "rms": 0,
+          "range": 126.87137469220004
+        },
+        {
+          "column": 51,
+          "max": 0,
+          "rms": 0,
+          "range": 121.95056366173061
+        },
+        {
+          "column": 52,
+          "max": 0,
+          "rms": 0,
+          "range": 120.01704277216251
+        },
+        {
+          "column": 53,
+          "max": 0,
+          "rms": 0,
+          "range": 119.17476045526924
+        },
+        {
+          "column": 54,
+          "max": 0,
+          "rms": 0,
+          "range": 118.73895567275846
+        },
+        {
+          "column": 55,
+          "max": 0,
+          "rms": 0,
+          "range": 109.49224217176959
+        },
+        {
+          "column": 56,
+          "max": 0,
+          "rms": 0,
+          "range": 109.74788866426087
+        },
+        {
+          "column": 57,
+          "max": 0,
+          "rms": 0,
+          "range": 110.40631784844098
+        },
+        {
+          "column": 58,
+          "max": 0,
+          "rms": 0,
+          "range": 110.87195215682348
+        },
+        {
+          "column": 59,
+          "max": 0,
+          "rms": 0,
+          "range": 111.21139100466868
+        },
+        {
+          "column": 60,
+          "max": 0,
+          "rms": 0,
+          "range": 111.4506563577335
+        },
+        {
+          "column": 61,
+          "max": 0,
+          "rms": 0,
+          "range": 111.6168903547478
+        },
+        {
+          "column": 62,
+          "max": 0,
+          "rms": 0,
+          "range": 111.73001213936271
+        },
+        {
+          "column": 63,
+          "max": 0,
+          "rms": 0,
+          "range": 111.80380337163646
+        },
+        {
+          "column": 64,
+          "max": 0,
+          "rms": 0,
+          "range": 111.84860081735009
+        },
+        {
+          "column": 65,
+          "max": 0,
+          "rms": 0,
+          "range": 112.46041579440129
+        },
+        {
+          "column": 66,
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        },
+        {
+          "column": 67,
+          "max": 0,
+          "rms": 0,
+          "range": 25.880737307880395
+        },
+        {
+          "column": 68,
+          "max": 0,
+          "rms": 0,
+          "range": 25.922647002634847
+        },
+        {
+          "column": 69,
+          "max": 0,
+          "rms": 0,
+          "range": 26.002824124499618
+        },
+        {
+          "column": 70,
+          "max": 0,
+          "rms": 0,
+          "range": 26.110836861018228
+        },
+        {
+          "column": 71,
+          "max": 0,
+          "rms": 0,
+          "range": 26.236514595160216
+        },
+        {
+          "column": 72,
+          "max": 0,
+          "rms": 0,
+          "range": 26.317162107102313
+        },
+        {
+          "column": 73,
+          "max": 0,
+          "rms": 0,
+          "range": 26.36907128347856
+        },
+        {
+          "column": 74,
+          "max": 0,
+          "rms": 0,
+          "range": 26.41198102472154
+        },
+        {
+          "column": 75,
+          "max": 0,
+          "rms": 0,
+          "range": 374.0023152335153
+        },
+        {
+          "column": 76,
+          "max": 0,
+          "rms": 0,
+          "range": 379.40912569369846
+        },
+        {
+          "column": 77,
+          "max": 0,
+          "rms": 0,
+          "range": 382.1730534452021
+        },
+        {
+          "column": 78,
+          "max": 0,
+          "rms": 0,
+          "range": 383.8060157737343
+        },
+        {
+          "column": 79,
+          "max": 0,
+          "rms": 0,
+          "range": 384.76853846487836
+        },
+        {
+          "column": 80,
+          "max": 0,
+          "rms": 0,
+          "range": 385.2289059361732
+        },
+        {
+          "column": 81,
+          "max": 0,
+          "rms": 0,
+          "range": 385.0445009414526
+        },
+        {
+          "column": 82,
+          "max": 0,
+          "rms": 0,
+          "range": 383.04295433698974
+        },
+        {
+          "column": 83,
+          "max": 0,
+          "rms": 0,
+          "range": 375.30598642015457
+        },
+        {
+          "column": 84,
+          "max": 0,
+          "rms": 0,
+          "range": 358.1717896417021
+        },
+        {
+          "column": 85,
+          "max": 0,
+          "rms": 0,
+          "range": 346.8956794431332
+        },
+        {
+          "column": 86,
+          "max": 0,
+          "rms": 0,
+          "range": 348.78608701490884
+        }
+      ],
+      "eventErrors": {
+        "events": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "atrialEvents": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "avnEvents": {
+          "count": 20,
+          "max_ms": 0
+        },
+        "nhRelay": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "pEvents": {
+          "count": 32,
+          "max_ms": 0
+        },
+        "vNodeEvents": {
+          "count": 48,
+          "max_ms": 0
+        },
+        "ventEvents": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "aStim": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "pStim": {
+          "count": 4,
+          "max_ms": 0
+        }
+      },
+      "beatErrors": {
+        "SAN": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "A": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "AN": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "NH": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P4": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P5": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P6": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P7": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P8": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V4": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V5": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V6": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V7": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V8": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V9": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V10": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V11": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V12": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        }
+      },
+      "serial_speedup": 1.026680105883455,
+      "pvj_speedup": 1.0091171258456173,
+      "worker_capacity_speedup": 1.0433353950162252,
+      "upstream_speedup": 1.0433353950162252
+    },
+    {
+      "condition": "hyperkalemia",
+      "config": "cse8",
+      "pass": true,
+      "problems": [],
+      "max_sample_time_ms": 0,
+      "voltage": [
+        {
+          "cell": "SAN",
+          "max": 0,
+          "rms": 0,
+          "range": 87.69933965620669
+        },
+        {
+          "cell": "A",
+          "max": 0,
+          "rms": 0,
+          "range": 126.81455199086636
+        },
+        {
+          "cell": "AN",
+          "max": 0,
+          "rms": 0,
+          "range": 86.5311305587181
+        },
+        {
+          "cell": "N1",
+          "max": 0,
+          "rms": 0,
+          "range": 88.58447601850395
+        },
+        {
+          "cell": "N2",
+          "max": 0,
+          "rms": 0,
+          "range": 88.6186879229123
+        },
+        {
+          "cell": "N3",
+          "max": 0,
+          "rms": 0,
+          "range": 86.51367786639878
+        },
+        {
+          "cell": "NH",
+          "max": 0,
+          "rms": 0,
+          "range": 89.39502500741756
+        },
+        {
+          "cell": "P1",
+          "max": 0,
+          "rms": 0,
+          "range": 135.36875365866314
+        },
+        {
+          "cell": "P2",
+          "max": 0,
+          "rms": 0,
+          "range": 133.7158063420833
+        },
+        {
+          "cell": "P3",
+          "max": 0,
+          "rms": 0,
+          "range": 130.42134832022217
+        },
+        {
+          "cell": "P4",
+          "max": 0,
+          "rms": 0,
+          "range": 125.68831567232394
+        },
+        {
+          "cell": "P5",
+          "max": 0,
+          "rms": 0,
+          "range": 120.69849327798526
+        },
+        {
+          "cell": "P6",
+          "max": 0,
+          "rms": 0,
+          "range": 118.30540757198591
+        },
+        {
+          "cell": "P7",
+          "max": 0,
+          "rms": 0,
+          "range": 116.95352047777902
+        },
+        {
+          "cell": "P8",
+          "max": 0,
+          "rms": 0,
+          "range": 116.53064420898544
+        },
+        {
+          "cell": "V1",
+          "max": 0,
+          "rms": 0,
+          "range": 109.02206117280701
+        },
+        {
+          "cell": "V2",
+          "max": 0,
+          "rms": 0,
+          "range": 109.90497305884838
+        },
+        {
+          "cell": "V3",
+          "max": 0,
+          "rms": 0,
+          "range": 110.5183087114232
+        },
+        {
+          "cell": "V4",
+          "max": 0,
+          "rms": 0,
+          "range": 110.93490824382805
+        },
+        {
+          "cell": "V5",
+          "max": 0,
+          "rms": 0,
+          "range": 111.21238601934583
+        },
+        {
+          "cell": "V6",
+          "max": 0,
+          "rms": 0,
+          "range": 111.3917668100825
+        },
+        {
+          "cell": "V7",
+          "max": 0,
+          "rms": 0,
+          "range": 111.50212328248283
+        },
+        {
+          "cell": "V8",
+          "max": 0,
+          "rms": 0,
+          "range": 111.56413968681657
+        },
+        {
+          "cell": "V9",
+          "max": 0,
+          "rms": 0,
+          "range": 111.59265072209375
+        },
+        {
+          "cell": "V10",
+          "max": 0,
+          "rms": 0,
+          "range": 111.59850230767671
+        },
+        {
+          "cell": "V11",
+          "max": 0,
+          "rms": 0,
+          "range": 112.46041579440129
+        },
+        {
+          "cell": "V12",
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        }
+      ],
+      "calcium": [
+        {
+          "cell": "SAN",
+          "max": 0,
+          "rms": 0,
+          "range": 161.05625830824033
+        },
+        {
+          "cell": "A",
+          "max": 0,
+          "rms": 0,
+          "range": 288.3809388155594
+        },
+        {
+          "cell": "AN",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006549047368479393
+        },
+        {
+          "cell": "N1",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005452528788720298
+        },
+        {
+          "cell": "N2",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005101970940874077
+        },
+        {
+          "cell": "N3",
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005555674085631164
+        },
+        {
+          "cell": "NH",
+          "max": 0,
+          "rms": 0,
+          "range": 0.000668736617033305
+        },
+        {
+          "cell": "P1",
+          "max": 0,
+          "rms": 0,
+          "range": 25.880737307880395
+        },
+        {
+          "cell": "P2",
+          "max": 0,
+          "rms": 0,
+          "range": 25.922647002634847
+        },
+        {
+          "cell": "P3",
+          "max": 0,
+          "rms": 0,
+          "range": 26.002824124499618
+        },
+        {
+          "cell": "P4",
+          "max": 0,
+          "rms": 0,
+          "range": 26.110836861018228
+        },
+        {
+          "cell": "P5",
+          "max": 0,
+          "rms": 0,
+          "range": 26.236514595160216
+        },
+        {
+          "cell": "P6",
+          "max": 0,
+          "rms": 0,
+          "range": 26.317162107102313
+        },
+        {
+          "cell": "P7",
+          "max": 0,
+          "rms": 0,
+          "range": 26.36907128347856
+        },
+        {
+          "cell": "P8",
+          "max": 0,
+          "rms": 0,
+          "range": 26.41198102472154
+        },
+        {
+          "cell": "V1",
+          "max": 0,
+          "rms": 0,
+          "range": 374.0023152335153
+        },
+        {
+          "cell": "V2",
+          "max": 0,
+          "rms": 0,
+          "range": 379.40912569369846
+        },
+        {
+          "cell": "V3",
+          "max": 0,
+          "rms": 0,
+          "range": 382.1730534452021
+        },
+        {
+          "cell": "V4",
+          "max": 0,
+          "rms": 0,
+          "range": 383.8060157737343
+        },
+        {
+          "cell": "V5",
+          "max": 0,
+          "rms": 0,
+          "range": 384.76853846487836
+        },
+        {
+          "cell": "V6",
+          "max": 0,
+          "rms": 0,
+          "range": 385.2289059361732
+        },
+        {
+          "cell": "V7",
+          "max": 0,
+          "rms": 0,
+          "range": 385.0445009414526
+        },
+        {
+          "cell": "V8",
+          "max": 0,
+          "rms": 0,
+          "range": 383.04295433698974
+        },
+        {
+          "cell": "V9",
+          "max": 0,
+          "rms": 0,
+          "range": 375.30598642015457
+        },
+        {
+          "cell": "V10",
+          "max": 0,
+          "rms": 0,
+          "range": 358.1717896417021
+        },
+        {
+          "cell": "V11",
+          "max": 0,
+          "rms": 0,
+          "range": 346.8956794431332
+        },
+        {
+          "cell": "V12",
+          "max": 0,
+          "rms": 0,
+          "range": 352.5081644028522
+        }
+      ],
+      "allColumns": [
+        {
+          "column": 1,
+          "max": 0,
+          "rms": 0,
+          "range": 87.69933965620669
+        },
+        {
+          "column": 2,
+          "max": 0,
+          "rms": 0,
+          "range": 161.05625830824033
+        },
+        {
+          "column": 3,
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        },
+        {
+          "column": 4,
+          "max": 0,
+          "rms": 0,
+          "range": 352.5081644028522
+        },
+        {
+          "column": 5,
+          "max": 0,
+          "rms": 0,
+          "range": 0.000008297538016677208
+        },
+        {
+          "column": 6,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0000014009263331615784
+        },
+        {
+          "column": 7,
+          "max": 0,
+          "rms": 0,
+          "range": 8.488350766722164e-8
+        },
+        {
+          "column": 8,
+          "max": 0,
+          "rms": 0,
+          "range": 126.81455199086636
+        },
+        {
+          "column": 9,
+          "max": 0,
+          "rms": 0,
+          "range": 288.3809388155594
+        },
+        {
+          "column": 10,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 11,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 12,
+          "max": 0,
+          "rms": 0,
+          "range": 418.5635353489788
+        },
+        {
+          "column": 13,
+          "max": 0,
+          "rms": 0,
+          "range": 9.26506931889386
+        },
+        {
+          "column": 14,
+          "max": 0,
+          "rms": 0,
+          "range": 4.724654914534054
+        },
+        {
+          "column": 15,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 16,
+          "max": 0,
+          "rms": 0,
+          "range": 0.8189802109442319
+        },
+        {
+          "column": 17,
+          "max": 0,
+          "rms": 0,
+          "range": 86.5311305587181
+        },
+        {
+          "column": 18,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0006549047368479393
+        },
+        {
+          "column": 19,
+          "max": 0,
+          "rms": 0,
+          "range": 0.6780953971681112
+        },
+        {
+          "column": 20,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 21,
+          "max": 0,
+          "rms": 0,
+          "range": 0.027324433193224903
+        },
+        {
+          "column": 22,
+          "max": 0,
+          "rms": 0,
+          "range": 0.1318303324188444
+        },
+        {
+          "column": 23,
+          "max": 0,
+          "rms": 0,
+          "range": 88.58447601850395
+        },
+        {
+          "column": 24,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005452528788720298
+        },
+        {
+          "column": 25,
+          "max": 0,
+          "rms": 0,
+          "range": 0.370306745382328
+        },
+        {
+          "column": 26,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 27,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0885457290341772
+        },
+        {
+          "column": 28,
+          "max": 0,
+          "rms": 0,
+          "range": 0.051257577787827774
+        },
+        {
+          "column": 29,
+          "max": 0,
+          "rms": 0,
+          "range": 88.6186879229123
+        },
+        {
+          "column": 30,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005101970940874077
+        },
+        {
+          "column": 31,
+          "max": 0,
+          "rms": 0,
+          "range": 0.3581677316895441
+        },
+        {
+          "column": 32,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 33,
+          "max": 0,
+          "rms": 0,
+          "range": 0.09216446358990345
+        },
+        {
+          "column": 34,
+          "max": 0,
+          "rms": 0,
+          "range": 0.046615916561319616
+        },
+        {
+          "column": 35,
+          "max": 0,
+          "rms": 0,
+          "range": 86.51367786639878
+        },
+        {
+          "column": 36,
+          "max": 0,
+          "rms": 0,
+          "range": 0.0005555674085631164
+        },
+        {
+          "column": 37,
+          "max": 0,
+          "rms": 0,
+          "range": 0.369844312754376
+        },
+        {
+          "column": 38,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 39,
+          "max": 0,
+          "rms": 0,
+          "range": 0.08911896302630233
+        },
+        {
+          "column": 40,
+          "max": 0,
+          "rms": 0,
+          "range": 0.05020980498084305
+        },
+        {
+          "column": 41,
+          "max": 0,
+          "rms": 0,
+          "range": 89.39502500741756
+        },
+        {
+          "column": 42,
+          "max": 0,
+          "rms": 0,
+          "range": 0.000668736617033305
+        },
+        {
+          "column": 43,
+          "max": 0,
+          "rms": 0,
+          "range": 0.6621715695075138
+        },
+        {
+          "column": 44,
+          "max": 0,
+          "rms": 0,
+          "range": 0
+        },
+        {
+          "column": 45,
+          "max": 0,
+          "rms": 0,
+          "range": 0.04101001214590511
+        },
+        {
+          "column": 46,
+          "max": 0,
+          "rms": 0,
+          "range": 0.14532555712752074
+        },
+        {
+          "column": 47,
+          "max": 0,
+          "rms": 0,
+          "range": 135.36875365866314
+        },
+        {
+          "column": 48,
+          "max": 0,
+          "rms": 0,
+          "range": 133.7158063420833
+        },
+        {
+          "column": 49,
+          "max": 0,
+          "rms": 0,
+          "range": 130.42134832022217
+        },
+        {
+          "column": 50,
+          "max": 0,
+          "rms": 0,
+          "range": 125.68831567232394
+        },
+        {
+          "column": 51,
+          "max": 0,
+          "rms": 0,
+          "range": 120.69849327798526
+        },
+        {
+          "column": 52,
+          "max": 0,
+          "rms": 0,
+          "range": 118.30540757198591
+        },
+        {
+          "column": 53,
+          "max": 0,
+          "rms": 0,
+          "range": 116.95352047777902
+        },
+        {
+          "column": 54,
+          "max": 0,
+          "rms": 0,
+          "range": 116.53064420898544
+        },
+        {
+          "column": 55,
+          "max": 0,
+          "rms": 0,
+          "range": 109.02206117280701
+        },
+        {
+          "column": 56,
+          "max": 0,
+          "rms": 0,
+          "range": 109.90497305884838
+        },
+        {
+          "column": 57,
+          "max": 0,
+          "rms": 0,
+          "range": 110.5183087114232
+        },
+        {
+          "column": 58,
+          "max": 0,
+          "rms": 0,
+          "range": 110.93490824382805
+        },
+        {
+          "column": 59,
+          "max": 0,
+          "rms": 0,
+          "range": 111.21238601934583
+        },
+        {
+          "column": 60,
+          "max": 0,
+          "rms": 0,
+          "range": 111.3917668100825
+        },
+        {
+          "column": 61,
+          "max": 0,
+          "rms": 0,
+          "range": 111.50212328248283
+        },
+        {
+          "column": 62,
+          "max": 0,
+          "rms": 0,
+          "range": 111.56413968681657
+        },
+        {
+          "column": 63,
+          "max": 0,
+          "rms": 0,
+          "range": 111.59265072209375
+        },
+        {
+          "column": 64,
+          "max": 0,
+          "rms": 0,
+          "range": 111.59850230767671
+        },
+        {
+          "column": 65,
+          "max": 0,
+          "rms": 0,
+          "range": 112.46041579440129
+        },
+        {
+          "column": 66,
+          "max": 0,
+          "rms": 0,
+          "range": 119.19397126077662
+        },
+        {
+          "column": 67,
+          "max": 0,
+          "rms": 0,
+          "range": 25.880737307880395
+        },
+        {
+          "column": 68,
+          "max": 0,
+          "rms": 0,
+          "range": 25.922647002634847
+        },
+        {
+          "column": 69,
+          "max": 0,
+          "rms": 0,
+          "range": 26.002824124499618
+        },
+        {
+          "column": 70,
+          "max": 0,
+          "rms": 0,
+          "range": 26.110836861018228
+        },
+        {
+          "column": 71,
+          "max": 0,
+          "rms": 0,
+          "range": 26.236514595160216
+        },
+        {
+          "column": 72,
+          "max": 0,
+          "rms": 0,
+          "range": 26.317162107102313
+        },
+        {
+          "column": 73,
+          "max": 0,
+          "rms": 0,
+          "range": 26.36907128347856
+        },
+        {
+          "column": 74,
+          "max": 0,
+          "rms": 0,
+          "range": 26.41198102472154
+        },
+        {
+          "column": 75,
+          "max": 0,
+          "rms": 0,
+          "range": 374.0023152335153
+        },
+        {
+          "column": 76,
+          "max": 0,
+          "rms": 0,
+          "range": 379.40912569369846
+        },
+        {
+          "column": 77,
+          "max": 0,
+          "rms": 0,
+          "range": 382.1730534452021
+        },
+        {
+          "column": 78,
+          "max": 0,
+          "rms": 0,
+          "range": 383.8060157737343
+        },
+        {
+          "column": 79,
+          "max": 0,
+          "rms": 0,
+          "range": 384.76853846487836
+        },
+        {
+          "column": 80,
+          "max": 0,
+          "rms": 0,
+          "range": 385.2289059361732
+        },
+        {
+          "column": 81,
+          "max": 0,
+          "rms": 0,
+          "range": 385.0445009414526
+        },
+        {
+          "column": 82,
+          "max": 0,
+          "rms": 0,
+          "range": 383.04295433698974
+        },
+        {
+          "column": 83,
+          "max": 0,
+          "rms": 0,
+          "range": 375.30598642015457
+        },
+        {
+          "column": 84,
+          "max": 0,
+          "rms": 0,
+          "range": 358.1717896417021
+        },
+        {
+          "column": 85,
+          "max": 0,
+          "rms": 0,
+          "range": 346.8956794431332
+        },
+        {
+          "column": 86,
+          "max": 0,
+          "rms": 0,
+          "range": 352.5081644028522
+        }
+      ],
+      "eventErrors": {
+        "events": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "atrialEvents": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "avnEvents": {
+          "count": 20,
+          "max_ms": 0
+        },
+        "nhRelay": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "pEvents": {
+          "count": 32,
+          "max_ms": 0
+        },
+        "vNodeEvents": {
+          "count": 48,
+          "max_ms": 0
+        },
+        "ventEvents": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "aStim": {
+          "count": 4,
+          "max_ms": 0
+        },
+        "pStim": {
+          "count": 4,
+          "max_ms": 0
+        }
+      },
+      "beatErrors": {
+        "SAN": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "A": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "AN": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "N3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "NH": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P4": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P5": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P6": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P7": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "P8": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V1": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V2": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V3": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V4": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V5": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V6": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V7": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V8": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V9": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V10": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V11": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        },
+        "V12": {
+          "apd": 0,
+          "peak": 0,
+          "upstroke_relative": 0,
+          "minimum": 0
+        }
+      },
+      "serial_speedup": 1.0099433451441648,
+      "pvj_speedup": 0.9920197014532424,
+      "worker_capacity_speedup": 0.9920197014532424,
+      "upstream_speedup": 1.0307477554134754
+    }
+  ],
+  "selected": null,
+  "eligible": true
+}

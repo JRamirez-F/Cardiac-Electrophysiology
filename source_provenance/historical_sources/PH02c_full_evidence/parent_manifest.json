@@ -1,0 +1,16 @@
+{
+  "upstream_ph01b.js": "fdbfc93d4ef862b1dd6f964e654ce2615f13e390600ce3a7afb776ba24c1591d",
+  "pvj_ph01b.js": "d9d4775b5ba835000b8df6d5ba0355bf5a2086af7a9c036f309f2500d2b44fb1",
+  "intervention_engine.js": "5661ba411e0ee38825ad6e58c6392105fae71a31087999b1c3678c611999a17c",
+  "intervention_registry.json": "f3c4b9f3d655074efe073afa3562cfeedb021c8b75192f0f79ec870fb04af5f3",
+  "PH01b_parent_manifest.json": "2872c36af89b7f0925ba898fa2b9449429f7084dce7e22b8880eb22f2b7edfad",
+  "PH02a_review_audit.json": "8b94d295c268cac0045b222494da40676c20dd2b6561f9058ebbcc47ba9ef03e",
+  "PH02b_r1_independent_audit.json": "9d57533c645d038313d0d708604ded89bdc7b28956d095971d63357bbeae2942",
+  "source_metadata.json": "912cce8d4a67f050e5061e47a5fe27cbc871da8222934ee57d3a1708178fe3f9",
+  "simulate.js": "995d5c98e862243005bf8b48c7f3f01ba34c0bbc5210ec452539423418c1c41a",
+  "run_ph02c.py": "7714ed7ccc766128516c15f0e2a28949bdae503aa5a9aa2d0fe320d6c24ea324",
+  "smoke_evidence.json": "c123759e2da4bca0edaf6b12755a5c132fc50aa0a2c31ce9d72d408dcb63f6ff",
+  "source_scan_local.json": "78eb4aaadd6efd582b112b223c6271a42f6808fe8720ffd92a53778c1d5cb3b1",
+  "washout_classifier_test.json": "b7fe93fa58bd0df3d69dc87dab8d5f11a3256e5a7fd9fd38cd66608a03c38de2",
+  "README.md": "60d9e6e3d2fcf975858ceeee72f171dd22389fd2745391af1b428d463c88937b"
+}

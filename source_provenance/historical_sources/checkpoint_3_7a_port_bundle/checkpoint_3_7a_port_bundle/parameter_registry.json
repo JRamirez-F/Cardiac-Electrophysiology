@@ -1,0 +1,533 @@
+{
+  "native_source": {
+    "sha256": "64689ae1c3daa8c0f5430818796bea60de88d39ceed17cf2cb8338f0f7d4e613",
+    "url": "https://raw.githubusercontent.com/myokit/models/main/c/voigt-2013.mmt",
+    "version": "20251006",
+    "references": [
+      "https://doi.org/10.1016/j.yjmcc.2013.03.011",
+      "https://doi.org/10.1161/CIRCRESAHA.111.253955"
+    ]
+  },
+  "static_beta": {
+    "doi": "10.1161/CIRCRESAHA.111.253955",
+    "author_code_url": "https://raw.githubusercontent.com/drgrandilab/Grandi-et-al-2011-Human-Atrial-Model/master/human_aclamp.m",
+    "mapping": [
+      {
+        "target": "ICaL permeability",
+        "native": "scale = 1",
+        "candidate": "scale = 1 * (1 + 0.5 * mode.beta_cal)"
+      },
+      {
+        "target": "ICaL d inf",
+        "native": "inf = 1 / (1 + exp(-(V + 9 [mV]) / 6 [mV]))",
+        "candidate": "inf = 1 / (1 + exp(-(V + 3 [mV] * mode.beta_cal + 9 [mV]) / 6 [mV]))"
+      },
+      {
+        "target": "ICaL d tau",
+        "native": "tau = inf * (1 - exp(-(V + 9 [mV]) / 6 [mV])) / (0.035 [1/ms/mV] * (V + 9 [mV]))",
+        "candidate": "tau = inf * (1 - exp(-(V + 3 [mV] * mode.beta_cal + 9 [mV]) / 6 [mV])) / (0.035 [1/ms/mV] * (V + 3 [mV] * mode.beta_cal + 9 [mV]))"
+      },
+      {
+        "target": "ICaL f inf",
+        "native": "inf = 1 / (1 + exp((V + 30 [mV]) / 7 [mV])) + 0.2 / (1 + exp((50 [mV] - V) / 20 [mV]))",
+        "candidate": "inf = 1 / (1 + exp((V + 3 [mV] * mode.beta_cal + 30 [mV]) / 7 [mV])) + 0.2 / (1 + exp((50 [mV] - V - 3 [mV] * mode.beta_cal) / 20 [mV]))"
+      },
+      {
+        "target": "ICaL f tau",
+        "native": "tau = 1 / (0.0197 [1/ms] * exp(-(0.0337 [1/mV] * (V + 25 [mV]))^2) + 0.02 [1/ms])",
+        "candidate": "tau = 1 / (0.0197 [1/ms] * exp(-(0.0337 [1/mV] * (V + 3 [mV] * mode.beta_cal + 25 [mV]))^2) + 0.02 [1/ms])"
+      },
+      {
+        "target": "IKs conductance",
+        "native": "gKs = (1 + mode.AF) * gKs_base",
+        "candidate": "gKs = (1 + mode.AF + 2 * mode.beta_ks) * gKs_base"
+      },
+      {
+        "target": "IKs x inf",
+        "native": "inf = 1 / (1 + exp(-(V + 3.8 [mV]) / 14.25 [mV]))",
+        "candidate": "inf = 1 / (1 + exp(-(V + 40 [mV] * mode.beta_ks + 3.8 [mV]) / 14.25 [mV]))"
+      },
+      {
+        "target": "IKs x tau",
+        "native": "tau = 990.1 [ms] / (1 + exp(-(V + 2.436 [mV]) / 14.12 [mV]))",
+        "candidate": "tau = 990.1 [ms] / (1 + exp(-(V + 40 [mV] * mode.beta_ks + 2.436 [mV]) / 14.12 [mV]))"
+      },
+      {
+        "target": "IKur conductance",
+        "native": "gKur = (1 - 0.5 * mode.AF) * gKur_base",
+        "candidate": "gKur = (1 - 0.5 * mode.AF) * (1 + 2 * mode.beta_kur) * gKur_base"
+      },
+      {
+        "target": "NaK affinity",
+        "native": "KmNai = 11 [mM]",
+        "candidate": "KmNai = 11 [mM] * (1 - 0.25 * mode.beta_nak)"
+      },
+      {
+        "target": "SERCA affinity",
+        "native": "Kmf = 0.246e-3 [mM] * 2.5",
+        "candidate": "Kmf = 0.246e-3 [mM] * (2.5 - 1.25 * mode.beta_serca)"
+      },
+      {
+        "target": "RyR activation",
+        "native": "koCa = 10 [1/mM^2/ms] * (1 + 2 * mode.AF)",
+        "candidate": "koCa = 10 [1/mM^2/ms] * (1 + 2 * mode.AF + mode.beta_ryr * (1 - mode.AF))"
+      },
+      {
+        "target": "TnC off-rate",
+        "native": "koff_tncl = 19.6e-3 [1/ms]",
+        "candidate": "koff_tncl = 19.6e-3 [1/ms] * (1 + 0.5 * mode.beta_tnc)"
+      }
+    ]
+  },
+  "dynamic_filter": {
+    "equations": {
+      "mode.beta_drive": "(mode.beta_command - mode.beta_drive) / mode.beta_tau",
+      "ikach.CCh": "(ikach.cch_command - ikach.CCh) / ikach.cch_tau"
+    },
+    "default_tau_ms": [
+      5000,
+      1000
+    ],
+    "tested_tau_ms": [
+      [
+        "fast",
+        1000.0,
+        250.0
+      ],
+      [
+        "intermediate",
+        5000.0,
+        1000.0
+      ],
+      [
+        "slow",
+        20000.0,
+        3000.0
+      ]
+    ],
+    "provenance": "Checkpoint 3.5c engineering assumption; no calibrated receptor kinetics"
+  },
+  "pacing": {
+    "BCL_ms": 825,
+    "offset_ms": 50,
+    "width_ms": 0.5,
+    "amplitude_pA_per_pF": -50,
+    "source": "3.2/3.5c protocol, native stimulus strength and width"
+  },
+  "solvers": {
+    "standard": {
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "max_step_ms": 0.5
+    },
+    "refined": {
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "max_step_ms": 0.05
+    }
+  },
+  "sampling_ms": 0.05,
+  "protocol": {
+    "BCL_ms": 825,
+    "dt_ms": 0.05,
+    "phases": [
+      {
+        "id": "baseline",
+        "beta": 0.0,
+        "CCh": 0.0,
+        "cycles": 30
+      },
+      {
+        "id": "beta",
+        "beta": 1.0,
+        "CCh": 0.0,
+        "cycles": 120
+      },
+      {
+        "id": "combined",
+        "beta": 1.0,
+        "CCh": 0.125,
+        "cycles": 120
+      },
+      {
+        "id": "cholinergic",
+        "beta": 0.0,
+        "CCh": 0.5,
+        "cycles": 120
+      },
+      {
+        "id": "moderate_beta",
+        "beta": 0.5,
+        "CCh": 0.0,
+        "cycles": 120
+      },
+      {
+        "id": "washout",
+        "beta": 0.0,
+        "CCh": 0.0,
+        "cycles": 500
+      }
+    ],
+    "tau_settings_ms": [
+      [
+        "fast",
+        1000.0,
+        250.0
+      ],
+      [
+        "intermediate",
+        5000.0,
+        1000.0
+      ],
+      [
+        "slow",
+        20000.0,
+        3000.0
+      ]
+    ]
+  },
+  "review_recovery_screens": {
+    "Vm_mV": 0.05,
+    "APD90_ms": 0.5,
+    "Ca_amplitude_nM": 1,
+    "phase_matched_Nai_mM": 0.02,
+    "provenance": "3.6 engineering acceptance screens, not physiological limits"
+  },
+  "prior_protocols": {
+    "3.1": "[[protocol]]\n# Level  Start    Length   Period   Multiplier\n1.0      50.0     0.5      1000.0   0",
+    "3.2": {
+      "bcl_ms": [
+        2000,
+        1000,
+        825,
+        600,
+        500,
+        400,
+        333,
+        300,
+        250
+      ],
+      "pulse_start_ms": 50.0,
+      "pulse_width_ms": 0.5,
+      "amplitude_pA_per_pF": -50,
+      "adaptation_checkpoints_beats": [
+        100,
+        500,
+        1000
+      ],
+      "record_ms": 0.05,
+      "record_cycles": 9,
+      "analyzed_complete_stimulus_windows": 8,
+      "independent_rate_branches": true,
+      "adaptation_continuous_within_branch": true
+    },
+    "3.2b": {
+      "bcl_ms": [
+        333,
+        325,
+        300,
+        250
+      ],
+      "pulse_start_ms": 50.0,
+      "pulse_width_ms": 0.5,
+      "amplitude_pA_per_pF": -50,
+      "record_ms": 0.05,
+      "record_cycles": 9,
+      "analyzed_windows": 8,
+      "final_beats": 5000,
+      "recovery_bcl_ms": 825,
+      "recovery_beats": 500,
+      "325_start": "825-ms adapted_initial_state from 3.2; new rate branch",
+      "other_start": "3.2 adapted_initial_state after 1000 pacing cycles",
+      "diagnostics": "Independent recording branches; adaptation continues from the exact phase-matched checkpoint state. Recovery preserves state, with pacing clock rebased to zero (first pulse at 50 ms)."
+    },
+    "3.3": {
+      "bcl_ms": 825,
+      "S1_offset_ms": 50.0,
+      "S1_magnitude": 50,
+      "pulse_width_ms": 0.5,
+      "S2_delays_ms": [
+        50,
+        100,
+        150,
+        175,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        300,
+        325,
+        350,
+        400,
+        500,
+        700
+      ],
+      "strength_delays_ms": [
+        100,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300,
+        350,
+        500,
+        700
+      ],
+      "S2_strengths_pA_per_pF": [
+        25,
+        50,
+        100,
+        150,
+        200
+      ],
+      "S1_repolarization_absolute_ms": 293.7201180263662,
+      "s1s2_log_interval_ms": 0.02,
+      "s1s2_duration_ms": 1300,
+      "perturbation_log_interval_ms": 0.05,
+      "exposure_cycles": 100,
+      "washout_cycles": 100,
+      "parameter_baseline": {
+        "ina.gNa": 23.0,
+        "ical.scale": 1.0,
+        "ito.gto_base": 0.165,
+        "ikur.gKur_base": 0.045,
+        "ikr.gKr": 0.035,
+        "iks.gKs_base": 0.0035,
+        "ik1.gK1_base": 0.0525
+      },
+      "factors": [
+        0.5,
+        0.0
+      ]
+    },
+    "3.4": {
+      "bcl_ms": 825,
+      "pulse_offset_ms": 50.0,
+      "pulse_width_ms": 0.5,
+      "pulse_amplitude_pA_per_pF": -50,
+      "bath_control_mM": {
+        "ion.K_o": 5.4,
+        "ion.Ca_o": 1.8,
+        "ion.Na_o": 140.0
+      },
+      "levels_mM": {
+        "K": [
+          2.5,
+          3.5,
+          7.0,
+          9.0
+        ],
+        "Ca": [
+          0.9,
+          1.2,
+          2.4,
+          3.0
+        ],
+        "Na": [
+          120.0,
+          130.0,
+          150.0,
+          160.0
+        ]
+      },
+      "exposure_cycles": [
+        100,
+        500
+      ],
+      "washout_cycles": 500,
+      "record_interval_ms": 0.05,
+      "record_cycles": 9,
+      "choice_basis": "Exploratory bath levels; K and Ca subset aligned with previous ventricular/SAN screens, Na independently selected for sensitivity screen."
+    },
+    "3.5a": {
+      "BCL_ms": 825,
+      "stimulus_offset_ms": 50.0,
+      "stimulus_width_ms": 0.5,
+      "stimulus_pA_per_pF": -50,
+      "CCh_native_levels": [
+        0.0,
+        0.0125,
+        0.0625,
+        0.125,
+        0.5,
+        1.25
+      ],
+      "native_half_activation_parameter": 0.125,
+      "activation_expression": "CCh/(CCh+0.125) for constitutive fraction zero",
+      "levels_basis": "Exploratory native input values spanning activation factor 0 to 10/11; not calibrated concentrations",
+      "exposure_cycles": [
+        100,
+        500
+      ],
+      "washout_cycles": 500,
+      "record_interval_ms": 0.05,
+      "record_cycles": 9
+    },
+    "3.5b": {
+      "BCL_ms": 825,
+      "drive_levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "groups": [
+        "cal",
+        "ks",
+        "kur",
+        "nak",
+        "serca",
+        "ryr",
+        "tnc"
+      ],
+      "exposure_cycles": [
+        100,
+        500
+      ],
+      "washout_cycles": 500,
+      "record_interval_ms": 0.05,
+      "record_cycles": 9
+    },
+    "3.5b.2": {
+      "BCL_ms": 825,
+      "exposure_cycles": [
+        100,
+        500
+      ],
+      "washout_cycles": 500,
+      "record_interval_ms": 0.05,
+      "record_cycles": 9
+    },
+    "3.5c": {
+      "BCL_ms": 825,
+      "dt_ms": 0.05,
+      "phases": [
+        {
+          "id": "baseline",
+          "beta": 0.0,
+          "CCh": 0.0,
+          "cycles": 30
+        },
+        {
+          "id": "beta",
+          "beta": 1.0,
+          "CCh": 0.0,
+          "cycles": 120
+        },
+        {
+          "id": "combined",
+          "beta": 1.0,
+          "CCh": 0.125,
+          "cycles": 120
+        },
+        {
+          "id": "cholinergic",
+          "beta": 0.0,
+          "CCh": 0.5,
+          "cycles": 120
+        },
+        {
+          "id": "moderate_beta",
+          "beta": 0.5,
+          "CCh": 0.0,
+          "cycles": 120
+        },
+        {
+          "id": "washout",
+          "beta": 0.0,
+          "CCh": 0.0,
+          "cycles": 500
+        }
+      ],
+      "tau_settings_ms": [
+        [
+          "fast",
+          1000.0,
+          250.0
+        ],
+        [
+          "intermediate",
+          5000.0,
+          1000.0
+        ],
+        [
+          "slow",
+          20000.0,
+          3000.0
+        ]
+      ]
+    }
+  },
+  "limitations": {
+    "3.1": [
+      "Fixed intracellular K and Cl in source; not a full long-term ion balance model.",
+      "No direct beta-adrenergic signaling in this baseline implementation.",
+      "CCh is the source cholinergic control, not a calibrated ACh input.",
+      "Source GHK terms at 0 mV and CaL activation tau at -9 mV have removable singularities; not altered in this run.",
+      "APD defined from sampled maximum upstroke to first descending crossing; capture screen is operational, not tissue ERP."
+    ],
+    "3.2": [
+      "Native fixed Ki and Cli; no regularization or physiological equation changes.",
+      "Capture screen is operational (early peak >0 mV, amplitude >50 mV and upward 0 mV crossing); not tissue conduction.",
+      "APD90 absent if no descending crossing within window.",
+      "Alternation diagnostics descriptive, not a proof of asymptotic stability.",
+      "Adapted fine trajectories start from standard adapted states."
+    ],
+    "3.2b": [
+      "Fixed Ki and Cli; native equations unmodified.",
+      "Capture screen is not tissue conduction.",
+      "Same-state short refined comparisons do not prove independent long-term convergence.",
+      "At 325 ms, total adaptation cycles counted from rate switch; at other rates, count includes 1000 previous cycles."
+    ],
+    "3.3": [
+      "S2 screens are operational, not tissue ERP or proof of conduction.",
+      "S2 ionic upstroke excludes injected stimulus; diffusion current is zero.",
+      "Block factors are idealized, not drug doses or drug kinetics. ICaL multiplier scales Ca, Na and K permeabilities together.",
+      "100-cycle exposure and washout are not claimed to be fully equilibrated.",
+      "All perturbation branches start from same phase-matched baseline. Diagnostic branches are independent; exposure/washout preserves states, rebase clock at same pacing phase.",
+      "Native fixed Ki/Cli and native singularities retained."
+    ],
+    "3.4": [
+      "Independent abrupt changes of single bath ion; fixed Ki, Cli and Cl_o, no osmolarity or electroneutrality compensation, not clinical thresholds.",
+      "No autonomic compensation or tissue coupling.",
+      "500 cycles is an adaptation endpoint, not guaranteed steady state.",
+      "Native capture screen requires positive overshoot; additional ionic diagnostics retained for slow responses.",
+      "Short same-state refined comparison only.",
+      "Diagnostic branches do not advance exposure/washout states; no state reset at intervention transitions."
+    ],
+    "3.5a": [
+      "CCh is the dimensionless native model input, not a calibrated ACh or carbachol concentration.",
+      "Native IKACh activation is algebraic; no receptor, G-protein or cAMP signaling kinetics, and no direct cholinergic modulation of other targets.",
+      "AF=0 and constitutive fraction=0; fixed bath and intracellular K/Cl.",
+      "Fixed pacing separates direct cellular effects from chronotropy.",
+      "Capture screen is operational, not evidence of tissue propagation.",
+      "500-cycle endpoints not guaranteed steady state; solver comparison starts from same adapted state.",
+      "Independent branches share baseline; within each exposure and washout all 40 states preserved; diagnostic recordings do not advance adaptation."
+    ],
+    "3.5b": [
+      "Normalized interpolation of author ISO 0/1 endpoint equations; intermediate drive not calibrated concentration or PKA occupancy.",
+      "Static targets, no signaling kinetics; not a new published model.",
+      "Native Voigt-Heijman baseline and calcium buffer bookkeeping preserved, including differences from Grandi 2011; fixed Ki and Cli.",
+      "Only AF=0, CCh=0, fixed pacing tested.",
+      "No claim of tissue conduction, full equilibrium or experimental validation.",
+      "Native GHK and d-tau removable singularities retained; d-tau singularity moves with beta drive.",
+      "Single target cases are mechanistic diagnostics, not additive effects."
+    ],
+    "3.5b.2": [
+      "No equation changes. Normalized target drive, not agonist concentration. ICaL permeability and gating remain grouped. Independent branches from same baseline. Capture criterion is operational; undefined APD is null. Endpoints not proof of equilibrium; no tissue propagation. Acute summary includes first beat as well as late acute beats."
+    ],
+    "3.5c": [
+      "Two first-order response filters are engineering sensitivity probes, not measured receptor or PKA kinetics. Native CCh is dimensionless, not ACh concentration. All seven beta targets share the same response state; no antagonism at signaling level.",
+      "Original 40-state source and static candidate are unchanged; fixed Ki and Cli. Native singularities retained. Fixed 825 ms pacing; no tissue propagation.",
+      "Continuous standard solver per branch; refined comparisons are short independent three-cycle branches from phase-start states, not full-protocol convergence tests.",
+      "APD90 computed within each pacing-cycle boundary (50 ms before next stimulus), so very long APDs can be censored. Capture is an operational screen. Sampled ionic positivity is not continuous proof."
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "latest": 2000,
+  "failed": false,
+  "rows": 10001,
+  "beats": 2,
+  "ventBeats": 2,
+  "ecg": {
+    "model": "ECG01 fixed spatial differences",
+    "units": "a.u.",
+    "atrialDelay_ms": 30,
+    "atrialGain": 0.0012,
+    "ventricularGain": 0.01,
+    "range": [
+      -0.1251430353329115,
+      1.0689270947659892
+    ],
+    "value": 0.008672879889840033
+  },
+  "maxError": 0,
+  "canvas": [
+    858,
+    100
+  ],
+  "cursorTable": true,
+  "speedOption": true,
+  "paintMs": 8.639999999850989
+}

@@ -1,0 +1,122 @@
+{
+  "version": "PH-03b-candidate",
+  "scope": "acute isolated human ventricular and Purkinje cell sensitivity using literature-informed simple pore-block profiles; no drug dose or clinical response prediction",
+  "parameters": {
+    "ventricle": {
+      "INa": "INa.GNa",
+      "INaL": "INaL.GNaL_b",
+      "ICaL": "ICaL.PCa_b",
+      "IKr": "IKr.GKr_b",
+      "Ito": "Ito.Gto_b"
+    },
+    "purkinje": {
+      "INa": "ina.gNa",
+      "INaL": "inal.gNaL",
+      "ICaL": "ical.PCa",
+      "IKr": "ikr.gKr",
+      "Ito": "ito.gto"
+    }
+  },
+  "profiles": {
+    "lidocaine": {
+      "id": "PHARM-IB-LIDOCAINE-001",
+      "class": "IB",
+      "reference_concentration_uM": 10,
+      "IC50_uM": {
+        "INa": 44,
+        "INaL": 10.79
+      },
+      "hill_coefficient": 1,
+      "retained": {
+        "INa": 0.8148148148148148,
+        "INaL": 0.518999518999519
+      },
+      "source": "https://doi.org/10.7554/eLife.48890",
+      "provenance_and_limitations": "IC50s cited in Tomek et al. appendix sodium-block discussion: INa from Passini et al. (2017), INaL from Crumb et al. (2016). Cross-assay comparison limited. 10 uM chosen as illustrative in-silico probe; Hill 1 assumed. No preferential inactivated-state binding, ischemia selectivity, or kinetics.",
+      "status": "candidate; independent dynamic validation pending"
+    },
+    "flecainide": {
+      "id": "PHARM-IC-FLECAINIDE-001",
+      "class": "IC",
+      "reference_concentration_uM": 44,
+      "IC50_uM": {
+        "INa": 127,
+        "INaL": 44
+      },
+      "hill_coefficient": 1,
+      "retained": {
+        "INa": 0.7426900584795322,
+        "INaL": 0.5
+      },
+      "source": "https://doi.org/10.7554/eLife.48890",
+      "provenance_and_limitations": "Wild-type Nav1.5 IC50s from Nagatomo et al. (2000), as cited in Tomek et al. 2019. 44 uM chosen to equal cited late-current IC50 for mechanism demonstration; not a clinical exposure. Hill 1 assumed. No use-dependent binding, RyR action, or additional targets.",
+      "status": "candidate; independent dynamic validation pending"
+    },
+    "quinidine": {
+      "id": "PHARM-IA-QUINIDINE-001",
+      "class": "IA",
+      "reference_concentration_uM": 3,
+      "IC50_uM": {
+        "INa": 35,
+        "ICaL": 2.9,
+        "Ito": 15,
+        "IKr": 1.26
+      },
+      "hill_coefficient": 1,
+      "retained": {
+        "INa": 0.9210526315789473,
+        "ICaL": 0.4915254237288135,
+        "Ito": 0.8333333333333334,
+        "IKr": 0.29577464788732394
+      },
+      "source": "https://doi.org/10.3389/ftox.2022.992650",
+      "provenance_and_limitations": "Trovato et al. (2022), Table 1 and section 2.3; 3 uM is one tested rabbit Purkinje concentration. Four-target pore block, Hill 1 as in paper. Native human cells and acute protocol differ from published population and bath. Other targets omitted.",
+      "status": "candidate; independent dynamic validation pending"
+    },
+    "verapamil": {
+      "id": "PHARM-IV-VERAPAMIL-001",
+      "class": "IV",
+      "reference_concentration_uM": 0.1,
+      "IC50_uM": {
+        "INa": 29,
+        "ICaL": 0.2,
+        "Ito": 58,
+        "IKr": 0.6
+      },
+      "hill_coefficient": 1,
+      "retained": {
+        "INa": 0.9965635738831614,
+        "ICaL": 0.6666666666666666,
+        "Ito": 0.9982788296041308,
+        "IKr": 0.8571428571428572
+      },
+      "source": "https://doi.org/10.3389/ftox.2022.992650",
+      "provenance_and_limitations": "Trovato et al. (2022), Table 1 and section 2.3; 0.1 uM is one tested rabbit Purkinje concentration. ICaL IC50 marked as literature-derived in table. Hill 1 as in paper. Other targets and binding kinetics omitted; not proof of AV nodal response.",
+      "status": "candidate; independent dynamic validation pending"
+    }
+  },
+  "protocol": {
+    "BCL_ms": 1000,
+    "baseline_beats": 2,
+    "exposure_beats": 5,
+    "washout_beats": 3,
+    "sample_ms": 0.05,
+    "standard": [
+      1e-08,
+      1e-06,
+      0.2
+    ],
+    "refined": [
+      1e-10,
+      1e-08,
+      0.05
+    ]
+  },
+  "limits": [
+    "All unlisted conductance factors remain 1, which does not establish absence of other drug effects.",
+    "All baths and initial seeds remain native. Cross-region transfer of IC50s is an explicit modeling assumption.",
+    "No clinically calibrated concentration, drug binding kinetics, pharmacokinetics, arrhythmia classification or dose recommendation.",
+    "Ito scaling is a new candidate in the independent Myokit experiment; it has not been added to the integrated PH-01/browser parameter layer.",
+    "No forced AP capture or physiological outcome."
+  ]
+}

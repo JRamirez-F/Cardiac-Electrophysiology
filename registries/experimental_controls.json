@@ -1,0 +1,1598 @@
+{
+  "source": "Cardiac_v070o_RC02c_EN_ES.html",
+  "controls": [
+    {
+      "id": "fac_SAN_0",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_SAN_1",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_SAN_2",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_SAN_3",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "iso",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "0",
+          "selected": false
+        },
+        {
+          "value": "10",
+          "label": "10",
+          "selected": false
+        },
+        {
+          "value": "100",
+          "label": "100",
+          "selected": false
+        },
+        {
+          "value": "1000",
+          "label": "1000",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "ach",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "0",
+          "selected": false
+        },
+        {
+          "value": "10",
+          "label": "10",
+          "selected": false
+        },
+        {
+          "value": "100",
+          "label": "100",
+          "selected": false
+        },
+        {
+          "value": "1000",
+          "label": "1000",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "ko",
+      "default": "5.4",
+      "options": [
+        {
+          "value": "3.2",
+          "label": "3.2",
+          "selected": false
+        },
+        {
+          "value": "3.5",
+          "label": "3.5",
+          "selected": false
+        },
+        {
+          "value": "5.4",
+          "label": "5.4",
+          "selected": true
+        },
+        {
+          "value": "7",
+          "label": "7",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "cao",
+      "default": "1.8",
+      "options": [
+        {
+          "value": "1.2",
+          "label": "1.2",
+          "selected": false
+        },
+        {
+          "value": "1.8",
+          "label": "1.8",
+          "selected": true
+        },
+        {
+          "value": "2.4",
+          "label": "2.4",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Atrium_0",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Atrium_1",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Atrium_2",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Atrium_3",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "abeta",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "0",
+          "selected": false
+        },
+        {
+          "value": ".25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": ".5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": ".75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "achatr",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "0",
+          "selected": false
+        },
+        {
+          "value": ".0125",
+          "label": "9.1",
+          "selected": false
+        },
+        {
+          "value": ".0625",
+          "label": "33.3",
+          "selected": false
+        },
+        {
+          "value": ".125",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": ".5",
+          "label": "80",
+          "selected": false
+        },
+        {
+          "value": "1.25",
+          "label": "90.9",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "ako",
+      "default": "5.4",
+      "options": [
+        {
+          "value": "3.2",
+          "label": "3.2",
+          "selected": false
+        },
+        {
+          "value": "2.5",
+          "label": "2.5",
+          "selected": false
+        },
+        {
+          "value": "3.5",
+          "label": "3.5",
+          "selected": false
+        },
+        {
+          "value": "5.4",
+          "label": "5.4",
+          "selected": true
+        },
+        {
+          "value": "7",
+          "label": "7",
+          "selected": false
+        },
+        {
+          "value": "9",
+          "label": "9",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "acao",
+      "default": "1.8",
+      "options": [
+        {
+          "value": ".9",
+          "label": ".9",
+          "selected": false
+        },
+        {
+          "value": "1.2",
+          "label": "1.2",
+          "selected": false
+        },
+        {
+          "value": "1.8",
+          "label": "1.8",
+          "selected": true
+        },
+        {
+          "value": "2.4",
+          "label": "2.4",
+          "selected": false
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "anao",
+      "default": "140",
+      "options": [
+        {
+          "value": "120",
+          "label": "120",
+          "selected": false
+        },
+        {
+          "value": "130",
+          "label": "130",
+          "selected": false
+        },
+        {
+          "value": "140",
+          "label": "140",
+          "selected": true
+        },
+        {
+          "value": "150",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "160",
+          "label": "160",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_AVN_0",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_AVN_2",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "avnMode",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "Atrial capture",
+          "selected": false
+        },
+        {
+          "value": "paced",
+          "label": "Independent pacing",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "avnBCL",
+      "default": "825",
+      "options": [
+        {
+          "value": "825",
+          "label": "825",
+          "selected": false
+        },
+        {
+          "value": "325",
+          "label": "325",
+          "selected": false
+        },
+        {
+          "value": "225",
+          "label": "225",
+          "selected": false
+        },
+        {
+          "value": "190",
+          "label": "190",
+          "selected": false
+        },
+        {
+          "value": "175",
+          "label": "175",
+          "selected": false
+        },
+        {
+          "value": "150",
+          "label": "150",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "avnAch",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "0",
+          "selected": false
+        },
+        {
+          "value": "0.05",
+          "label": "0.05",
+          "selected": false
+        },
+        {
+          "value": "0.1",
+          "label": "0.1",
+          "selected": false
+        },
+        {
+          "value": "0.2",
+          "label": "0.2",
+          "selected": false
+        },
+        {
+          "value": "0.35",
+          "label": "0.35",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "0.5",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "1",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "avnG",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.3",
+          "label": "30",
+          "selected": false
+        },
+        {
+          "value": "0.35",
+          "label": "35",
+          "selected": false
+        },
+        {
+          "value": "0.4",
+          "label": "40",
+          "selected": false
+        },
+        {
+          "value": "0.45",
+          "label": "45",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.55",
+          "label": "55",
+          "selected": false
+        },
+        {
+          "value": "0.6",
+          "label": "60",
+          "selected": false
+        },
+        {
+          "value": "0.65",
+          "label": "65",
+          "selected": false
+        },
+        {
+          "value": "0.7",
+          "label": "70",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.8",
+          "label": "80",
+          "selected": false
+        },
+        {
+          "value": "0.85",
+          "label": "85",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "0.95",
+          "label": "95",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.05",
+          "label": "105",
+          "selected": false
+        },
+        {
+          "value": "1.1",
+          "label": "110",
+          "selected": false
+        },
+        {
+          "value": "1.15",
+          "label": "115",
+          "selected": false
+        },
+        {
+          "value": "1.2",
+          "label": "120",
+          "selected": false
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.3",
+          "label": "130",
+          "selected": false
+        },
+        {
+          "value": "1.35",
+          "label": "135",
+          "selected": false
+        },
+        {
+          "value": "1.4",
+          "label": "140",
+          "selected": false
+        },
+        {
+          "value": "1.45",
+          "label": "145",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "1.55",
+          "label": "155",
+          "selected": false
+        },
+        {
+          "value": "1.6",
+          "label": "160",
+          "selected": false
+        },
+        {
+          "value": "1.65",
+          "label": "165",
+          "selected": false
+        },
+        {
+          "value": "1.7",
+          "label": "170",
+          "selected": false
+        },
+        {
+          "value": "1.75",
+          "label": "175",
+          "selected": false
+        },
+        {
+          "value": "1.8",
+          "label": "180",
+          "selected": false
+        },
+        {
+          "value": "1.85",
+          "label": "185",
+          "selected": false
+        },
+        {
+          "value": "1.9",
+          "label": "190",
+          "selected": false
+        },
+        {
+          "value": "1.95",
+          "label": "195",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "avnK",
+      "default": "5.4",
+      "options": [
+        {
+          "value": "3.2",
+          "label": "3.2",
+          "selected": false
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "selected": false
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "selected": false
+        },
+        {
+          "value": "5.4",
+          "label": "5.4",
+          "selected": true
+        },
+        {
+          "value": "7",
+          "label": "7",
+          "selected": false
+        },
+        {
+          "value": "9",
+          "label": "9",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Purkinje_0",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Purkinje_1",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Purkinje_2",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Purkinje_3",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Purkinje_4",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pK",
+      "default": "5.4",
+      "options": [
+        {
+          "value": "3.2",
+          "label": "3.2",
+          "selected": false
+        },
+        {
+          "value": "3.5",
+          "label": "3.5",
+          "selected": false
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "selected": false
+        },
+        {
+          "value": "5.4",
+          "label": "5.4",
+          "selected": true
+        },
+        {
+          "value": "7",
+          "label": "7",
+          "selected": false
+        },
+        {
+          "value": "9",
+          "label": "9",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "pCa",
+      "default": "1.8",
+      "options": [
+        {
+          "value": "1.2",
+          "label": "1.2",
+          "selected": false
+        },
+        {
+          "value": "1.8",
+          "label": "1.8",
+          "selected": true
+        },
+        {
+          "value": "2.4",
+          "label": "2.4",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Ventricle_0",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Ventricle_1",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Ventricle_2",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Ventricle_3",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "fac_Ventricle_4",
+      "default": "1",
+      "options": [
+        {
+          "value": "0.25",
+          "label": "25",
+          "selected": false
+        },
+        {
+          "value": "0.5",
+          "label": "50",
+          "selected": false
+        },
+        {
+          "value": "0.75",
+          "label": "75",
+          "selected": false
+        },
+        {
+          "value": "0.9",
+          "label": "90",
+          "selected": false
+        },
+        {
+          "value": "1",
+          "label": "100",
+          "selected": true
+        },
+        {
+          "value": "1.25",
+          "label": "125",
+          "selected": false
+        },
+        {
+          "value": "1.5",
+          "label": "150",
+          "selected": false
+        },
+        {
+          "value": "2",
+          "label": "200",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "id": "vK",
+      "default": "5",
+      "options": [
+        {
+          "value": "3.2",
+          "label": "3.2",
+          "selected": false
+        },
+        {
+          "value": "3.5",
+          "label": "3.5",
+          "selected": false
+        },
+        {
+          "value": "4",
+          "label": "4",
+          "selected": false
+        },
+        {
+          "value": "5",
+          "label": "5",
+          "selected": true
+        },
+        {
+          "value": "7",
+          "label": "7",
+          "selected": false
+        },
+        {
+          "value": "9",
+          "label": "9",
+          "selected": false
+        }
+      ]
+    }
+  ],
+  "note": "HTML select defaults and allowed values; runtime may restore native defaults. Values are internal identifiers; consult source mapping and label units."
+}

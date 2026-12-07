@@ -1,0 +1,204 @@
+"""Checkpoint 2.4a: independent baseline of Linder 2025 human SAN.
+Requires run_checkpoint_2_2.py alongside this script (shared measurement code).
+No Loewe equations or fitted parameters are imported. Source file is immutable.
+"""
+import argparse, csv, hashlib, json, platform, re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+import numpy as np
+import myokit
+import myokit.formats
+from run_checkpoint_2_2 import metrics, dump, plt
+
+SHA='18401c61b7cc13b3b90d86e97598b61767ca29208ac9df180db84cde85d07ec5'
+V='Membrane.V_ode'; CA='Ca_dynamics.Cai'; MOD='Rate_modulation_experiments.'
+ION=['Nai_concentration.Nai', 'Ionic_values.Ki', CA,'Ca_dynamics.Ca_sub','Ca_dynamics.Ca_nsr','Ca_dynamics.Ca_jsr']
+SIG=['cAMP.cAMP','PKA.PKA','PLBp.PLBp']
+CUR=['i_f.i_f','i_CaT.i_CaT','i_CaL.i_CaL','i_Kr.i_Kr','i_Ks.i_Ks','i_NaCa.i_NaCa','i_NaK.i_NaK','i_KACh.i_KACh']
+EXTRA=['i_f_y_gate.ANS_shift_i_f_y_gate','i_CaL.ANS_cond_i_CaL','i_CaL_dL_gate.ANS_shift_i_CaL_dL_gate','i_Ks.ANS_cond_i_Ks','i_Ks_n_gate.ANS_shift_i_Ks_n_gate','i_NaK.ANS_cond_i_NaK','Ca_SR_release.koCa','Ca_intracellular_fluxes.j_up','Ca_intracellular_fluxes.F_PLBp','cAMP.diff_cAMP','PLBp.diff_PLBp']
+TARGET={'cycle_length_ms':813.,'APD90_ms':149.8,'rate_bpm':74.}
+
+
+# Exact source revision; metadata-only repairs, not changes to MathML.
+INTERFACE_FIXES = [
+    ('i_f', 'cAMP', 'private_interface'),
+    ('i_CaL', 'PKA', 'private_interface'),
+    ('i_Ks', 'PKA', 'private_interface'),
+    ('i_KACh', 'ACh_cas', 'private_interface'),
+    ('Ca_buffering', 'kb_CM', 'public_interface'),
+    ('Ca_buffering', 'kf_CM', 'public_interface'),
+    ('Ca_buffering', 'fCMi', 'public_interface'),
+]
+NS = {'c': 'http://www.cellml.org/cellml/1.0#'}
+
+def connection_errors(root):
+    components = {c.get('name'): c for c in root.findall('c:component', NS)}
+    variables = {(name, v.get('name')): v for name, c in components.items()
+                 for v in c.findall('c:variable', NS)}
+    parents = {}
+    for group in root.findall('c:group', NS):
+        if not any(r.get('relationship') == 'encapsulation'
+                   for r in group.findall('c:relationship_ref', NS)):
+            continue
+        for parent in group.iter('{'+NS['c']+'}component_ref'):
+            for child in parent.findall('c:component_ref', NS):
+                parents[child.get('component')] = parent.get('component')
+    errors = []
+    for con in root.findall('c:connection', NS):
+        mc = con.find('c:map_components', NS)
+        a, b = mc.get('component_1'), mc.get('component_2')
+        ia, ib = ('private_interface', 'public_interface') if parents.get(b) == a else (
+            ('public_interface', 'private_interface') if parents.get(a) == b else
+            ('public_interface', 'public_interface'))
+        for mv in con.findall('c:map_variables', NS):
+            x, y = mv.get('variable_1'), mv.get('variable_2')
+            da = variables[a,x].get(ia, 'none')
+            db = variables[b,y].get(ib, 'none')
+            if {da, db} != {'in', 'out'}:
+                errors.append([a,x,ia,da,b,y,ib,db])
+    return errors
+
+def repair_interfaces(raw):
+    if hashlib.sha256(raw).hexdigest() != SHA:
+        raise ValueError('Unexpected source hash. Use the original uploaded Linder 2025 file.')
+    original = ET.fromstring(raw)
+    before = connection_errors(original)
+    if len(before) != len(INTERFACE_FIXES):
+        raise ValueError('Unexpected connection error count')
+    fixed = raw
+    edits = []
+    for comp, var, attr in INTERFACE_FIXES:
+        # Only edit the start tag of this variable, within its own component.
+        cp = re.compile(rb'<component\s+name="'+comp.encode()+rb'"[^>]*>.*?</component>', re.S)
+        matches = list(cp.finditer(fixed))
+        if len(matches) != 1: raise ValueError('Unexpected component: '+comp)
+        cm = matches[0]; block = cm.group()
+        vp = re.compile(rb'<variable\b(?=[^>]*\bname="'+var.encode()+rb'")[^>]*/>')
+        tags = list(vp.finditer(block))
+        if len(tags) != 1: raise ValueError('Unexpected variable: '+comp+'.'+var)
+        vm = tags[0]; old = vm.group()
+        if re.search(rb'\b'+attr.encode()+rb'\s*=', old):
+            raise ValueError('Interface already present: '+comp+'.'+var)
+        new = old[:-2]+b' '+attr.encode()+b'="out"/>'
+        start = cm.start()+vm.start(); end = cm.start()+vm.end()
+        fixed = fixed[:start]+new+fixed[end:]
+        edits.append({'component':comp,'variable':var,'attribute':attr,'old_effective_value':'none','new_value':'out','old_tag':old.decode(),'new_tag':new.decode()})
+    repaired = ET.fromstring(fixed)
+    after = connection_errors(repaired)
+    if after: raise ValueError('Remaining interface errors: '+str(after))
+    # Prove the only XML differences are the seven intended attributes.
+    for comp,var,attr in INTERFACE_FIXES:
+        node = repaired.find(f'c:component[@name="{comp}"]/c:variable[@name="{var}"]', NS)
+        if node.attrib.pop(attr) != 'out': raise ValueError('Unexpected repair')
+    if ET.tostring(original) != ET.tostring(repaired):
+        raise ValueError('Unexpected XML changes outside the interface declarations')
+    return fixed, {'source_sha256':SHA,'repaired_sha256':hashlib.sha256(fixed).hexdigest(),
+        'edits':edits,'invalid_interface_pairs_before':before,'invalid_interface_pairs_after':after,
+        'all_other_XML_unchanged':True,'MathML_unchanged':True,'source_unchanged':True}
+
+def patch_alpha(m):
+    """N/(B+K/x) -> N*x/(B*x+K), in both branches of alpha_a."""
+    v=m.get('i_KACh_a_gate.alpha_a'); old=v.rhs(); replacements={}; audit=[]
+    for inp, k_expected, b_expected, limit in [('ACh',1.2155e-6,1.,0.025641),('ACh_cas',0.00568561,139.301,0.)]:
+        a=m.get(MOD+inp); matches=[]
+        for ex in old.walk():
+            if not isinstance(ex,myokit.Divide):continue
+            num, den=ex[0],ex[1]
+            if not isinstance(den,myokit.Plus) or not isinstance(den[1],myokit.Divide):continue
+            b,k,x=den[0],den[1][0],den[1][1]
+            if myokit.Name(a) not in x.references():continue
+            if not np.isclose(k.eval(),k_expected,rtol=1e-12) or not np.isclose(b.eval(),b_expected,rtol=1e-12):continue
+            matches.append((ex,num,b,k,x))
+        if len(matches)!=1:raise ValueError('Unexpected alpha_a branch '+inp+': '+old.code())
+        ex,num,b,k,x=matches[0]
+        new=myokit.Divide(myokit.Multiply(num,x),myokit.Plus(myokit.Multiply(b,x),k))
+        replacements[ex]=new; checks=[]; orig=a.rhs()
+        try:
+            for c in (0.001,0.1,1.,10.,100.,1000.,10000.):
+                a.set_rhs(myokit.Number(c,a.unit())); u,w=ex.eval(),new.eval()
+                if not np.isclose(u,w,atol=1e-14,rtol=1e-12):raise ValueError('Positive concentration equivalence failed')
+                checks.append({'ACh_nM':c,'old_fraction':u,'new_fraction':w})
+            a.set_rhs(myokit.Number(0,a.unit()))
+            if new.eval()!=0:raise ValueError('Unexpected zero limit of fractional term')
+        finally:a.set_rhs(orig)
+        audit.append({'input':a.qname(),'old_fraction':ex.code(),'new_fraction':new.code(),'alpha_a_zero_limit_per_s':limit,'checks':checks})
+    v.set_rhs(old.clone(subst=replacements)); m.validate()
+    mode=m.get(MOD+'ANS'); orig=mode.rhs()
+    try:
+        for i,limit in [(0,.025641),(1,0.)]:
+            mode.set_rhs(myokit.Number(i,mode.unit()))
+            if not np.isclose(v.eval(),limit,atol=1e-14,rtol=0):raise ValueError('Incorrect full alpha_a zero limit')
+    finally:mode.set_rhs(orig)
+    return {'variable':v.qname(),'original':old.code(),'regularized':v.rhs().code(),'branches':audit,'source_unchanged':True}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('cellml',type=Path);p.add_argument('--out',type=Path,default=Path('checkpoint_2_4a_v2_results'));a=p.parse_args()
+    if a.out.exists():raise FileExistsError(a.out)
+    if hashlib.sha256(a.cellml.read_bytes()).hexdigest()!=SHA:raise ValueError('Unexpected source hash. Use the uploaded Linder 2025 version.')
+    fixed, interface_audit = repair_interfaces(a.cellml.read_bytes())
+    a.out.mkdir(parents=True)
+    repaired_path = a.out/'Linder_2025_interface_repaired.cellml'
+    repaired_path.write_bytes(fixed)
+    dump(a.out/'cellml_interface_repair.json',interface_audit)
+    print('Seven CellML interface declarations repaired; original source and MathML unchanged.',flush=True)
+    m=myokit.formats.importer('cellml').model(str(repaired_path));m.validate()
+    if m.binding('pace') is not None or len(list(m.states()))!=35:raise ValueError('Unexpected pacing or state count')
+    for n,u in [(m.time().qname(),'s'),(V,'mV'),(CA,'mM')]:
+        if m.get(n).unit()!=myokit.parse_unit(u):raise ValueError('Unexpected units: '+n)
+    flags={n:float(m.get(n).eval()) for n in [MOD+x for x in ['ANS','ACh','Iso_1_uM','ACh_cas','Iso_cas']]+['Membrane.clamp_mode','Nai_concentration.Nai_clamp','i_Ks.VW_IKs','Ionic_values.Cao','Ionic_values.Ko','Ionic_values.Nao']}
+    if any(flags[n]!=0 for n in [MOD+x for x in ['ANS','ACh','Iso_1_uM','ACh_cas','Iso_cas']]+['Membrane.clamp_mode']):raise ValueError('Unexpected source defaults')
+    (a.out/'imported_model.txt').write_text(m.code(),encoding='utf-8')
+    patch=patch_alpha(m);dump(a.out/'numerical_regularization.json',patch)
+    (a.out/'regularized_model.txt').write_text(m.code(),encoding='utf-8')
+    names=[v.qname() for v in m.states()];initial=m.initial_values(as_floats=True);tn=m.time().qname();dn='dot('+V+')'
+    available={v.qname() for v in m.variables(deep=True)}
+    ion=[n for n in ION if n in available]
+    for n in [V,CA]+SIG+CUR: m.get(n)
+    extras=[n for n in EXTRA if n in available]
+    signals=list(dict.fromkeys([tn,dn]+names+ion+SIG+CUR+extras)); report={'profile':'SAN-LINDER-2025-REF-CANDIDATE','source_sha256':SHA,'interface_repair':interface_audit,'paper':'https://doi.org/10.1113/JP287557','source_workspace':'https://models.physiomeproject.org/workspace/c65','source_defaults':flags,'regularization':patch,'state_count':len(names),'units':{n:str(m.get(n).unit()) for n in ion+SIG+CUR+extras},'python':platform.python_version(),'myokit':myokit.__version__,'numpy':np.__version__,'target_extended_baseline':TARGET,'conditioning_s':[300,600],'branches':{},'registry_evaluation_errors':{}}
+    with (a.out/'variable_registry.csv').open('w',newline='',encoding='utf-8') as f:
+        w=csv.writer(f);w.writerow(['qname','unit','state','initial_value','rhs','constant_value','binding'])
+        for v in m.variables(deep=True):
+            val=''
+            if v.is_constant():
+                try:val=float(v.eval())
+                except Exception as e:report['registry_evaluation_errors'][v.qname()]=str(e);val='EVALUATION_ERROR'
+            w.writerow([v.qname(),str(v.unit()),v.is_state(),initial[names.index(v.qname())] if v.is_state() else '',v.rhs().code(),val,v.binding() or ''])
+    def sim(mode,state,fine=False):
+        s=myokit.Simulation(m,None);s.set_constant(MOD+'ANS',mode);s.set_state(state)
+        s.set_tolerance(abs_tol=1e-11 if fine else 1e-9,rel_tol=1e-10 if fine else 1e-8);s.set_max_step_size(.0001 if fine else .001);return s
+    def record(s,fine=False):
+        d=s.run(12,log=signals,log_interval=.00005 if fine else .0001).npview();z={k:np.asarray(d[k],float) for k in signals};t=(z[tn]-z[tn][0])*1000;v=z[V]
+        if not all(np.isfinite(x).all() for x in z.values()):raise ValueError('Nonfinite signal')
+        if any(z[n].min()<=0 for n in ion+['cAMP.cAMP']):raise ValueError('Nonpositive concentration')
+        rows,_=metrics(t,v,z[CA]*1e6,z[dn]/1000)
+        mean={k:float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('peak_time_ms','MDP_time_ms','rate_bpm') and all(r[k] is not None for r in rows)} if rows else {}
+        if 'cycle_length_ms' in mean:mean['rate_bpm']=60000/mean['cycle_length_ms']
+        ix=np.flatnonzero((v[:-1]<-40)&(v[1:]>=-40));phase=[]
+        for i in ix:
+            f=(-40-v[i])/(v[i+1]-v[i]);phase.append({n:float(z[n][i]+f*(z[n][i+1]-z[n][i])) for n in names})
+        r={'mean':mean,'cycles':rows,'phase_crossings':len(phase),'phase_delta_last_two':{n:phase[-1][n]-phase[-2][n] for n in names} if len(phase)>1 else None,'ranges':{n:[float(z[n].min()),float(z[n].max())] for n in ion+SIG+CUR+extras},'signal_means':{n:float(z[n].mean()) for n in SIG+extras},'voltage_range_mV':[float(v.min()),float(v.max())]}
+        return z,r
+    traces={}
+    for mode,label in [(0,'legacy'),(1,'extended')]:
+        print('Conditioning',label,flush=True);s=sim(mode,initial);r={};report['branches'][label]=r
+        for stop in (300,600):
+            s.run(300,log=myokit.LOG_NONE);state=s.state();now=s.time();z,q=record(s);r[str(stop)]=q;s.set_state(state);s.set_time(now)
+            print(label,stop,q['mean'],flush=True);dump(a.out/'linder_summary.json',report)
+        r['state_after_600s']=dict(zip(names,map(float,state)));dump(a.out/(label+'_state_after_600s.json'),r['state_after_600s'])
+        f=sim(mode,state,True);f.set_time(now);zz,qf=record(f,True);r['refined']=qf
+        if not np.allclose(z[tn],zz[tn][::2],rtol=0,atol=1e-9):raise ValueError('Solver grid mismatch')
+        r['common_grid_discrepancies']={'voltage_max_mV':float(np.max(np.abs(z[V]-zz[V][::2]))),'calcium_max_nM':float(np.max(np.abs(z[CA]-zz[CA][::2]))*1e6),'signaling_max_native_units':{n:float(np.max(np.abs(z[n]-zz[n][::2]))) for n in SIG}}
+        r['model_file_mode']=mode;mm=m.clone();mm.get(MOD+'ANS').set_rhs(myokit.Number(mode,mm.get(MOD+'ANS').unit()));mm.set_initial_values(state);(a.out/(label+'.mmt')).write_text(mm.code(),encoding='utf-8')
+        np.savez_compressed(a.out/(label+'_refined.npz'),**zz);traces[label]=zz
+        dump(a.out/'linder_summary.json',report)
+    report['extended_difference_from_published']={k:report['branches']['extended']['refined']['mean'][k]-v for k,v in TARGET.items() if k in report['branches']['extended']['refined']['mean']};dump(a.out/'linder_summary.json',report)
+    groups=[(V,'Vm (mV)',1),(CA,'Cytosolic Ca (nM)',1e6),(SIG[0],'cAMP (µM)',1000),(SIG[1],'PKA activity (model units)',1),(SIG[2],'PLB phosphorylation (fraction)',1)]
+    fig,ax=plt.subplots(len(groups),1,figsize=(11,11),sharex=True)
+    for aa,(n,l,scale) in zip(ax,groups):
+        for label,z in traces.items():
+            t=(z[tn]-z[tn][0])*1000; ix=t<6000;aa.plot(t[ix],z[n][ix]*scale,label=label,lw=1)
+        aa.set_ylabel(l);aa.grid(alpha=.2);aa.legend()
+    ax[-1].set_xlabel('Time after conditioning (ms; phases not aligned)');fig.tight_layout();fig.savefig(a.out/'linder_baseline.png',dpi=150);plt.close(fig)
+    print('Done:',a.out.resolve(),flush=True)
+if __name__=='__main__':main()

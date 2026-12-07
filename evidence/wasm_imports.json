@@ -1,0 +1,22 @@
+[
+  {
+    "module": "env",
+    "name": "exp",
+    "kind": "function"
+  },
+  {
+    "module": "env",
+    "name": "expm1",
+    "kind": "function"
+  },
+  {
+    "module": "env",
+    "name": "log",
+    "kind": "function"
+  },
+  {
+    "module": "env",
+    "name": "pow",
+    "kind": "function"
+  }
+]

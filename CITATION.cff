@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the software itself and the original physiological model publications listed in docs/REFERENCES.md."
+title: "Cardiac Electrophysiology — Virtual Laboratory"
+version: "v0.7o-RC02c"
+date-released: "2026-12-07"
+authors:
+  - family-names: "Ramírez Franco"
+    given-names: "Jorge"
+abstract: >-
+  Browser-based cardiac electrophysiology virtual laboratory integrating simplified
+  sinoatrial, atrial, atrioventricular nodal, His-Purkinje and ventricular model families,
+  with pharmacology, pathophysiology and an educational ECG derived from simulated
+  electrical activity.
+keywords:
+  - cardiac electrophysiology
+  - action potential
+  - ECG
+  - educational software
+  - computational physiology

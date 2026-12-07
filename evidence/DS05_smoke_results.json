@@ -1,0 +1,1638 @@
+{
+  "commits": [
+    {
+      "profile": "hyperk",
+      "time_ms": 199.9999999999959,
+      "upstream": {
+        "id": 1,
+        "t": 199.9999999999959,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 1,
+        "t": 199.9999999999959,
+        "unchanged": true,
+        "p": [
+          7,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          7,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 1,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 7,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 7,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          7
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 7,
+        "vK": 7,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 215.999999999995,
+      "upstream": {
+        "id": 2,
+        "t": 215.999999999995,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 2,
+        "t": 215.999999999995,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 2,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "hypok",
+      "time_ms": 231.9999999999941,
+      "upstream": {
+        "id": 3,
+        "t": 231.9999999999941,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 3,
+        "t": 231.9999999999941,
+        "unchanged": true,
+        "p": [
+          3.2,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          3.2,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 3,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 3.2,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 3.2,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          3.2
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 3.2,
+        "vK": 3.2,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 247.99999999999318,
+      "upstream": {
+        "id": 4,
+        "t": 247.99999999999318,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 4,
+        "t": 247.99999999999318,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 4,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "brady",
+      "time_ms": 263.99999999999227,
+      "upstream": {
+        "id": 5,
+        "t": 263.99999999999227,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            0.9,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 5,
+        "t": 263.99999999999227,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 5,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 279.99999999999136,
+      "upstream": {
+        "id": 6,
+        "t": 279.99999999999136,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 6,
+        "t": 279.99999999999136,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 6,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "avslow",
+      "time_ms": 295.99999999999045,
+      "upstream": {
+        "id": 7,
+        "t": 295.99999999999045,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            0.75,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 7,
+        "t": 295.99999999999045,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 7,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 311.99999999998954,
+      "upstream": {
+        "id": 8,
+        "t": 311.99999999998954,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 8,
+        "t": 311.99999999998954,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 8,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "lqt2",
+      "time_ms": 327.99999999998863,
+      "upstream": {
+        "id": 9,
+        "t": 327.99999999998863,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 9,
+        "t": 327.99999999998863,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          0.5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.01605,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 9,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 343.9999999999877,
+      "upstream": {
+        "id": 10,
+        "t": 343.9999999999877,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 10,
+        "t": 343.9999999999877,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 10,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "lqt3",
+      "time_ms": 359.9999999999868,
+      "upstream": {
+        "id": 11,
+        "t": 359.9999999999868,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 11,
+        "t": 359.9999999999868,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          2
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 11,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 375.9999999999859,
+      "upstream": {
+        "id": 12,
+        "t": 375.9999999999859,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 12,
+        "t": 375.9999999999859,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 12,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "sqt1",
+      "time_ms": 391.999999999985,
+      "upstream": {
+        "id": 13,
+        "t": 391.999999999985,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 13,
+        "t": 391.999999999985,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1.5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.04815,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 13,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 407.9999999999841,
+      "upstream": {
+        "id": 14,
+        "t": 407.9999999999841,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 14,
+        "t": 407.9999999999841,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 14,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "lidocaine",
+      "time_ms": 423.9999999999832,
+      "upstream": {
+        "id": 15,
+        "t": 423.9999999999832,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            0.95,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 15,
+        "t": 423.9999999999832,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          0.8148148148148148,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.518999518999519
+        ],
+        "v": [
+          5,
+          0.0321,
+          9.598681481481481,
+          8.3757e-05,
+          1,
+          0.518999518999519
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 15,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 439.99999999998226,
+      "upstream": {
+        "id": 16,
+        "t": 439.99999999998226,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 16,
+        "t": 439.99999999998226,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 16,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "experimental",
+      "time_ms": 455.99999999998136,
+      "upstream": {
+        "id": 17,
+        "t": 455.99999999998136,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 17,
+        "t": 455.99999999998136,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          7,
+          0.0321,
+          8.83515,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 17,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 7,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          0.75,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 7,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "experimental",
+      "time_ms": 479.99999999998,
+      "upstream": {
+        "id": 18,
+        "t": 479.99999999998,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 18,
+        "t": 479.99999999998,
+        "unchanged": true,
+        "p": [
+          7,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          7,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 18,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 7,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          0.75,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 7,
+        "vK": 7,
+        "pCa": 1.8
+      }
+    },
+    {
+      "profile": "control",
+      "time_ms": 503.9999999999786,
+      "upstream": {
+        "id": 19,
+        "t": 503.9999999999786,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 19,
+        "t": 503.9999999999786,
+        "unchanged": true,
+        "p": [
+          5.4,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          5,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 19,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 5.4,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 5.4,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          5.4
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 5.4,
+        "vK": 5,
+        "pCa": 1.8
+      }
+    }
+  ],
+  "errors": [],
+  "pipeline": {
+    "mode": "parallel-upstream-pvj",
+    "batchMs": 8,
+    "committed": 66,
+    "dispatched": 66,
+    "maxOutstanding": 2,
+    "upstreamWallMs": 1812.9999999981374,
+    "pvjWallMs": 1554.3999999910593,
+    "batches": 67,
+    "meanUpstreamBatchMs": 27.469696969668746,
+    "meanPVJBatchMs": 23.551515151379686,
+    "maxUpstreamBatchMs": 105.59999999962747,
+    "maxPVJBatchMs": 91.89999999850988,
+    "simulatedMs": 527.9999999999786,
+    "upstreamWallPerSimulatedMs": 3.4337121212087323,
+    "pvjWallPerSimulatedMs": 2.9439393939225798
+  },
+  "scope": "short transaction smoke only"
+}

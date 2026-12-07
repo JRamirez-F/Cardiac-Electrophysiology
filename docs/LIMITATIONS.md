@@ -1,0 +1,12 @@
+# Limitations and responsible interpretation
+
+- Educational, mechanism-oriented simulation only; not clinical, diagnostic, patient-specific or treatment software.
+- Mixed model origins: rabbit AVN with human-based working myocardium models; not a single coherent human parameterization.
+- One SAN and one atrial model; simplified five-node AVN and short P/V chains; fixed assumed inter-region relay delays; no whole-heart anisotropy, full anatomy, mechanical contraction, blood flow or torso conductor.
+- Direct conduction-system contribution to the ECG omitted. Reduced ECG uses endpoint voltage differences and a delayed atrial replica; P/T morphology, narrow QRS, ST baseline deviation and arbitrary fixed mV-equivalent calibration limit interpretation. No validated clinical intervals or diagnostic criteria. Gaussian smoothing affects the atrial component and can alter measured morphology.
+- Acute fixed factors are not mutation or drug-kinetic models. Native bath differences, finite equilibration, regional transfer assumptions, unsupported targets and state history matter. No dose-response prediction; Ito omitted from integrated quinidine/verapamil; autonomic signalling simplified.
+- AV impairment can become sustained failure without a validated escape rhythm. Not stable first-degree or recurrent Wenckebach by default. LQT1 response weak at tested baseline; calcium disorders incompletely regional; deferred rather than artificially exaggerated.
+- Operational event crossing and trough/slope criteria are not validated arrhythmia classification. Secondary depolarizations may be counted in raw events. No direct ventricular stimulus; no verified independent Purkinje escape mode.
+- Recordings are sampled; extrema, slopes and APD depend on definitions and resolution. A capture requires complete boundaries; absence of a capture is not necessarily a failure of physiology. Cursors measure model time, not clinical diagnostic validity.
+- Performance depends on browser/hardware. Bounded history evicts old samples; unbounded mode can exhaust memory. Pause and language reload/reset have different consequences; export first. Config import restores settings, not prior ionic state or exact time course.
+- Validation to date is developmental, including numerical comparisons, selected acute physiological responses and short browser tests. No independent clinical validation or exhaustive parameter envelope; final RC02c browser regression, localization and rights clearance remain pending.

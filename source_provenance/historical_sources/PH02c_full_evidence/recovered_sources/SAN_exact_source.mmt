@@ -1,0 +1,770 @@
+[[model]]
+mmt_authors: Myokit CellML 1 API
+name: Loewe_Lutz_Fabbri_Severi_human_sinus_node_model
+# Initial values
+Ca_SR_release.I       =  2.99156604743531930e-9
+Ca_SR_release.O       =  1.58378241936316683e-8
+Ca_SR_release.R       =  8.38825550716314039e-1
+Ca_SR_release.RI      =  1.58443609835172139e-1
+Ca_buffering.fCMi     =  3.12498981176986268e-1
+Ca_buffering.fCMs     =  2.11995638705811090e-1
+Ca_buffering.fCQ      =  1.77242855322498616e-1
+Ca_buffering.fTC      =  2.90372072468047734e-2
+Ca_buffering.fTMC     =  3.75354078701601257e-1
+Ca_buffering.fTMM     =  5.51796674481224825e-1
+Ca_dynamics.Ca_jsr    =  5.47730957867356705e-1
+Ca_dynamics.Ca_nsr    =  6.92639116453819814e-1
+Ca_dynamics.Ca_sub    =  8.87471001438594280e-5
+Ca_dynamics.Cai       =  1.49814602780721752e-4
+Ki_concentration.Ki   =  1.39128762788230091e2
+Membrane.V_ode        = -5.04409501125625539e1
+Nai_concentration.Nai =  6.06396713878053895
+i_CaL_dL_gate.dL      =  6.70905237819539413e-4
+i_CaL_fCa_gate.fCa    =  7.28531135593845192e-1
+i_CaL_fL_gate.fL      =  9.76972044410961304e-1
+i_CaT_dT_gate.dT      =  9.86888783747610215e-2
+i_CaT_fT_gate.fT      =  1.23247837361393761e-1
+i_KACh_a_gate.a       =  8.89664231410062206e-6
+i_Kr_pa_gate.paF      =  4.53776778595065076e-3
+i_Kr_pa_gate.paS      =  4.73950024655794278e-1
+i_Kr_pi_gate.piy      =  7.82845484962820137e-1
+i_Ks_n_gate.n         =  9.68625223062531543e-2
+i_Kur_rKur_gate.r_Kur =  5.30394429932641229e-3
+i_Kur_sKur_gate.s_Kur =  8.54421558177989926e-1
+i_Na_h_gate.h         =  1.72987167214706701e-2
+i_Na_m_gate.m         =  2.66762715064257694e-1
+i_SK_x_gate.x         =  1.63483795911334231e-2
+i_f_y_gate.y          =  9.90338624138856899e-3
+i_to_q_gate.q         =  5.80011314532737909e-1
+i_to_r_gate.r         =  9.31975307396934287e-3
+cAMP.cAMP             =  3.28831647063607263e-2
+PLBp.PLBp             =  2.34919317659920079e-1
+
+[ATPi]
+ATPi = ATPi_max * (kATP * (cAMP.cAMP * 100 / cAMPb)^nATP / (kATP05 + (cAMP.cAMP * 100 / cAMPb)^nATP) - KATP_min) / 100
+    in [mM]
+ATPi_max = 2.533 [mM]
+    in [mM]
+KATP_min = 6034
+    in [1]
+cAMPb =  3.33333329999999997e-2 [mM]
+    in [mM]
+kATP = 6142
+    in [1]
+kATP05 = 6724
+    in [1]
+nATP = 3.36
+    in [1]
+
+[Ca_SR_release]
+EC50_SR = 0.45 [mM]
+    in [mM]
+HSR = 2.5
+    in [1]
+dot(I) = kiSRCa * Ca_dynamics.Ca_sub * O - kim * I - (kom * I - koSRCa * Ca_dynamics.Ca_sub^2 * RI)
+    in [1]
+MaxSR = 15
+    in [1]
+MinSR = 1
+    in [1]
+dot(O) = koSRCa * Ca_dynamics.Ca_sub^2 * R - kom * O - (kiSRCa * Ca_dynamics.Ca_sub * O - kim * I)
+    in [1]
+dot(R) = kim * RI - kiSRCa * Ca_dynamics.Ca_sub * R - (koSRCa * Ca_dynamics.Ca_sub^2 * R - kom * O)
+    in [1]
+dot(RI) = kom * I - koSRCa * Ca_dynamics.Ca_sub^2 * RI - (kim * RI - kiSRCa * Ca_dynamics.Ca_sub * R)
+    in [1]
+j_SRCarel = ks * O * (Ca_dynamics.Ca_jsr - Ca_dynamics.Ca_sub)
+    in [mol/m^3/s]
+kCaSR = MaxSR - (MaxSR - MinSR) / (1 + (EC50_SR / Ca_dynamics.Ca_jsr)^HSR)
+    in [1]
+kiCa = 500 [m^3/s/mol]
+    in [m^3/s/mol]
+kiSRCa = kiCa * kCaSR
+    in [m^3/s/mol]
+kim = 5 [S/F]
+    in [S/F]
+koCa = if(autonomic_coupling.enable_RyR > 0, 10000 [m^6/s/mol^2] * (autonomic_coupling.donor_Ca_SR_release__koCa /  1.00030013676922808e4 [m^6/s/mol^2]), 10000 [m^6/s/mol^2])
+    in [m^6/s/mol^2]
+koSRCa = koCa / kCaSR
+    in [m^6/s/mol^2]
+kom = 660 [S/F]
+    in [S/F]
+ks =  1.48041085099999994e8 [S/F]
+    in [S/F]
+
+[Ca_buffering]
+CM_tot = 0.045 [mM]
+    in [mM]
+CQ_tot = 10 [mM]
+    in [mM]
+Mgi = 2.5 [mM]
+    in [mM]
+TC_tot = 0.031 [mM]
+    in [mM]
+TMC_tot = 0.062 [mM]
+    in [mM]
+delta_fCMi = kf_CM * Ca_dynamics.Cai * (1 - fCMi) - kb_CM * fCMi
+    in [S/F]
+delta_fCMs = kf_CM * Ca_dynamics.Ca_sub * (1 - fCMs) - kb_CM * fCMs
+    in [S/F]
+delta_fCQ = kf_CQ * Ca_dynamics.Ca_jsr * (1 - fCQ) - kb_CQ * fCQ
+    in [S/F]
+delta_fTC = kf_TC * Ca_dynamics.Cai * (1 - fTC) - kb_TC * fTC
+    in [S/F]
+delta_fTMC = kf_TMC * Ca_dynamics.Cai * (1 - (fTMC + fTMM)) - kb_TMC * fTMC
+    in [S/F]
+delta_fTMM = kf_TMM * Mgi * (1 - (fTMC + fTMM)) - kb_TMM * fTMM
+    in [S/F]
+dot(fCMi) = delta_fCMi
+    in [1]
+dot(fCMs) = delta_fCMs
+    in [1]
+dot(fCQ) = delta_fCQ
+    in [1]
+dot(fTC) = delta_fTC
+    in [1]
+dot(fTMC) = delta_fTMC
+    in [1]
+dot(fTMM) = delta_fTMM
+    in [1]
+kb_CM = 542 [S/F]
+    in [S/F]
+kb_CQ = 445 [S/F]
+    in [S/F]
+kb_TC = 446 [S/F]
+    in [S/F]
+kb_TMC = 7.51 [S/F]
+    in [S/F]
+kb_TMM = 751 [S/F]
+    in [S/F]
+kf_CM = 1641986 [m^3/s/mol]
+    in [m^3/s/mol]
+kf_CQ = 175.4 [m^3/s/mol]
+    in [m^3/s/mol]
+kf_TC = 88800 [m^3/s/mol]
+    in [m^3/s/mol]
+kf_TMC = 227700 [m^3/s/mol]
+    in [m^3/s/mol]
+kf_TMM = 2277 [m^3/s/mol]
+    in [m^3/s/mol]
+
+[Ca_dynamics]
+dot(Ca_jsr) = Ca_intracellular_fluxes.j_tr - (Ca_SR_release.j_SRCarel + Ca_buffering.CQ_tot * Ca_buffering.delta_fCQ)
+    in [mM]
+dot(Ca_nsr) = Ca_intracellular_fluxes.j_up - Ca_intracellular_fluxes.j_tr * Cell_parameters.V_jsr / Cell_parameters.V_nsr
+    in [mM]
+dot(Ca_sub) = Ca_SR_release.j_SRCarel * Cell_parameters.V_jsr / Cell_parameters.V_sub - ((i_CaL.i_siCa + i_CaT.i_CaT - 2 * i_NaCa.i_NaCa) / (2 * Membrane.F * Cell_parameters.V_sub) + Ca_intracellular_fluxes.j_Ca_dif + Ca_buffering.CM_tot * Ca_buffering.delta_fCMs)
+    in [mM]
+dot(Cai) = 1 * (Ca_intracellular_fluxes.j_Ca_dif * Cell_parameters.V_sub - Ca_intracellular_fluxes.j_up * Cell_parameters.V_nsr) / Cell_parameters.V_i - (Ca_buffering.CM_tot * Ca_buffering.delta_fCMi + Ca_buffering.TC_tot * Ca_buffering.delta_fTC + Ca_buffering.TMC_tot * Ca_buffering.delta_fTMC)
+    in [mM]
+
+[Ca_intracellular_fluxes]
+K_up =  2.86113000000000003e-4 [mM]
+    in [mM]
+P_up = P_up_basal * (1 - b_up)
+    in [mol/m^3/s]
+P_up_basal = 5 [mol/m^3/s]
+    in [mol/m^3/s]
+b_up = piecewise(Rate_modulation_experiments.Iso_1_uM > 0, -0.25, Rate_modulation_experiments.ACh > 0 [mM], 0.7 * Rate_modulation_experiments.ACh / (9e-5 [mM] + Rate_modulation_experiments.ACh), 0)
+    in [1]
+j_Ca_dif = (Ca_dynamics.Ca_sub - Ca_dynamics.Cai) / tau_dif_Ca
+    in [mol/m^3/s]
+j_tr = (Ca_dynamics.Ca_nsr - Ca_dynamics.Ca_jsr) / tau_tr
+    in [mol/m^3/s]
+j_up = if(autonomic_coupling.enable_SERCA > 0, P_up / (1 + exp((-Ca_dynamics.Cai + K_up) / slope_up)) * (autonomic_coupling.donor_Ca_intracellular_fluxes__F_PLBp /  1.10964392269485557), P_up / (1 + exp((-Ca_dynamics.Cai + K_up) / slope_up)))
+    in [mol/m^3/s]
+slope_up = 5e-5 [mM]
+    in [mM]
+tau_dif_Ca = 5.469e-5 [s]
+    in [s]
+tau_tr = 0.04 [s]
+    in [s]
+
+[Cell_parameters]
+L_cell = 67 [um]
+    in [um]
+L_sub = 0.02 [um]
+    in [um]
+R_cell = 3.9 [um]
+    in [um]
+V_cell = 1e-9 [1 (1e+09)] *  3.14159265358979312 * R_cell^2 * L_cell
+    in [uL]
+V_i = V_i_part * V_cell - V_sub
+    in [uL]
+V_i_part = 0.46
+    in [1]
+V_jsr = V_jsr_part * V_cell
+    in [uL]
+V_jsr_part = 0.0012
+    in [1]
+V_nsr = V_nsr_part * V_cell
+    in [uL]
+V_nsr_part = 0.0116
+    in [1]
+V_sub = 1e-9 [1 (1e+09)] * 2 *  3.14159265358979312 * L_sub * (R_cell - L_sub / 2) * L_cell
+    in [uL]
+
+[Ionic_values]
+Cao = 1.8 [mM]
+    in [mM]
+E_K = Membrane.RTONF * log(Ko / Ki_concentration.Ki)
+    in [mV]
+E_Na = Membrane.RTONF * log(Nao / Nai_concentration.Nai)
+    in [mV]
+Ko = 5.4 [mM]
+    in [mM]
+Nao = 140 [mM]
+    in [mM]
+
+[Ki_concentration]
+dot(Ki) = -1 [1 (1e+06)] * (i_Kur.i_Kur + i_to.i_to + i_Kr.i_Kr + i_Ks.i_Ks + i_f.i_fK + i_CaL.i_siK + (i_SK.i_SK + i_KACh.i_KACh) - 2 * i_NaK.i_NaK) / (1 [1 (1e+06)] * (Cell_parameters.V_i + Cell_parameters.V_sub) * Membrane.F)
+    in [mM]
+
+[Membrane]
+C = 5.7e-5 [uF]
+    in [uF]
+F =  9.64853414999999950e4 [C/mol]
+    in [C/mol]
+R = 8314.472 [mJ/mol/K]
+    in [mJ/mol/K]
+RTONF = R * T / F
+    in [mV]
+T = 310 [K]
+    in [K]
+V = V_ode
+    in [mV]
+dot(V_ode) = -i_tot / C
+    in [mV]
+i_tot = i_f.i_f + i_Kr.i_Kr + i_Ks.i_Ks + i_to.i_to + i_NaK.i_NaK + i_NaCa.i_NaCa + i_Na.i_Na + i_CaL.i_CaL + i_CaT.i_CaT + i_KACh.i_KACh + i_Kur.i_Kur + i_SK.i_SK
+    in [nA]
+
+[Nai_concentration]
+dot(Nai) = -1 [1 (1e+06)] * (i_Na.i_Na + i_f.i_fNa + i_CaL.i_siNa + 3 * i_NaK.i_NaK + 3 * i_NaCa.i_NaCa) / (1 [1 (1e+06)] * (Cell_parameters.V_i + Cell_parameters.V_sub) * Membrane.F)
+    in [mM]
+
+[PKA]
+PKA = piecewise(cAMP.cAMP * 600 < 25.87, -0.9483029 * exp(-cAMP.cAMP * 600 *  6.56147900000000062e-2) +  9.77816459999999998e-1, - 4.52605089999999988e-1 * exp(-cAMP.cAMP * 600 *  3.39509399999999989e-2) +  9.92217140000000053e-1)
+    in [1]
+
+[PLBp]
+dot(PLBp) = diff_PLBp
+    in [1]
+PP1 = 0.00089 [mM]
+    in [mM]
+diff_PLBp = (k4 - k5) / 60
+    in [S/F]
+k4 = kPLBp * PKA.PKA^nPLB / (kPKA_PLB^nPLB + PKA.PKA^nPLB)
+    in [S/F (60)]
+k5 = kPP1 * PP1 * PLBp / (kPP1_PLB + PLBp)
+    in [S/F (60)]
+kPKA_PLB = 1.610336
+    in [1]
+kPLBp = 52.25 [S/F (60)]
+    in [S/F (60)]
+kPP1 = 23850 [m^3/s/mol (60)]
+    in [m^3/s/mol (60)]
+kPP1_PLB = 0.07457
+    in [1]
+nPLB = 1
+    in [1]
+
+[Rate_modulation_experiments]
+ACh = 0 [mM]
+    in [mM]
+ACh_cas = 0 [mM (1e-06)]
+    in [mM (1e-06)]
+Iso_1_uM = 0
+    in [1]
+Iso_cas = 0 [mM (1e-06)]
+    in [mM (1e-06)]
+
+[autonomic_coupling]
+donor_Ca_SR_release__K_05RyR = 0.682891
+    in [1]
+donor_Ca_SR_release__RyR_max = 0.02
+    in [1]
+donor_Ca_SR_release__RyR_min = 0.0127
+    in [1]
+donor_Ca_SR_release__koCa = piecewise(donor_Rate_modulation_experiments__ANS > 0, donor_Ca_SR_release__koCa_max * (donor_Ca_SR_release__RyR_min - donor_Ca_SR_release__RyR_max * PKA.PKA^donor_Ca_SR_release__nRyR / (donor_Ca_SR_release__K_05RyR^donor_Ca_SR_release__nRyR + PKA.PKA^donor_Ca_SR_release__nRyR) + 1), 10000)
+    in [m^6/s/mol^2]
+donor_Ca_SR_release__koCa_max = 10000 [m^6/s/mol^2]
+    in [m^6/s/mol^2]
+donor_Ca_SR_release__nRyR = 9.773
+    in [1]
+donor_Ca_intracellular_fluxes__F_PLBp = piecewise(PLBp.PLBp > 0.23, 3.3931 * PLBp.PLBp^4.0695 / (0.2805^4.0695 + PLBp.PLBp^4.0695), 1.698 * PLBp.PLBp^13.5842 / (0.224^13.5842 + PLBp.PLBp^13.5842))
+    in [1]
+donor_Rate_modulation_experiments__ACh = 0 [mM (1e-06)]
+    in [mM (1e-06)]
+donor_Rate_modulation_experiments__ANS = 1
+    in [1]
+donor_i_CaL__ANS_cond_i_CaL = piecewise(donor_Rate_modulation_experiments__ANS > 0, -0.2152 + donor_i_CaL__K_i_CaL1 * PKA.PKA^10.0808 / (donor_i_CaL__K_05i_CaL1^10.0808 + PKA.PKA^10.0808), 0)
+    in [1]
+donor_i_CaL__K_05i_CaL1 = 0.730287
+    in [1]
+donor_i_CaL__K_i_CaL1 = 0.470657
+    in [1]
+donor_i_CaL_dL_gate__ANS_shift_i_CaL_dL_gate = piecewise(donor_Rate_modulation_experiments__ANS > 0, -(donor_i_CaL_dL_gate__K_i_CaL2 * PKA.PKA^9.281 / (donor_i_CaL_dL_gate__K_05i_CaL2^9.281 + PKA.PKA^9.281) - 18.76 [mV]), 0 [mV])
+    in [mV]
+donor_i_CaL_dL_gate__K_05i_CaL2 = 0.66145
+    in [1]
+donor_i_CaL_dL_gate__K_i_CaL2 = 27.526226 [mV]
+    in [mV]
+donor_i_KACh__K_g_ACh_max = 1.29637
+    in [1]
+donor_i_KACh__i_KACh = piecewise(donor_Rate_modulation_experiments__ANS > 0 and Rate_modulation_experiments.ACh_cas > 0 [mM (1e-06)], donor_i_KACh__K_g_ACh_max * i_KACh.g_KACh * (Membrane.V - Ionic_values.E_K) * i_KACh_a_gate.a, donor_Rate_modulation_experiments__ACh > 0 [mM (1e-06)], i_KACh.ACh_on * i_KACh.g_KACh * (Membrane.V - Ionic_values.E_K) * (1 + exp((Membrane.V + 20 [mV]) / 20 [mV])) * i_KACh_a_gate.a, 0 [nA])
+    in [nA]
+donor_i_KACh_a_gate__K_alpha = 1.19683
+    in [1]
+donor_i_KACh_a_gate__K_alpha_add = 139.301
+    in [1]
+donor_i_KACh_a_gate__K_alpha_div =  5.68560999999999980e-3
+    in [1]
+donor_i_KACh_a_gate__K_beta = 16.2494
+    in [1]
+donor_i_KACh_a_gate__alpha_a = piecewise(donor_Rate_modulation_experiments__ANS > 0, donor_i_KACh_a_gate__K_alpha * 0.001 * 12.32 [S/F] * (Rate_modulation_experiments.ACh_cas * 1e-6 [m^3/mol (1e+06)]) / (donor_i_KACh_a_gate__K_alpha_add * (Rate_modulation_experiments.ACh_cas * 1e-6 [m^3/mol (1e+06)]) + donor_i_KACh_a_gate__K_alpha_div), (3.5988 [S/F] - 0.025641 [S/F]) * (1e-6 [m^3/mol (1e+06)] * donor_Rate_modulation_experiments__ACh)^1.6951 / (1 * (1e-6 [m^3/mol (1e+06)] * donor_Rate_modulation_experiments__ACh)^1.6951 +  1.21550000000000005e-6) + 0.025641 [S/F])
+    in [S/F]
+donor_i_KACh_a_gate__beta_a = piecewise(donor_Rate_modulation_experiments__ANS > 0, 0.001 [S/F] * donor_i_KACh_a_gate__K_beta * exp(0.0133 [1/mV] * (Membrane.V + 40 [mV])), 10 [S/F] * exp(0.0133 [1/mV] * (Membrane.V + 40 [mV])))
+    in [S/F]
+donor_i_Ks__ANS_cond_i_Ks = piecewise(donor_Rate_modulation_experiments__ANS > 0 and donor_i_Ks__VW_IKs == 0, -0.2152 + 0.435692 * PKA.PKA^10.0808 / (0.719701^10.0808 + PKA.PKA^10.0808), donor_Rate_modulation_experiments__ANS > 0 and donor_i_Ks__VW_IKs > 0, -0.2152 + 0.494259 * PKA.PKA^10.0808 / (0.736717^10.0808 + PKA.PKA^10.0808), 0 [mV])
+    in [1]
+donor_i_Ks__VW_IKs = 0
+    in [1]
+donor_i_Ks_n_gate__ANS_shift_i_Ks_n_gate = piecewise(donor_Rate_modulation_experiments__ANS > 0 and donor_i_Ks__VW_IKs == 0, -(24.4 * 1.411375 * PKA.PKA^9.281 / (0.704217^9.281 + PKA.PKA^9.281) - 18.76), donor_Rate_modulation_experiments__ANS > 0 and donor_i_Ks__VW_IKs > 0, -(24.4 * 1.438835 * PKA.PKA^9.281 / (0.707399^9.281 + PKA.PKA^9.281) - 18.76), 0 [mV])
+    in [mV]
+donor_i_NaK__ANS_cond_i_NaK = piecewise(donor_Rate_modulation_experiments__ANS > 0, -0.2152 + donor_i_NaK__K_i_NaK * PKA.PKA^10.0808 / (donor_i_NaK__K_05i_NaK^10.0808 + PKA.PKA^10.0808), 0 [mV])
+    in [1]
+donor_i_NaK__K_05i_NaK = 0.719701
+    in [1]
+donor_i_NaK__K_i_NaK = 0.435692
+    in [1]
+donor_i_f_y_gate__ANS_shift_i_f_y_gate = piecewise(donor_Rate_modulation_experiments__ANS > 0, donor_i_f_y_gate__Ki_f * cAMP.cAMP^donor_i_f_y_gate__ni_f / (donor_i_f_y_gate__K_05i_f^donor_i_f_y_gate__ni_f + cAMP.cAMP^donor_i_f_y_gate__ni_f) - 18.76 [mV], 0 [mV])
+    in [mV]
+donor_i_f_y_gate__K_05i_f =  2.97901700000000012e-2
+    in [1]
+donor_i_f_y_gate__Ki_f = 26.26 [mV]
+    in [mV]
+donor_i_f_y_gate__ni_f = 9.281
+    in [1]
+enable_CaL_perm = 1
+    in [1]
+enable_CaL_shift = 1
+    in [1]
+enable_GIRK = 1
+    in [1]
+enable_IKs = 1
+    in [1]
+enable_If = 1
+    in [1]
+enable_NaK = 1
+    in [1]
+enable_RyR = 1
+    in [1]
+enable_SERCA = 1
+    in [1]
+
+[cAMP]
+K_05ach = 43.4557 [mM (1e-06)]
+    in [mM (1e-06)]
+K_05iso =  5.85711413200000024e1 [mM (1e-06)]
+    in [mM (1e-06)]
+K_AC = 0.0735 [S/F (60)]
+    in [S/F (60)]
+K_ACCa = 2.4e-5 [mM]
+    in [mM]
+K_ACI = 0.016 [S/F (60)]
+    in [S/F (60)]
+K_Ca =  5.63994999999999969e-4 [mM]
+    in [mM]
+K_ach = 1.37475
+    in [1]
+K_iso = 0.007
+    in [1]
+K_k1 = 4.64625
+    in [1]
+dot(cAMP) = diff_cAMP
+    in [mM]
+diff_cAMP = ((kiso - kach) * ATPi.ATPi + k1 * ATPi.ATPi - k2 * cAMP - k3 * cAMP) / 60
+    in [mol/m^3/s]
+k1 = K_k1 * (K_ACI + K_AC / (1 + exp((K_Ca - Ca_buffering.kb_CM * Ca_buffering.fCMi / (Ca_buffering.kf_CM * (1 - Ca_buffering.fCMi))) / K_ACCa)))
+    in [S/F (60)]
+k2 = 1.1 * 237.9851 * (cAMP * 600)^5.101 / (20.1077^6.101 + (cAMP * 600)^6.101)
+    in [S/F (60)]
+k3 = kPKA * cAMP^(nPKA - 1) / (kPKA_cAMP^nPKA + cAMP^nPKA)
+    in [S/F (60)]
+kPKA = 15 [S/F (60)]
+    in [S/F (60)]
+kPKA_cAMP =  4.74166670000000012e-1 [mM]
+    in [mM]
+kach = K_ach * 0.0146 * Rate_modulation_experiments.ACh_cas^nach / (K_05ach^nach + Rate_modulation_experiments.ACh_cas^nach)
+    in [S/F (60)]
+kiso = K_iso + 0.1181 * Rate_modulation_experiments.Iso_cas^niso / (K_05iso^niso + Rate_modulation_experiments.Iso_cas^niso)
+    in [mS/uF]
+nPKA = 5
+    in [1]
+nach = 0.948264
+    in [1]
+niso = 0.9264
+    in [1]
+
+[environment]
+time = 0 [s] bind time
+    in [s]
+
+[i_CaL]
+ACh_block = 0.31 * Rate_modulation_experiments.ACh / (Rate_modulation_experiments.ACh + 9e-5 [mM])
+    in [1]
+Iso_increase = if(autonomic_coupling.enable_CaL_perm > 0, (1 + autonomic_coupling.donor_i_CaL__ANS_cond_i_CaL) /  9.99997368088115346e-1, piecewise(Rate_modulation_experiments.Iso_1_uM > 0, 1.23, 1))
+    in [1]
+P_CaL = 0.5046812 [m^3*A/mol (1e-09)]
+    in [m^3*A/mol (1e-09)]
+i_CaL = i_siCa + i_siK + i_siNa
+    in [nA]
+i_siCa = 2 * P_CaL * (Membrane.V - 0 [mV]) / (Membrane.RTONF * (1 - exp(-1 * (Membrane.V - 0 [mV]) * 2 / Membrane.RTONF))) * (Ca_dynamics.Ca_sub - Ionic_values.Cao * exp(-2 * (Membrane.V - 0 [mV]) / Membrane.RTONF)) * i_CaL_dL_gate.dL * i_CaL_fL_gate.fL * i_CaL_fCa_gate.fCa * (1 - ACh_block) * 1 * Iso_increase
+    in [nA]
+i_siK = 0.000365 * P_CaL * (Membrane.V - 0 [mV]) / (Membrane.RTONF * (1 - exp(-1 * (Membrane.V - 0 [mV]) / Membrane.RTONF))) * (Ki_concentration.Ki - Ionic_values.Ko * exp(-1 * (Membrane.V - 0 [mV]) / Membrane.RTONF)) * i_CaL_dL_gate.dL * i_CaL_fL_gate.fL * i_CaL_fCa_gate.fCa * (1 - ACh_block) * 1 * Iso_increase
+    in [nA]
+i_siNa = 1.85e-5 * P_CaL * (Membrane.V - 0 [mV]) / (Membrane.RTONF * (1 - exp(-1 * (Membrane.V - 0 [mV]) / Membrane.RTONF))) * (Nai_concentration.Nai - Ionic_values.Nao * exp(-1 * (Membrane.V - 0 [mV]) / Membrane.RTONF)) * i_CaL_dL_gate.dL * i_CaL_fL_gate.fL * i_CaL_fCa_gate.fCa * (1 - ACh_block) * 1 * Iso_increase
+    in [nA]
+
+[i_CaL_dL_gate]
+Iso_shift_dL = 0.5 * if(autonomic_coupling.enable_CaL_shift > 0, autonomic_coupling.donor_i_CaL_dL_gate__ANS_shift_i_CaL_dL_gate - - 7.57427345607908364e-4 [mV], piecewise(Rate_modulation_experiments.Iso_1_uM > 0, -8 [mV], 0 [mV]))
+    in [mV]
+Iso_slope_dL = piecewise(Rate_modulation_experiments.Iso_1_uM > 0, -27, 0)
+    in [1]
+V_dL = -7.7713
+    in [mV]
+adVm = piecewise(Membrane.V == -41.8 [mV], -41.80001 [mV], Membrane.V == 0 [mV], 0 [mV], Membrane.V == -6.8 [mV], -6.80001 [mV], Membrane.V)
+    in [mV]
+alpha_dL = -0.02839 [s^2*A/g/m^2] * (adVm + 41.8 [mV]) / (exp(-(adVm + 41.8 [mV]) / 2.5 [mV]) - 1) - 0.0849 [s^2*A/g/m^2] * (adVm + 6.8 [mV]) / (exp(-(adVm + 6.8 [mV]) / 4.8 [mV]) - 1)
+    in [S/F]
+bdVm = piecewise(Membrane.V == -1.8 [mV], -1.80001 [mV], Membrane.V)
+    in [mV]
+beta_dL = 0.01143 [s^2*A/g/m^2] * (bdVm + 1.8 [mV]) / (exp((bdVm + 1.8 [mV]) / 2.5 [mV]) - 1)
+    in [S/F]
+dot(dL) = (dL_infinity - dL) / tau_dL
+    in [1]
+dL_infinity = 1 / (1 + exp(-(Membrane.V - V_dL - Iso_shift_dL) / (k_dL * (1 + Iso_slope_dL / 100))))
+    in [1]
+k_dL = 5.854 [mV]
+    in [mV]
+tau_dL = 0.001 / (alpha_dL + beta_dL)
+    in [s]
+
+[i_CaL_fCa_gate]
+Km_fCa = 0.000338 [mM]
+    in [mM]
+alpha_fCa = 0.0075 [S/F]
+    in [S/F]
+dot(fCa) = (fCa_infinity - fCa) / tau_fCa
+    in [1]
+fCa_infinity = Km_fCa / (Km_fCa + Ca_dynamics.Ca_sub)
+    in [1]
+tau_fCa = 0.001 * fCa_infinity / alpha_fCa
+    in [s]
+
+[i_CaL_fL_gate]
+dot(fL) = (fL_infinity - fL) / tau_fL
+    in [1]
+fL_infinity = 1 / (1 + exp((Membrane.V + 12.1847 [mV] + shift_fL) / k_fL))
+    in [1]
+k_fL = 5.1737 [mV]
+    in [mV]
+shift_fL = 0 [mV]
+    in [mV]
+tau_fL = 0.001 * (44.3 [s] + 230 [s] * exp(-((Membrane.V + 36 [mV]) / 10 [mV])^2))
+    in [s]
+
+[i_CaT]
+P_CaT = 0.04132 [m^3*A/mol (1e-09)]
+    in [m^3*A/mol (1e-09)]
+i_CaT = 2 * P_CaT * Membrane.V / (Membrane.RTONF * (1 - exp(-1 * Membrane.V * 2 / Membrane.RTONF))) * (Ca_dynamics.Ca_sub - Ionic_values.Cao * exp(-2 * Membrane.V / Membrane.RTONF)) * i_CaT_dT_gate.dT * i_CaT_fT_gate.fT
+    in [nA]
+
+[i_CaT_dT_gate]
+dot(dT) = (dT_infinity - dT) / tau_dT
+    in [1]
+dT_infinity = 1 / (1 + exp(-(Membrane.V + 38.3 [mV]) / 5.5 [mV]))
+    in [1]
+tau_dT = 0.001 [s] / (1.068 * exp((Membrane.V + 38.3 [mV]) / 30 [mV]) + 1.068 * exp(-(Membrane.V + 38.3 [mV]) / 30 [mV]))
+    in [s]
+
+[i_CaT_fT_gate]
+dot(fT) = (fT_infinity - fT) / tau_fT
+    in [1]
+fT_infinity = 1 / (1 + exp((Membrane.V + 58.7 [mV]) / 3.8 [mV]))
+    in [1]
+offset_fT = 0 [s]
+    in [s]
+tau_fT = 1 [s] / (16.67 * exp(-(Membrane.V + 75 [mV]) / 83.3 [mV]) + 16.67 * exp((Membrane.V + 75 [mV]) / 15.38 [mV])) + offset_fT
+    in [s]
+
+[i_KACh]
+ACh_on = 1
+    in [1]
+g_KACh = 0.00345 [uS]
+    in [uS]
+i_KACh = if(autonomic_coupling.enable_GIRK > 0, autonomic_coupling.donor_i_KACh__i_KACh, piecewise(Rate_modulation_experiments.ACh > 0 [mM], ACh_on * g_KACh * (Membrane.V - Ionic_values.E_K) * (1 + exp((Membrane.V + 20 [mV]) / 20 [mV])) * i_KACh_a_gate.a, 0 [nA]))
+    in [nA]
+
+[i_KACh_a_gate]
+dot(a) = (a_infinity - a) / tau_a
+    in [1]
+a_infinity = alpha_a / (alpha_a + beta_a)
+    in [1]
+alpha_a = if(autonomic_coupling.enable_GIRK > 0, autonomic_coupling.donor_i_KACh_a_gate__alpha_a, (3.5988 [S/F] - 0.025641 [S/F]) * (1 [m^3/mol] * Rate_modulation_experiments.ACh)^1.6951 / ((1 [m^3/mol] * Rate_modulation_experiments.ACh)^1.6951 +  1.21550000000000005e-6) + 0.025641 [S/F])
+    in [S/F]
+beta_a = if(autonomic_coupling.enable_GIRK > 0, autonomic_coupling.donor_i_KACh_a_gate__beta_a, 10 [S/F] * exp(0.0133 [1/mV] * (Membrane.V + 40 [mV])))
+    in [S/F]
+tau_a = 1 / (alpha_a + beta_a)
+    in [s]
+
+[i_Kr]
+g_Kr =  4.98909900000000031e-3 [uS] * sqrt(Ionic_values.Ko / 5.4 [mM])
+    in [uS]
+i_Kr = g_Kr * (Membrane.V - Ionic_values.E_K) * (0.9 * i_Kr_pa_gate.paF + 0.1 * i_Kr_pa_gate.paS) * i_Kr_pi_gate.piy
+    in [nA]
+
+[i_Kr_pa_gate]
+dot(paF) = (pa_infinity - paF) / tau_paF
+    in [1]
+dot(paS) = (pa_infinity - paS) / tau_paS
+    in [1]
+pa_infinity = 1 / (1 + exp(-(Membrane.V + 10.0144 [mV]) / 7.6607 [mV]))
+    in [1]
+tau_paF = 1 [s] / (30 * exp(Membrane.V / 10 [mV]) + exp(-Membrane.V / 12 [mV]))
+    in [s]
+tau_paS =  8.46553540000000049e-1 [s] / (4.2 * exp(Membrane.V / 17 [mV]) + 0.15 * exp(-Membrane.V / 21.6 [mV]))
+    in [s]
+
+[i_Kr_pi_gate]
+pi_infinity = 1 / (1 + exp((Membrane.V + 28.6 [mV]) / 17.1 [mV]))
+    in [1]
+dot(piy) = (pi_infinity - piy) / tau_pi
+    in [1]
+tau_pi = 1 [s] / (100 * exp(-Membrane.V / 54.645 [mV]) + 656 * exp(Membrane.V / 106.157 [mV]))
+    in [s]
+
+[i_Ks]
+E_Ks = Membrane.RTONF * log((Ionic_values.Ko + 0.12 * Ionic_values.Nao) / (Ki_concentration.Ki + 0.12 * Nai_concentration.Nai))
+    in [mV]
+g_Ks = if(autonomic_coupling.enable_IKs > 0, g_Ks_ * ((1 + autonomic_coupling.donor_i_Ks__ANS_cond_i_Ks) /  9.99998061476218725e-1), piecewise(Rate_modulation_experiments.Iso_1_uM > 0, 1.2 * g_Ks_, g_Ks_))
+    in [uS]
+g_Ks_ =  8.63714000000000018e-4 [uS]
+    in [uS]
+i_Ks = g_Ks * (Membrane.V - E_Ks) * i_Ks_n_gate.n^2
+    in [nA]
+
+[i_Ks_n_gate]
+Iso_shift = if(autonomic_coupling.enable_IKs > 0, autonomic_coupling.donor_i_Ks_n_gate__ANS_shift_i_Ks_n_gate -  2.09037920512855635e-4 [mV], piecewise(Rate_modulation_experiments.Iso_1_uM > 0, -14 [mV], 0 [mV]))
+    in [mV]
+alpha_n = 28 [S/F] / (1 + exp(-(Membrane.V - 40 [mV] - Iso_shift) / 3 [mV]))
+    in [S/F]
+beta_n = 1 [S/F] * exp(-(Membrane.V - Iso_shift - 5 [mV]) / 25 [mV])
+    in [S/F]
+dot(n) = (n_infinity - n) / tau_n
+    in [1]
+n_infinity = sqrt(1 / (1 + exp(-(Membrane.V + 0.6383 [mV] - Iso_shift) / 10.7071 [mV])))
+    in [1]
+tau_n = 1 / (alpha_n + beta_n)
+    in [s]
+
+[i_Kur]
+g_Kur = 7.062e-5 [uS]
+    in [uS]
+i_Kur = g_Kur * i_Kur_rKur_gate.r_Kur * i_Kur_sKur_gate.s_Kur * (Membrane.V - Ionic_values.E_K)
+    in [nA]
+
+[i_Kur_rKur_gate]
+dot(r_Kur) = (r_Kur_infinity - r_Kur) / tau_r_Kur
+    in [1]
+r_Kur_infinity = 1 / (1 + exp((Membrane.V + 6 [mV]) / -8.6 [mV]))
+    in [1]
+tau_r_Kur = 0.009 [s] / (1 + exp((Membrane.V + 5 [mV]) / 12 [mV])) + 0.0005 [s]
+    in [s]
+
+[i_Kur_sKur_gate]
+dot(s_Kur) = (s_Kur_infinity - s_Kur) / tau_s_Kur
+    in [1]
+s_Kur_infinity = 1 / (1 + exp((Membrane.V + 7.5 [mV]) / 10 [mV]))
+    in [1]
+tau_s_Kur = 0.59 [s] / (1 + exp((Membrane.V + 60 [mV]) / 10 [mV])) + 3.05 [s]
+    in [s]
+
+[i_Na]
+E_mh = Membrane.RTONF * log((Ionic_values.Nao + 0.12 * Ionic_values.Ko) / (Nai_concentration.Nai + 0.12 * Ki_concentration.Ki))
+    in [mV]
+g_Na = 0.0223 [uS]
+    in [uS]
+g_Na_L = 0 [uS]
+    in [uS]
+i_Na = i_Na_ + i_Na_L
+    in [nA]
+i_Na_ = g_Na * i_Na_m_gate.m^3 * i_Na_h_gate.h * (Membrane.V - E_mh)
+    in [nA]
+i_Na_L = g_Na_L * i_Na_m_gate.m^3 * (Membrane.V - E_mh)
+    in [nA]
+
+[i_NaCa]
+K1ni = 395.3 [mM]
+    in [mM]
+K1no = 1628 [mM]
+    in [mM]
+K2ni = 2.289 [mM]
+    in [mM]
+K2no = 561.4 [mM]
+    in [mM]
+K3ni = 26.44 [mM]
+    in [mM]
+K3no = 4.663 [mM]
+    in [mM]
+K_NaCa = 3.343 [nA]
+    in [nA]
+Kci = 0.0207 [mM]
+    in [mM]
+Kcni = 26.44 [mM]
+    in [mM]
+Kco = 3.663 [mM]
+    in [mM]
+Qci = 0.1369
+    in [1]
+Qco = 0
+    in [1]
+Qn = 0.4315
+    in [1]
+di = 1 + Ca_dynamics.Ca_sub / Kci * (1 + exp(-Qci * Membrane.V / Membrane.RTONF) + Nai_concentration.Nai / Kcni) + Nai_concentration.Nai / K1ni * (1 + Nai_concentration.Nai / K2ni * (1 + Nai_concentration.Nai / K3ni))
+    in [1]
+do = 1 + Ionic_values.Cao / Kco * (1 + exp(Qco * Membrane.V / Membrane.RTONF)) + Ionic_values.Nao / K1no * (1 + Ionic_values.Nao / K2no * (1 + Ionic_values.Nao / K3no))
+    in [1]
+i_NaCa = K_NaCa * (x2 * k21 - x1 * k12) / (x1 + x2 + x3 + x4)
+    in [nA]
+k12 = Ca_dynamics.Ca_sub / Kci * exp(-Qci * Membrane.V / Membrane.RTONF) / di
+    in [1]
+k14 = Nai_concentration.Nai / K1ni * Nai_concentration.Nai / K2ni * (1 + Nai_concentration.Nai / K3ni) * exp(Qn * Membrane.V / (2 * Membrane.RTONF)) / di
+    in [1]
+k21 = Ionic_values.Cao / Kco * exp(Qco * Membrane.V / Membrane.RTONF) / do
+    in [1]
+k23 = Ionic_values.Nao / K1no * Ionic_values.Nao / K2no * (1 + Ionic_values.Nao / K3no) * exp(-Qn * Membrane.V / (2 * Membrane.RTONF)) / do
+    in [1]
+k32 = exp(Qn * Membrane.V / (2 * Membrane.RTONF))
+    in [1]
+k34 = Ionic_values.Nao / (K3no + Ionic_values.Nao)
+    in [1]
+k41 = exp(-Qn * Membrane.V / (2 * Membrane.RTONF))
+    in [1]
+k43 = Nai_concentration.Nai / (K3ni + Nai_concentration.Nai)
+    in [1]
+x1 = k41 * k34 * (k23 + k21) + k21 * k32 * (k43 + k41)
+    in [1]
+x2 = k32 * k43 * (k14 + k12) + k41 * k12 * (k34 + k32)
+    in [1]
+x3 = k14 * k43 * (k23 + k21) + k12 * k23 * (k43 + k41)
+    in [1]
+x4 = k23 * k34 * (k14 + k12) + k14 * k21 * (k34 + k32)
+    in [1]
+
+[i_NaK]
+Iso_increase = if(autonomic_coupling.enable_NaK > 0, (1 + autonomic_coupling.donor_i_NaK__ANS_cond_i_NaK) /  9.99998061476218725e-1, piecewise(Rate_modulation_experiments.Iso_1_uM > 0, 1.2, 1))
+    in [1]
+Km_Kp = 1.4 [mM]
+    in [mM]
+Km_Nap = 14 [mM]
+    in [mM]
+i_NaK = Iso_increase * i_NaK_max * (1 + (Km_Kp / Ionic_values.Ko)^1.2)^(-1) * (1 + (Km_Nap / Nai_concentration.Nai)^1.3)^(-1) * (1 + exp(-(Membrane.V - Ionic_values.E_Na + 110 [mV]) / 20 [mV]))^(-1)
+    in [nA]
+i_NaK_max = 0.137171 [nA]
+    in [nA]
+
+[i_Na_h_gate]
+alpha_h = 20 [S/F] * exp(-0.125 [1/mV] * (Membrane.V + 75 [mV]))
+    in [S/F]
+beta_h = 2000 [S/F] / (320 * exp(-0.1 [1/mV] * (Membrane.V + 75 [mV])) + 1)
+    in [S/F]
+dot(h) = (h_infinity - h) / tau_h
+    in [1]
+h_infinity = 1 / (1 + exp((Membrane.V + 69.804 [mV]) / 4.4565 [mV]))
+    in [1]
+tau_h = 1 / (alpha_h + beta_h)
+    in [s]
+
+[i_Na_m_gate]
+E0_m = Membrane.V + 41 [mV]
+    in [mV]
+alpha_m = piecewise(abs(E0_m) < delta_m, 2000 [S/F], 200 [s^2*A/g/m^2] * E0_m / (1 - exp(-0.1 [1/mV] * E0_m)))
+    in [S/F]
+beta_m = 8000 [S/F] * exp(-0.056 [1/mV] * (Membrane.V + 66 [mV]))
+    in [S/F]
+delta_m = 1e-5 [mV]
+    in [mV]
+dot(m) = (m_infinity - m) / tau_m
+    in [1]
+m_infinity = 1 / (1 + exp(-(Membrane.V + 42.0504 [mV]) / 8.3106 [mV]))
+    in [1]
+tau_m = 1 / (alpha_m + beta_m)
+    in [s]
+
+[i_SK]
+g_SK = 0.000165 [uS]
+    in [uS]
+i_SK = g_SK * (Membrane.V - Ionic_values.E_K) * i_SK_x_gate.x
+    in [nA]
+
+[i_SK_x_gate]
+EC50_SK = 0.0007 [mM]
+    in [mM]
+n_SK = 2.2
+    in [1]
+tau_x = 0.001 [s] / (0.047 * (1000 * Ca_dynamics.Ca_sub / 1 [mM]) + 1 / 76)
+    in [s]
+dot(x) = (x_infinity - x) / tau_x
+    in [1]
+x_infinity = 0.81 * (Ca_dynamics.Ca_sub / 1 [mM])^n_SK / ((Ca_dynamics.Ca_sub / 1 [mM])^n_SK + (EC50_SK / 1 [mM])^n_SK)
+    in [1]
+
+[i_f]
+g_f_K = 0.0117 [uS]
+    in [uS]
+g_f_Na = 0.00696 [uS]
+    in [uS]
+i_f = i_fNa + i_fK
+    in [nA]
+i_fK = i_f_y_gate.y * g_f_K * (Membrane.V - Ionic_values.E_K)
+    in [nA]
+i_fNa = i_f_y_gate.y * g_f_Na * (Membrane.V - Ionic_values.E_Na)
+    in [nA]
+
+[i_f_y_gate]
+ACh_shift = piecewise(Rate_modulation_experiments.ACh > 0 [mM], -1 [mV] - 9.898 [mV] * (1 [m^3/mol] * Rate_modulation_experiments.ACh)^0.618 / ((1 [m^3/mol] * Rate_modulation_experiments.ACh)^0.618 +  1.22422999999999998e-3), 0 [mV])
+    in [mV]
+Iso_shift = if(autonomic_coupling.enable_If > 0, autonomic_coupling.donor_i_f_y_gate__ANS_shift_i_f_y_gate - - 1.35457731641253076e-4 [mV], piecewise(Rate_modulation_experiments.Iso_1_uM > 0, 7.5 [mV], 0 [mV]))
+    in [mV]
+tau_y = 1 / (0.36 [s^2*A/g/m^2] * (Membrane.V + 148.8 [mV] - ACh_shift - Iso_shift) / (exp(0.066 [1/mV] * (Membrane.V + 148.8 [mV] - ACh_shift - Iso_shift)) - 1) + 0.1 [s^2*A/g/m^2] * (Membrane.V + 87.3 [mV] - ACh_shift - Iso_shift) / (1 - exp(-0.2 [1/mV] * (Membrane.V + 87.3 [mV] - ACh_shift - Iso_shift)))) - 0.054 [s]
+    in [s]
+dot(y) = (y_infinity - y) / tau_y
+    in [1]
+y_infinity = piecewise(Membrane.V < -(80 [mV] - ACh_shift - Iso_shift - y_shift), 0.01329 + 0.99921 / (1 + exp((Membrane.V + 97.134 [mV] - ACh_shift - Iso_shift - y_shift) / 8.1752 [mV])), 0.0002501 * exp(-(Membrane.V - ACh_shift - Iso_shift - y_shift) / 12.861 [mV]))
+    in [1]
+y_shift = 0 [mV]
+    in [mV]
+
+[i_to]
+g_to =  1.67347999999999998e-3 [uS]
+    in [uS]
+i_to = g_to * (Membrane.V - Ionic_values.E_K) * i_to_q_gate.q * i_to_r_gate.r
+    in [nA]
+
+[i_to_q_gate]
+dot(q) = (q_infinity - q) / tau_q
+    in [1]
+q_infinity = 1 / (1 + exp((Membrane.V + 49 [mV]) / 13 [mV]))
+    in [1]
+tau_q = 0.001 * 0.6 * (65.17 / (0.57 [S/F] * exp(-0.08 [1/mV] * (Membrane.V + 44 [mV])) + 0.065 [S/F] * exp(0.1 [1/mV] * (Membrane.V + 45.93 [mV]))) + 10.1 [s])
+    in [s]
+
+[i_to_r_gate]
+dot(r) = (r_infinity - r) / tau_r
+    in [1]
+r_infinity = 1 / (1 + exp(-(Membrane.V - 19.3 [mV]) / 15 [mV]))
+    in [1]
+tau_r = 0.001 * 0.66 * 1.4 * (15.59 [s] / (1.037 * exp(0.09 [1/mV] * (Membrane.V + 30.61 [mV])) + 0.369 * exp(-0.12 [1/mV] * (Membrane.V + 23.84 [mV]))) + 2.98 [s])
+    in [s]
+

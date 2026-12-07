@@ -1,0 +1,80 @@
+{
+  "version": "PH-03a-reviewed-1.0",
+  "status": "numerical and qualitative benchmark passed; exact quantitative replication not established; viewer implementation pending",
+  "region": "ventricle only",
+  "model_variant": "frozen ToR-ORd dynCl endocardial, not original fixed-Cl 2019 formulation",
+  "source": "https://doi.org/10.7554/eLife.48890",
+  "parameters": {
+    "INaL": "INaL.GNaL_b",
+    "IKr": "IKr.GKr_b",
+    "ICaL": "ICaL.PCa_b"
+  },
+  "profiles": {
+    "mexiletine": {
+      "id": "PHARM-IB-MEX-001",
+      "concentration_uM_reference": 10,
+      "figure": "5C",
+      "retained": {
+        "INaL": 0.46,
+        "IKr": 0.91,
+        "ICaL": 0.8
+      },
+      "BCL_ms": [
+        2000,
+        1000,
+        500
+      ],
+      "bath_mM": {
+        "nao": 140,
+        "ko": 5,
+        "cao": 1.8,
+        "clo": 150
+      }
+    },
+    "dofetilide": {
+      "id": "PHARM-III-DOF-001",
+      "concentration_uM_reference": 0.1,
+      "figure": "4A/B; Appendix 1-15.1.1",
+      "retained": {
+        "IKr": 0.15
+      },
+      "BCL_ms": [
+        4000
+      ],
+      "bath_mM": {
+        "nao": 137,
+        "ko": 5,
+        "cao": 2,
+        "clo": 148
+      }
+    }
+  },
+  "protocol": {
+    "conditioning_beats": 1000,
+    "initial_state": "frozen native 1 Hz seed; 995 paced cycles then 5 paired cycles from same checkpoint",
+    "stimulus_A_per_F": -53,
+    "stimulus_width_ms": 1,
+    "stimulus_offset_ms": 100,
+    "standard": [
+      1e-08,
+      1e-06,
+      0.2
+    ],
+    "refined": [
+      1e-10,
+      1e-08,
+      0.05
+    ],
+    "sample_ms": 0.05
+  },
+  "limitations": [
+    "Fixed parameter scaling; no binding kinetics or clinical dose mapping.",
+    "Published 2019 model used fixed intracellular chloride 24 mM; frozen dynCl has dynamic chloride.",
+    "Final five-beat solver comparison tests local trajectory convergence, not full independent 1000-beat conditioning.",
+    "Numerical agreement is not experimental replication; quantitative Figure 5C comparison pending.",
+    "EAD candidate screen exploratory; no torsades inference.",
+    "Slow residual K and Cl drift after 1000 cycles; full ionic steady state not established.",
+    "EAD 11.65477 mV vs published model 14 mV; qualitative mexiletine shortening at all three rates; exact Figure 5C experimental numerical comparison pending."
+  ],
+  "review_audit_sha256": "e313a5c5ca446c3d0a8772a57a2c765980c780ca1b1ab689b1a61bf1db4240a1"
+}

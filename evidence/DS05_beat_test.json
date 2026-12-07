@@ -1,0 +1,123 @@
+{
+  "control": [
+    292.3937413363937,
+    199.63521131454698,
+    -88.44277239189942,
+    18.126398360714152
+  ],
+  "hyperk": [
+    230.49314341250764,
+    125.59491883448815,
+    -80.84876816352134,
+    19.206620917700914
+  ],
+  "quality": {
+    "P": 40,
+    "V": 60
+  },
+  "pipeline": {
+    "mode": "parallel-upstream-pvj",
+    "batchMs": 8,
+    "committed": 525,
+    "dispatched": 525,
+    "maxOutstanding": 2,
+    "upstreamWallMs": 12429.600000007078,
+    "pvjWallMs": 12405.79999998957,
+    "batches": 526,
+    "meanUpstreamBatchMs": 23.675428571442055,
+    "meanPVJBatchMs": 23.63009523807537,
+    "maxUpstreamBatchMs": 104.90000000037253,
+    "maxPVJBatchMs": 86.40000000037253,
+    "simulatedMs": 4199.999999998043,
+    "upstreamWallPerSimulatedMs": 2.9594285714316357,
+    "pvjWallPerSimulatedMs": 2.953761904760798
+  },
+  "commits": [
+    {
+      "profile": "hyperk",
+      "time_ms": 1800,
+      "upstream": {
+        "id": 1,
+        "t": 1800,
+        "unchanged": true,
+        "factors": {
+          "SAN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "Atrium": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "AVN": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pvj": {
+        "id": 1,
+        "t": 1800,
+        "unchanged": true,
+        "p": [
+          7,
+          1.8,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          7,
+          0.0321,
+          11.7802,
+          8.3757e-05,
+          1,
+          1
+        ]
+      },
+      "inputs": {
+        "type": "inputs",
+        "id": 1,
+        "inputs": {
+          "Rate_modulation_experiments.Iso_cas": 0,
+          "Rate_modulation_experiments.ACh_cas": 0,
+          "Ionic_values.Ko": 7,
+          "Ionic_values.Cao": 1.8
+        },
+        "atrial": {
+          "mode.beta_command": 0,
+          "ikach.cch_command": 0,
+          "ion.K_o": 7,
+          "ion.Ca_o": 1.8,
+          "ion.Na_o": 140
+        },
+        "avn": [
+          0,
+          1,
+          7
+        ],
+        "avnMode": "follow",
+        "avnBCL": 825
+      },
+      "ions": {
+        "pK": 7,
+        "vK": 7,
+        "pCa": 1.8
+      }
+    }
+  ],
+  "failed": false
+}

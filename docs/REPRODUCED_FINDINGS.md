@@ -1,0 +1,20 @@
+# From published research to interactive experiments
+
+**Evidence terminology.** Qualitatively reproduced = archived numerical experiment agrees with the direction of a published effect. This is not independent experimental validation, a quantitative replication, or a fresh run of RC02c. Proposed = protocol available but no dedicated confirming result inspected. Historical model versions and acute exposure windows differ from published preparations.
+
+| Reference and finding | Evidence from development | RC02c protocol |
+|---|---|---|
+| [Loewe et al., 2019](https://doi.org/10.1016/j.bpj.2019.07.037): low extracellular calcium slows SAN pacemaking | **Qualitatively reproduced**, SAN-INTEGRATED-0.3: late exposure rate 72.76 → 46.34 bpm at 1.2 mM Ca | Reset; SAN Ca outside 1.8 → 1.2 mM, ISO 0; apply SAN changes; measure complete SAN cycles. |
+| [Linder et al., online 2025](https://doi.org/10.1113/JP287557): sympathetic compensation for hypocalcaemia | **Qualitatively reproduced**, SAN-INTEGRATED-0.3: 46.34 bpm with low Ca alone vs 107.01 bpm with low Ca + ISO 100 nM; basal 72.76 bpm. Compensation overshoots basal rate, not exact restoration. | Independent runs at 1.8 mM / ISO 0, 1.2 mM / ISO 0, and 1.2 mM / ISO 10, 100 or 1000 nM. Apply SAN changes and compare cycle lengths. |
+| [Tomek et al., 2019](https://doi.org/10.7554/eLife.48890), drug-block experiments (Fig. 5): mexiletine | **Qualitatively reproduced**, PH03c2b2a native coupled preparation: representative V1 APD90 crossing 285.06 → 264.06 ms, acute exposure | Reset; capture baseline V1, select Mexiletine in pharmacology, apply, capture complete exposure beat. Regional profile in RC02c differs from historical ventricle-only block. |
+| [Tomek et al., 2019](https://doi.org/10.7554/eLife.48890), dofetilide/IKr block | **Qualitatively reproduced** for AP prolongation, PH03c2b2a: 285.06 → 375.40 ms. Not a reproduction of their slow-pacing EAD protocol. | Select Dofetilide, compare V1 APD90-like measurement at matched exposure duration. Do not infer EADs or torsade risk. |
+
+Evidence: [SAN late and acute windows](../evidence/SAN_03_validation_metrics.csv), [SAN model validation summary](../evidence/SAN_03_validation_summary.json), [native drug screen](../evidence/PH03c2b2a_summary.json) (second exposure event in V1). Drug factors: [current registry](../registries/drug_factors.json). The historical SAN validation tested separate conditions, not sequential addition within one exposure; use independent resets to compare. Integrated DS02 low-Ca screening produced no SAN events in its short window, so final integrated compensation must be measured, not presumed. If no complete beat, report no measurable cycle length rather than zero bpm or solver failure. Allow sufficient simulated time for signalling/ionic adaptation; published equilibration and drug pacing protocols are not exactly reproduced by the interactive controls. All observations are numerical model outputs.
+
+## Proposed experiment: reciprocal Purkinje–ventricular loading
+
+At P8–V1, I = 100 nS × (V_P8 − V_V1). Equal and opposite junction currents enter the two membrane equations, divided by their respective capacitances. V1 voltage can affect P8 and, through continuous coupling, other Purkinje cells. In contrast, the NH→P relay has no retrograde electrotonic path into AVN.
+
+1. Reset; capture baseline P8 and V1 action potentials. Record cycle length, APD90-like values and P8→V1 activation delay (cursor or CSV).
+2. In Experimental interventions set ventricular IKr to 50% (`fac_Ventricle_2 = 0.5`), leave Purkinje IKr at 100%, apply ventricular changes only. The intervention affects all twelve ventricular cells, not V1 selectively; junction conductance stays 100 nS.
+3. Compare P8, P1 and V1 at matched exposure duration and cycle length. Repeat with ventricular IKr 150% and independent reset; export CSV and diagnostics. A change in P8 despite unchanged P ionic factors supports reciprocal loading in the model. A null result is informative. No new evidence claimed here.

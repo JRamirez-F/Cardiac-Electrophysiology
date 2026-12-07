@@ -1,0 +1,51 @@
+{
+  "frozen_reference": "Cardiac_v070o_RC02c_EN_ES.html",
+  "source_files": [
+    {
+      "name": "Cardiac_v070o_RC02c_EN_ES.html",
+      "sha256": "b7c23c911999e21562d4ea9546a4f55349455553abfbd15dd7f9d7bf49f9d60d",
+      "bytes": 788683
+    },
+    {
+      "name": "Cardiac_Integrated_v070c_RC6.zip",
+      "sha256": "891bfaddcb737f57e9b10ee8478722a8da9366f442b038726fcb4806b907c399",
+      "bytes": 622669
+    },
+    {
+      "name": "Cardiac_PH03c2b2a.zip",
+      "sha256": "ca31b11140b681e060e216ec29368a11035ca8dfa3e2ee175f5ac0a0e16309e4",
+      "bytes": 144841
+    },
+    {
+      "name": "Cardiac_DS05_validation.zip",
+      "sha256": "cb500442063251dc720e6f4989dfdd75d67b816812db45d7adb3c06cc8f4c78b",
+      "bytes": 227050
+    },
+    {
+      "name": "ds02_results.zip",
+      "sha256": "a69ec214268eac75da95dde1bcae8a683c53f2a469290b74120efadf09814c34",
+      "bytes": 19745522
+    },
+    {
+      "name": "ds03_results.zip",
+      "sha256": "e39e47fb323ce74d2952a622101c024a0989ece681a2daf29a01d301fd33e224",
+      "bytes": 10601007
+    },
+    {
+      "name": "ds04_results.zip",
+      "sha256": "afa82200eff6b3192308917496410a5c5580d35e50513ca8fa19126fd2d5f43d",
+      "bytes": 7579585
+    },
+    {
+      "name": "perf01b_results.zip",
+      "sha256": "27e77bf3f4c039eb7ee9d70e44dc6f7031a61bbe5b068f3cc23800e709708e39",
+      "bytes": 78892
+    },
+    {
+      "name": "perf01c_results.zip",
+      "sha256": "6c2228c09702697aa53206ff37ee32705d1706ad36f94542716ef5f5ddff2e77",
+      "bytes": 48169
+    }
+  ],
+  "note": "Hashes calculated from available local archives. Full source and large recordings not redistributed in this documentation package."
+}

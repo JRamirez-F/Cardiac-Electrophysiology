@@ -1,0 +1,10 @@
+'use strict';const fs=require('fs'),assert=require('assert/strict'),{plan,fromPreset,payload}=require('./intervention_engine.js');const tests=[];function check(id,fn){try{fn();tests.push({id,pass:true});}catch(e){tests.push({id,pass:false,error:String(e)});}}
+check('empty control',()=>assert(Object.values(plan([]).factors).flat().every(x=>x===1)));
+check('global INa',()=>{const p=plan([{region:'all',target:'INa',factor:.5}]);assert.equal(p.applied.length,5);assert.equal(p.applied.find(x=>x.region==='AVN').availability,'partial');});
+check('global INaL',()=>{const p=plan([{region:'all',target:'INaL',factor:.5}]);assert.equal(p.applied.length,2);assert.equal(p.skipped.length,3);});
+check('global IKs',()=>{const p=plan([{region:'all',target:'IKs',factor:.5}]);assert.equal(p.applied.length,4);assert.equal(p.skipped.length,1);});
+check('regional gain',()=>{const p=plan([{region:'Ventricle',target:'INaL',factor:2}]);assert.equal(p.factors.Ventricle[4],2);assert.equal(p.factors.Purkinje[4],1);assert.equal(payload(p).pvj.ventricle.nal,2);});
+check('absolute no stacking',()=>{const req=[{region:'SAN',target:'IKr',factor:.5}];assert.deepEqual(plan(req),plan(req));assert.equal(plan([]).factors.SAN[2],1);});
+for(const [id,req] of [['unknown region',[{region:'x',target:'INa',factor:1}]],['unknown current',[{region:'SAN',target:'x',factor:1}]],['negative',[{region:'SAN',target:'INa',factor:-1}]],['infinite',[{region:'SAN',target:'INa',factor:Infinity}]],['NaN',[{region:'SAN',target:'INa',factor:NaN}]],['string',[{region:'SAN',target:'INa',factor:'0.5'}]],['duplicate',[{region:'all',target:'INa',factor:.5},{region:'SAN',target:'INa',factor:.75}]],['outside bounds',[{region:'SAN',target:'INa',factor:3}]]])check(id,()=>assert.throws(()=>plan(req)));
+check('published preset locked',()=>assert.throws(()=>fromPreset('PHARM-IB-MEX-REF')));
+const out={version:'PH-01a',total:tests.length,passed:tests.filter(t=>t.pass).length,tests};fs.writeFileSync('plan_audit.json',JSON.stringify(out,null,2));console.log(out.passed+'/'+out.total);if(out.passed!==out.total)process.exitCode=1;
